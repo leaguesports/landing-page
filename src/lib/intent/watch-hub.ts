@@ -60,6 +60,8 @@ const COMPETITION_LABELS: Record<string, string> = {
   f1: "Formula 1",
   "formula-1": "Formula 1",
   "formula 1": "Formula 1",
+  motogp: "MotoGP",
+  "moto-gp": "MotoGP",
 };
 
 /** Approximate city centres for the labelled fallback. Not a GPS claim. */

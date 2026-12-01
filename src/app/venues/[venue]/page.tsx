@@ -13,7 +13,9 @@ import {
   screeningListingDays,
 } from "@/lib/venues/watch-week";
 import { ensureVenueFromCms } from "@/lib/venues/appVenueApi";
+import { currentSpecialsForVenue } from "@/lib/specials/match";
 import { getUpcomingFixtures } from "@/services/events";
+import { loadSpecials } from "@/services/specials";
 import {
   getVenueBySlug,
   resolveVenueImage,
@@ -126,6 +128,7 @@ export default async function VenuePage({ params }: Props) {
   const pageUrl = `${getBaseUrl()}/venues/${venue.slug}`;
   const showWatch = kind === "watch" || kind === "hybrid";
 
+  const specialsPromise = loadSpecials();
   const week = showWatch
     ? await (async () => {
         const days = screeningListingDays(venue.upcoming_screenings);
@@ -136,6 +139,11 @@ export default async function VenuePage({ params }: Props) {
         return buildWatchVenueWeek({ venue, fixtures, events });
       })()
     : null;
+  const specials = currentSpecialsForVenue(
+    await specialsPromise,
+    venue.slug,
+    new Date(),
+  );
 
   return (
     <VenueProfile
@@ -143,6 +151,7 @@ export default async function VenuePage({ params }: Props) {
       mapsUrl={mapsSearchUrl}
       jsonLd={buildVenueJsonLd(venue, pageUrl)}
       week={week}
+      specials={specials}
     />
   );
 }
