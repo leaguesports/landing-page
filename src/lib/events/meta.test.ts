@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { fixtureSeoDescription, fixtureSeoTitle } from "./meta.ts";
+import {
+  fixtureSeoDescription,
+  fixtureSeoTitle,
+  formatFixtureStartLabel,
+} from "./meta.ts";
 
 describe("fixtureSeoTitle", () => {
   it("uses seoTitle when set", () => {
@@ -13,16 +17,42 @@ describe("fixtureSeoTitle", () => {
     );
   });
 
-  it("defaults from competition, teams, and date", () => {
-    assert.match(
+  it("defaults from competition, teams, and the Johannesburg kickoff", () => {
+    assert.equal(
       fixtureSeoTitle({
         title: "Unused",
         competition: "Rugby Championship",
         teams: [{ name: "Springboks" }, { name: "All Blacks" }],
         startsAt: "2026-09-06T16:00:00.000Z",
       }),
-      /^Springboks vs All Blacks · Rugby Championship · \d{1,2} Sept? 2026$/,
+      "Springboks vs All Blacks · Rugby Championship · Sun 6 Sept, 18:00 SAST",
     );
+  });
+
+  it("replaces a literal SAST start time placeholder in an SEO title", () => {
+    assert.equal(
+      fixtureSeoTitle({
+        title: "Abu Dhabi Grand Prix",
+        seoTitle: "Abu Dhabi Grand Prix. SAST start time",
+        startsAt: "2026-12-06T13:00:00.000Z",
+      }),
+      "Abu Dhabi Grand Prix. Sun 6 Dec, 15:00 SAST",
+    );
+  });
+});
+
+describe("formatFixtureStartLabel", () => {
+  it("formats the kickoff in Africa/Johannesburg", () => {
+    assert.equal(
+      formatFixtureStartLabel("2026-12-06T13:00:00.000Z"),
+      "Sun 6 Dec, 15:00 SAST",
+    );
+    assert.equal(
+      formatFixtureStartLabel("2026-11-22T04:00:00.000Z"),
+      "Sun 22 Nov, 06:00 SAST",
+    );
+    assert.equal(formatFixtureStartLabel(null), null);
+    assert.equal(formatFixtureStartLabel("not-a-date"), null);
   });
 });
 
@@ -46,6 +76,22 @@ describe("fixtureSeoDescription", () => {
     assert.match(
       fixtureSeoDescription({ title: "Derby", venueCount: 2 }),
       /2 venues screening/,
+    );
+    assert.equal(
+      fixtureSeoDescription({
+        title: "Abu Dhabi Grand Prix",
+        seoDescription:
+          "Abu Dhabi Grand Prix 2026 at Yas Marina. SAST start time, season-finale watch tips.",
+        startsAt: "2026-12-06T13:00:00.000Z",
+      }),
+      "Abu Dhabi Grand Prix 2026 at Yas Marina. Sun 6 Dec, 15:00 SAST, season-finale watch tips.",
+    );
+    assert.match(
+      fixtureSeoDescription({
+        title: "Derby",
+        startsAt: "2026-12-06T13:00:00.000Z",
+      }),
+      /Sun 6 Dec, 15:00 SAST/,
     );
     assert.match(
       fixtureSeoDescription({

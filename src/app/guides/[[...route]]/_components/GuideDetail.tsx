@@ -33,6 +33,7 @@ import type { Guide } from "../actions";
 import { createGuidePortableTextComponents } from "../textComponents";
 import { GuideBestForChips } from "./GuideBestForChips";
 import { getGuideJsonLd } from "./guideJsonLd";
+import { guideDisplayTitle } from "@/lib/seo/document-title";
 import { GuideHeroBand } from "./GuideHeroBand";
 import { GuideToc } from "./GuideToc";
 import { GuideUpcomingFixtures } from "./GuideUpcomingFixtures";
@@ -186,7 +187,7 @@ export async function GuideDetail({ guide }: { guide: Guide }) {
 
       <GuideHeroBand
         visual={visual}
-        title={guide.title}
+        title={guideDisplayTitle(guide.title)}
         description={guide.description}
         intent={intent}
         sport={sport}

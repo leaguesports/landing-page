@@ -47,6 +47,8 @@ describe("eventHref", () => {
     assert.equal(eventHref("f1", "monaco-grand-prix"), "/motorsport/f1/monaco-grand-prix");
     assert.equal(eventHref("f2", "anything"), "/motorsport/f2");
     assert.equal(eventHref("motogp", "qatar"), "/motorsport");
+    assert.equal(eventHref("moto-gp", "qatar"), "/motorsport");
+    assert.equal(eventHref("rugby", "springboks-vs-italy"), "/watch/rugby");
   });
 
   it("sends unknown series to Watch SEO landings", () => {

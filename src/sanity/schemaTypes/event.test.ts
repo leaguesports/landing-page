@@ -34,6 +34,7 @@ describe("event Sanity schema", () => {
       "startsAt",
       "title",
       "slug",
+      "previousSlugs",
     ]) {
       assert.ok(names.includes(field), `missing field ${field}`);
     }
@@ -65,6 +66,9 @@ describe("event Sanity schema", () => {
     assert.ok(series.includes("f1"));
     assert.ok(series.includes("premier-league"));
     assert.ok(series.includes("six-nations"));
+    assert.ok(series.includes("motogp"));
+    assert.ok(series.includes("moto-gp"));
+    assert.ok(series.includes("rugby"));
   });
 
   it("references existing venue and guide document types", () => {

@@ -1,3 +1,8 @@
+import {
+  eventSlugLookupToken,
+  resolveEventSlugRedirect,
+  type EventSlugCandidate,
+} from "@/lib/events/slug-redirect";
 import { SPORT_CATALOG } from "@/lib/sports/catalog";
 import {
   EVENTS_CMS_BY_SLUG_QUERY,
@@ -6,6 +11,7 @@ import {
 import {
   buildUpcomingFixtures,
   cmsEventsToFixtures,
+  EVENT_KICKOFF_GROQ,
   EVENTS_CMS_ON_DAY_QUERY,
   EVENTS_CMS_QUERY,
   EVENTS_SCREENINGS_ON_DAY_QUERY,
@@ -20,6 +26,7 @@ import {
 } from "@/lib/sports/events-feed";
 import { uniqueFollowedFixtureSlugs } from "@/lib/sports/hub-feed";
 import { sanityClient } from "@/sanity/client";
+import { cache } from "react";
 
 export type { UpcomingFixture } from "@/lib/sports/events-feed";
 
@@ -69,6 +76,45 @@ export async function getUpcomingFixtures(
     now,
   });
 }
+
+const EVENT_SLUG_REDIRECT_QUERY: string = `*[
+  _type == "event" && (
+    slug.current == $slug ||
+    slug.current == $baseSlug ||
+    $slug in coalesce(previousSlugs, []) ||
+    (defined($titleToken) && $titleToken != "" && title match $titleToken)
+  )
+][0...12]{
+  title,
+  "slug": slug.current,
+  previousSlugs,
+  "startsAt": ${EVENT_KICKOFF_GROQ}
+}`;
+
+/**
+ * Current event slug for an old URL. Null when the slug is already current,
+ * unknown, or ambiguous. Deduped per request for metadata and the page.
+ */
+export const findEventSlugRedirect = cache(async function findEventSlugRedirect(
+  slug: string,
+): Promise<string | null> {
+  if (!isSanityConfigured()) return null;
+  const trimmed = slug.trim().toLowerCase();
+  if (!trimmed) return null;
+  const { baseSlug } = parseFixtureSlug(trimmed);
+  const titleToken = eventSlugLookupToken(trimmed) ?? "";
+
+  try {
+    const rows = await sanityClient.fetch<EventSlugCandidate[]>(
+      EVENT_SLUG_REDIRECT_QUERY,
+      { slug: trimmed, baseSlug, titleToken },
+    );
+    return resolveEventSlugRedirect(trimmed, rows ?? []);
+  } catch (error) {
+    console.error("[events] slug redirect lookup failed", error);
+    return null;
+  }
+});
 
 /**
  * Resolve a public /events/[slug] fixture.

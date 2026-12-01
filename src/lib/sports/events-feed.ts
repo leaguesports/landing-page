@@ -387,11 +387,11 @@ function applySeo(
 }
 
 /**
- * Shared title canonicalization for merge keys and URL slugs.
- * Punctuation variants ("All Blacks" vs "All-Blacks") collapse to one token
- * so they cannot fork into two feed rows that share one /events/[slug].
+ * Slug body from before accent transliteration.
+ * "São Paulo" became "s o paulo" because ã was deleted rather than folded to a.
+ * Kept so those URLs can 301 to the transliterated slug.
  */
-export function canonicalizeFixtureTitle(title: string): string {
+export function legacyCanonicalizeFixtureTitle(title: string): string {
   return title
     .trim()
     .toLowerCase()
@@ -402,22 +402,51 @@ export function canonicalizeFixtureTitle(title: string): string {
     .replace(/\s+/g, " ");
 }
 
-function slugifyTitle(title: string): string {
-  const slug = canonicalizeFixtureTitle(title).replace(/\s+/g, "-").slice(0, 64);
+/**
+ * Shared title canonicalization for merge keys and URL slugs.
+ * Punctuation variants ("All Blacks" vs "All-Blacks") collapse to one token
+ * so they cannot fork into two feed rows that share one /events/[slug].
+ * Accents transliterate: NFD, then strip diacritics, so São Paulo is "sao paulo".
+ */
+export function canonicalizeFixtureTitle(title: string): string {
+  const folded = title.normalize("NFD").replace(/\p{M}/gu, "");
+  return legacyCanonicalizeFixtureTitle(folded);
+}
+
+function slugFromCanonical(canonical: string): string {
+  const slug = canonical.replace(/\s+/g, "-").slice(0, 64);
   return slug || "fixture";
+}
+
+function slugifyTitle(title: string): string {
+  return slugFromCanonical(canonicalizeFixtureTitle(title));
 }
 
 /**
  * URL slug from title + SA calendar day when kickoff is known.
  * Same canonical title (+ day) as normalizeFixtureKey — key and slug stay aligned.
  */
+function slugWithDay(base: string, startsAt: string | null): string {
+  const day = fixtureCalendarDay(startsAt);
+  return day ? `${base}-${day}` : base;
+}
+
 export function fixtureSlugFromTitle(
   title: string,
   startsAt: string | null = null,
 ): string {
-  const base = slugifyTitle(title);
-  const day = fixtureCalendarDay(startsAt);
-  return day ? `${base}-${day}` : base;
+  return slugWithDay(slugifyTitle(title), startsAt);
+}
+
+/** Public slug the old non-transliterating slugify would have published. */
+export function legacyFixtureSlugFromTitle(
+  title: string,
+  startsAt: string | null = null,
+): string {
+  return slugWithDay(
+    slugFromCanonical(legacyCanonicalizeFixtureTitle(title)),
+    startsAt,
+  );
 }
 
 /** Grouping key: same canonical title as the slug + SA calendar day (when known). */

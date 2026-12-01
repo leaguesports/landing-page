@@ -1,9 +1,13 @@
 import { guideHref } from "@/lib/guides/slugs";
+import { metadataTitle } from "@/lib/seo/document-title";
 import { safeSanityImageUrl } from "@/lib/sanity-image";
 import { notFound, permanentRedirect } from "next/navigation";
 import { GuideDetail } from "./_components/GuideDetail";
 import { GuidesIndex } from "./_components/GuidesIndex";
 import { getGuideBySlug, listGuides } from "./actions";
+
+/** Sanity guide edits go live without a redeploy. */
+export const revalidate = 300;
 
 type GuidesPageParams = { route?: string[] };
 
@@ -51,7 +55,7 @@ export async function generateMetadata({
   const images = imageUrl ? [imageUrl] : [];
 
   return {
-    title: guide.title,
+    title: metadataTitle(guide.title),
     description: guide.description,
     openGraph: {
       title: guide.title,

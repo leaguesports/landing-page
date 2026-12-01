@@ -79,6 +79,7 @@ const SPORT_ENUMS = new Set([
   "f1",
   "f2",
   "motogp",
+  "moto-gp",
 ]);
 
 declare global {

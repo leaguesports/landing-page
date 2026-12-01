@@ -30,6 +30,8 @@ export const EVENT_SERIES_OPTIONS = [
   { title: "Formula 1", value: "f1" },
   { title: "Formula 2", value: "f2" },
   { title: "MotoGP", value: "motogp" },
+  { title: "MotoGP", value: "moto-gp" },
+  { title: "Rugby", value: "rugby" },
 ] as const;
 
 export const eventFaqType = defineType({
@@ -127,6 +129,14 @@ export const eventType = defineType({
       title: "Slug",
       type: "slug",
       options: { source: "title", maxLength: 96 },
+    }),
+    defineField({
+      name: "previousSlugs",
+      title: "Previous slugs",
+      type: "array",
+      of: [defineArrayMember({ type: "string" })],
+      description:
+        "Old /events slugs that should 301 to this fixture. Date-suffix moves are detected without this.",
     }),
     defineField({
       name: "sport",
