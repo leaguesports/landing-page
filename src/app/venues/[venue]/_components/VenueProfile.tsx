@@ -251,6 +251,7 @@ export async function VenueProfile({
                       pageType="venue"
                       slug={venue.slug}
                       surface="light"
+                      venueName={venue.name}
                     />
                   );
                 })}

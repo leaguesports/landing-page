@@ -1,7 +1,6 @@
 "use client";
 
 import { track, type PageType } from "@/lib/analytics/track";
-import { RESERVE_LABEL } from "@/lib/specials/match";
 
 export function ReserveLink({
   href,
@@ -9,12 +8,16 @@ export function ReserveLink({
   slug,
   sport,
   className,
+  venueName,
+  label = "Reserve",
 }: {
   href: string;
   pageType: PageType;
   slug?: string | null;
   sport?: string | null;
   className: string;
+  venueName: string;
+  label?: string;
 }) {
   return (
     <a
@@ -22,6 +25,7 @@ export function ReserveLink({
       target="_blank"
       rel="noopener noreferrer"
       className={className}
+      aria-label={`Reserve or enquire at ${venueName}`}
       onClick={() => {
         track("cta_click", {
           page_type: pageType,
@@ -32,7 +36,7 @@ export function ReserveLink({
         });
       }}
     >
-      {RESERVE_LABEL}
+      {label}
     </a>
   );
 }

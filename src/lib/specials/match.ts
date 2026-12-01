@@ -7,7 +7,6 @@ import {
 } from "../sports/events-feed.ts";
 import type { VenueSpecial } from "../../sanity/schemaTypes/special.ts";
 
-export const RESERVE_LABEL = "Reserve / Enquire";
 export const WEEKEND_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 
 export type SpecialFixtureRef = {
