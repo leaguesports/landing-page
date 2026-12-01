@@ -8,6 +8,7 @@ import { highlightFixtureVenues, withFeaturedVenueCards } from "@/lib/events/hig
 import { fixtureProfileKeywords } from "@/lib/events/profile";
 import { eventDetailListHref, eventMoreSportLabel } from "@/lib/events/scope";
 import { fixtureSeoDescription, fixtureSeoTitle } from "@/lib/events/meta";
+import { metadataTitle } from "@/lib/seo/document-title";
 import { selectCtaMatrix } from "@/lib/conversion/cta-matrix";
 import { missingObjectOgTitle } from "@/lib/conversion/deep-links";
 import { buildFixtureWhatsAppShare } from "@/lib/events/whatsapp-share";
@@ -25,7 +26,12 @@ import { getSiteBaseUrl } from "@/lib/site-url";
 import { SPORT_CATALOG } from "@/lib/sports/catalog";
 import { formatFixtureWhen } from "@/lib/sports/events-feed";
 import { fixturePublicSlugs } from "@/lib/sports/events-path";
-import { getFixtureBySlug, getUpcomingFixtures } from "@/services/events";
+import {
+  findEventSlugRedirect,
+  getFixtureBySlug,
+  getUpcomingFixtures,
+} from "@/services/events";
+import { permanentRedirect } from "next/navigation";
 import { getVenueCardsBySlugs } from "@/services/venueHub";
 import type { Metadata } from "next";
 
@@ -53,6 +59,8 @@ export async function generateMetadata({
     weekendPrefetch,
   ]);
   if (!fixture) {
+    const target = await findEventSlugRedirect(slug);
+    if (target && target !== slug) permanentRedirect(`/events/${target}`);
     const title = missingObjectOgTitle("event", slug);
     return { title, robots: { index: false, follow: false } };
   }
@@ -84,7 +92,7 @@ export async function generateMetadata({
   const circuitImage = weekend ? openF1CircuitImageUrl(weekend.meeting) : null;
 
   return {
-    title,
+    title: metadataTitle(title),
     description,
     alternates: { canonical },
     openGraph: {
@@ -138,6 +146,8 @@ export default async function EventFixturePage({ params }: PageProps) {
     weekendPrefetch,
   ]);
   if (!fixture) {
+    const target = await findEventSlugRedirect(slug);
+    if (target && target !== slug) permanentRedirect(`/events/${target}`);
     return (
       <div className="min-h-screen bg-[#0c0f0c] text-white">
         <DeepLinkRecovery kind="event" objectName={slug} />

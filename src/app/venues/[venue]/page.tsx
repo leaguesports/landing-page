@@ -1,11 +1,12 @@
 import { missingObjectOgTitle } from "@/lib/conversion/deep-links";
 import { sanityImageUrl } from "@/lib/venues/photo";
 import {
+  venueDocumentTitle,
   venueProfileDescription,
   venueProfileKeywords,
   venueProfileKind,
-  venueProfileTitle,
 } from "@/lib/venues/profile-seo";
+import { metadataTitle } from "@/lib/seo/document-title";
 import { loadEventKickoffs } from "@/lib/venues/event-kickoffs";
 import {
   buildWatchVenueWeek,
@@ -70,13 +71,13 @@ export async function generateMetadata({
     };
   }
 
-  const title = venueProfileTitle(venue);
+  const title = venueDocumentTitle(venue);
   const description = venueProfileDescription(venue);
   const canonicalUrl = `${getBaseUrl()}/venues/${venue.slug}`;
   const ogImage = venueOgImageUrl(venue);
 
   return {
-    title,
+    title: metadataTitle(title),
     description,
     keywords: venueProfileKeywords(venue),
     openGraph: {

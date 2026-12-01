@@ -34,12 +34,17 @@ describe("VENUE_PROJECTION", () => {
     }
   });
 
+  it("requests venue SEO metadata for the document title and description", () => {
+    assert.match(VENUE_PROJECTION, /metadata\{[\s\S]*title/);
+    assert.match(VENUE_PROJECTION, /metadata\{[\s\S]*description/);
+    assert.match(VENUE_PROJECTION, /metadata\{[\s\S]*ogTitle/);
+    assert.match(VENUE_PROJECTION, /metadata\{[\s\S]*ogDescription/);
+  });
+
   it("does not request unused or undeclared CMS fields", () => {
     const forbidden = [
       "crowdLevel",
-      "metadata",
       "ogImage",
-      "ogTitle",
       "updated_at",
       "claim_request",
       "heroImage",

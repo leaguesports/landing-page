@@ -166,6 +166,7 @@ export const SERIES_TO_SPORT: Record<string, string> = {
   f1: "motorsport",
   f2: "motorsport",
   motogp: "motorsport",
+  "moto-gp": "motorsport",
   wrc: "motorsport",
   gt3: "motorsport",
   "formula-1": "motorsport",

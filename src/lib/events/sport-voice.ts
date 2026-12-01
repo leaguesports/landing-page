@@ -129,6 +129,7 @@ const SLUG_ALIASES: Record<string, keyof typeof VOICES> = {
   "formula-1": "motorsport",
   "formula-2": "motorsport",
   motogp: "motorsport",
+  "moto-gp": "motorsport",
   wrc: "motorsport",
   gt3: "motorsport",
   karting: "motorsport",
@@ -166,7 +167,7 @@ function voiceKey(input: {
   if (/\btennis\b/.test(text)) return "tennis";
   if (/\bpadel\b/.test(text)) return "padel";
   if (/\bdarts?\b/.test(text)) return "darts";
-  if (/\b(formula\s*[12]|motorsport|motogp|grand prix|\bf1\b|wrc)\b/.test(text) || input.circuitLine?.trim()) {
+  if (/\b(formula\s*[12]|motorsport|moto-?gp|grand prix|\bf1\b|wrc)\b/.test(text) || input.circuitLine?.trim()) {
     return "motorsport";
   }
   return null;

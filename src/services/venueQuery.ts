@@ -66,6 +66,13 @@ export type Venue = {
   upcoming_screenings?: VenueScreening[] | null;
   /** Hole-by-hole golf scorecard when the venue hosts golf. */
   golfCourse?: GolfCourseCms | null;
+  /** Sanity `metadata` object. `title` may be unset; ogTitle and description often are. */
+  metadata?: {
+    title?: string | null;
+    description?: string | null;
+    ogTitle?: string | null;
+    ogDescription?: string | null;
+  } | null;
 };
 
 /** Full venue document for venue detail pages (watch/play from linked sports). */
@@ -99,6 +106,7 @@ export type VenueRow = {
   website?: string | null;
   upcoming_screenings?: VenueScreening[] | null;
   golfCourse?: GolfCourseCms | null;
+  metadata?: Venue["metadata"];
 };
 
 /**
@@ -194,6 +202,12 @@ export const VENUE_PROJECTION = `
     _id,
     name,
     "slug": slug.current,
+  },
+  metadata{
+    title,
+    description,
+    ogTitle,
+    ogDescription
   },
   ${GOLF_COURSE_PROJECTION},
 `;
@@ -316,7 +330,35 @@ export function mapVenueRow(row: VenueRow): VenueDetail | null {
       (s) => s?.title && s?.startsAt,
     ),
     golfCourse: mapGolfCourse(row.golfCourse),
+    metadata: mapVenueMetadata(row.metadata),
   };
+}
+
+function metaString(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const text = value.trim();
+  return text || null;
+}
+
+function mapVenueMetadata(
+  value: VenueRow["metadata"],
+): Venue["metadata"] {
+  if (!value) return null;
+  const metadata = {
+    title: metaString(value.title),
+    description: metaString(value.description),
+    ogTitle: metaString(value.ogTitle),
+    ogDescription: metaString(value.ogDescription),
+  };
+  if (
+    !metadata.title &&
+    !metadata.description &&
+    !metadata.ogTitle &&
+    !metadata.ogDescription
+  ) {
+    return null;
+  }
+  return metadata;
 }
 
 export function mapGolfCourse(

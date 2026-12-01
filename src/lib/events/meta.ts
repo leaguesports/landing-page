@@ -13,16 +13,45 @@ export type FixtureMetaInput = {
   circuitLine?: string | null;
 };
 
-function formatMetaDate(iso: string | null | undefined): string | null {
+const START_TIME_PLACEHOLDER = /sast start time/gi;
+
+/**
+ * Kickoff for titles and descriptions, in Africa/Johannesburg.
+ * Example: "Sun 6 Dec, 15:00 SAST".
+ */
+export function formatFixtureStartLabel(
+  iso: string | null | undefined,
+): string | null {
   if (!iso) return null;
   const parsed = new Date(iso);
   if (Number.isNaN(parsed.getTime())) return null;
-  return parsed.toLocaleDateString("en-ZA", {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    weekday: "short",
     day: "numeric",
     month: "short",
-    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
     timeZone: FIXTURE_TIMEZONE,
-  });
+  }).formatToParts(parsed);
+  const value = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+  const weekday = value("weekday");
+  const day = value("day");
+  const month = value("month");
+  const hour = value("hour");
+  const minute = value("minute");
+  if (!weekday || !day || !month || !hour || !minute) return null;
+  return `${weekday} ${day} ${month}, ${hour}:${minute} SAST`;
+}
+
+function withRealStartTime(
+  text: string,
+  iso: string | null | undefined,
+): string {
+  const label = formatFixtureStartLabel(iso);
+  if (!label) return text;
+  return text.replace(START_TIME_PLACEHOLDER, label);
 }
 
 function teamLine(input: FixtureMetaInput): string {
@@ -34,38 +63,54 @@ function teamLine(input: FixtureMetaInput): string {
   return input.title.trim();
 }
 
-/** Document title / H1: seoTitle, else competition / teams / date. */
+/** Document title / H1: seoTitle, else competition / teams / SAST kickoff. */
 export function fixtureSeoTitle(input: FixtureMetaInput): string {
   const override = input.seoTitle?.trim();
-  if (override) return override;
+  if (override) return withRealStartTime(override, input.startsAt);
 
   const bits = [teamLine(input)];
   const competition = input.competition?.trim();
   if (competition) bits.push(competition);
-  const date = formatMetaDate(input.startsAt);
-  if (date) bits.push(date);
+  const when = formatFixtureStartLabel(input.startsAt);
+  if (when) bits.push(when);
   return bits.join(" · ");
+}
+
+function withKickoff(sentence: string, when: string | null): string {
+  if (!when) return sentence;
+  return sentence.replace(/\.\s*$/, `, ${when}.`);
 }
 
 export function fixtureSeoDescription(input: FixtureMetaInput): string {
   const override = input.seoDescription?.trim();
-  if (override) return override;
+  if (override) return withRealStartTime(override, input.startsAt);
 
   const intro = fixturePlainText(input.seoIntro ?? "");
   if (intro) {
-    if (intro.length <= 160) return intro;
-    const clipped = intro.slice(0, 157).replace(/\s+\S*$/, "");
+    const timed = withRealStartTime(intro, input.startsAt);
+    if (timed.length <= 160) return timed;
+    const clipped = timed.slice(0, 157).replace(/\s+\S*$/, "");
     return `${clipped}…`;
   }
 
   const title = teamLine(input);
+  const when = formatFixtureStartLabel(input.startsAt);
   const venueCount = input.venueCount ?? 0;
   const circuit = input.circuitLine?.trim();
   if (venueCount > 0) {
-    return `Live updates for ${title} plus ${venueCount} venue${venueCount === 1 ? "" : "s"} screening nearby.`;
+    return withKickoff(
+      `Live updates for ${title} plus ${venueCount} venue${venueCount === 1 ? "" : "s"} screening nearby.`,
+      when,
+    );
   }
   if (circuit) {
-    return `Weekend timetable and watch options for ${title} at ${circuit} on LeagueSports.`;
+    return withKickoff(
+      `Weekend timetable and watch options for ${title} at ${circuit} on LeagueSports.`,
+      when,
+    );
   }
-  return `Live feed and watch options for ${title} on LeagueSports.`;
+  return withKickoff(
+    `Live feed and watch options for ${title} on LeagueSports.`,
+    when,
+  );
 }

@@ -20,9 +20,17 @@ import { venueSupportsWatch } from "./watch-chrome.ts";
 
 export type VenueProfileKind = "watch" | "play" | "hybrid" | "listing";
 
+export type VenuePageMetadata = {
+  title?: string | null;
+  description?: string | null;
+  ogTitle?: string | null;
+  ogDescription?: string | null;
+};
+
 export type VenueProfileInput = VenueTemplateInput & {
   name?: string | null;
   slug?: string | null;
+  metadata?: VenuePageMetadata | null;
   phone?: string | null;
   whatsapp?: string | null;
   website?: string | null;
@@ -253,8 +261,37 @@ export function venueProfileLede(venue: VenueProfileInput): string {
   ]);
 }
 
+function metaText(value: string | null | undefined): string {
+  return value?.replace(/\s+/g, " ").trim() ?? "";
+}
+
+/** `<title>`: metadata.title, then ogTitle, then the generated title. */
+export function venueDocumentTitle(venue: VenueProfileInput): string {
+  const meta = venue.metadata;
+  return metaText(meta?.title) || metaText(meta?.ogTitle) || venueProfileTitle(venue);
+}
+
+/**
+ * Meta description. Editorial metadata wins. The generated play fallback
+ * drops "X is where you can play Y" and the amenity line ("Food and parking").
+ */
 export function venueProfileDescription(venue: VenueProfileInput): string {
-  return clamp(venueProfileLede(venue));
+  const meta = venue.metadata;
+  const editorial = metaText(meta?.description) || metaText(meta?.ogDescription);
+  if (editorial) return clamp(editorial);
+  if (venueProfileKind(venue) !== "play") return clamp(venueProfileLede(venue));
+
+  const name = nameOf(venue);
+  const place = placeOf(venue);
+  const where = place ? ` in ${place}` : "";
+  const facilities = facilityBits(venue);
+  return clamp(
+    joinSentences([
+      `${name}${where}`,
+      facilities.length ? englishList(facilities) : null,
+      "Facilities and directions are on this page",
+    ]),
+  );
 }
 
 export function venueProfileAbout(description: unknown): string[] {

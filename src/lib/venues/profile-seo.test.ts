@@ -4,6 +4,7 @@ import {
   venueDirectoryLinks,
   venueProfileAbout,
   venueProfileCrumbs,
+  venueDocumentTitle,
   venueProfileDescription,
   venueProfileFaqs,
   venueProfileKind,
@@ -124,5 +125,45 @@ describe("venue profile copy", () => {
       false,
     );
     assert.match(venueProfileFaqs(sportsBar)[0]?.answer ?? "", /Cradock Ave/);
+  });
+
+  it("uses Sanity metadata for the title and description when it is set", () => {
+    const karting: VenueProfileInput = {
+      ...court,
+      name: "Go Karting Tyger Valley",
+      metadata: {
+        title: null,
+        ogTitle:
+          "Extreme Go Karting Tyger Valley — Indoor Karting in Bellville, Cape Town",
+        description:
+          "Indoor karting on the mezzanine at Tyger Valley Centre, Bellville. Sessions from R150; book WhatsApp first.",
+      },
+    };
+    assert.equal(
+      venueDocumentTitle(karting),
+      "Extreme Go Karting Tyger Valley — Indoor Karting in Bellville, Cape Town",
+    );
+    assert.match(venueProfileDescription(karting), /Tyger Valley Centre/);
+    assert.equal(
+      venueDocumentTitle({
+        ...karting,
+        metadata: { title: "Custom title", ogTitle: "Ignored og title" },
+      }),
+      "Custom title",
+    );
+  });
+
+  it("drops the play boilerplate from the generated meta description", () => {
+    const withFood: VenueProfileInput = {
+      ...court,
+      has_food_menu: true,
+      has_parking: true,
+    };
+    const description = venueProfileDescription(withFood);
+    assert.equal(/is where you can play/i.test(description), false);
+    assert.equal(/food and parking/i.test(description), false);
+    assert.match(description, /Action Padel in Century City, Cape Town/);
+    assert.match(description, /2 outdoor courts/);
+    assert.match(venueProfileLede(withFood), /is where you can play padel/);
   });
 });
