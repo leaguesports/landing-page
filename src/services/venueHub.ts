@@ -278,7 +278,11 @@ const VENUE_CARDS_BY_SLUG_QUERY = `*[
     name,
     image,
     "slug": slug.current
-  }
+  },
+  "phone": coalesce(contact.phone, contactInfo.phone, phone),
+  "whatsapp": coalesce(contact.whatsapp, contactInfo.whatsapp, whatsapp),
+  "website": coalesce(contact.website, contactInfo.website, website),
+  "bookingUrl": coalesce(bookingUrl, contact.bookingUrl, contactInfo.bookingUrl)
 }`;
 
 function venueCardFromDetail(venue: VenueDetail): FeaturedHomeVenue | null {
@@ -338,7 +342,15 @@ export async function getVenueCardsBySlugs(
       });
       if (!detail) continue;
       const card = venueCardFromDetail(detail);
-      if (card) bySlug.set(card.slug, card);
+      if (card) {
+        bySlug.set(card.slug, {
+          ...card,
+          bookingUrl: detail.bookingUrl ?? null,
+          website: detail.website ?? null,
+          phone: detail.phone ?? null,
+          whatsapp: detail.whatsapp ?? null,
+        });
+      }
     }
     return wanted.flatMap((slug) => {
       const card = bySlug.get(slug);

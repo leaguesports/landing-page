@@ -1,4 +1,5 @@
 import { DeepLinkLand } from "@/components/conversion/DeepLinkLand";
+import { SpecialOffer } from "@/components/specials/SpecialOffer";
 import { isVenueClaimable } from "@/lib/venues/contact-cta";
 import { scoreboardHeroImage } from "@/lib/venues/gallery";
 import {
@@ -19,6 +20,12 @@ import {
   venueProfileKind,
   venueProfileLede,
 } from "@/lib/venues/profile-seo";
+import {
+  reserveHrefForSpecial,
+  reserveHrefForVenue,
+  reserveMessageForSpecial,
+} from "@/lib/specials/match";
+import type { VenueSpecial } from "@/sanity/schemaTypes/special";
 import type { WatchVenueWeek } from "@/lib/venues/watch-week";
 import { hasVenueCoordinates, type VenueDetail } from "@/services/venues";
 import { ChevronRight, Globe, Mail, MapPin, MessageCircle, Phone, Star } from "lucide-react";
@@ -160,11 +167,13 @@ export async function VenueProfile({
   mapsUrl,
   jsonLd,
   week,
+  specials,
 }: {
   venue: VenueDetail;
   mapsUrl: string;
   jsonLd: unknown;
   week: WatchVenueWeek | null;
+  specials: VenueSpecial[];
 }) {
   const kind = venueProfileKind(venue);
   const headings = venueProfileHeadings(venue);
@@ -224,6 +233,29 @@ export async function VenueProfile({
             <h1 className="mt-2 font-display text-5xl tracking-wide text-zinc-950 sm:text-7xl">
               {headings.shortName}
             </h1>
+            {specials.length > 0 ? (
+              <div className="mt-6 space-y-3">
+                {specials.map((special) => {
+                  const message = reserveMessageForSpecial(special);
+                  const href =
+                    reserveHrefForSpecial(special, message) ??
+                    reserveHrefForVenue(venue, message);
+                  return (
+                    <SpecialOffer
+                      key={special.id}
+                      title={special.title}
+                      offer={special.offer}
+                      imageUrl={special.imageUrl}
+                      imageAlt={special.imageAlt}
+                      href={href}
+                      pageType="venue"
+                      slug={venue.slug}
+                      surface="light"
+                    />
+                  );
+                })}
+              </div>
+            ) : null}
             <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-zinc-600">
               {typeof venue.rating === "number" ? (
                 <p className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 font-medium text-amber-800">

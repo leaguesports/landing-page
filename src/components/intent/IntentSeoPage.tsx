@@ -7,6 +7,7 @@ import { IntentHub } from "@/components/intent/IntentHub";
 import { IntentNav } from "@/components/intent/IntentNav";
 import { IntentVenuesSection } from "@/components/intent/IntentVenuesSection";
 import { WatchCityExperience } from "@/components/intent/WatchCityExperience";
+import { ThisWeekendStrip } from "@/components/specials/ThisWeekendStrip";
 import { WatchCityFooter } from "@/components/intent/WatchCityFooter";
 import {
   intentBrowseDescription,
@@ -66,8 +67,10 @@ import type { IntentKind } from "@/lib/intent/paths";
 import { intentPath } from "@/lib/intent/paths";
 import { isWatchCityHubLocation, resolveIntentRoute } from "@/lib/intent/routes";
 import type { UpcomingFixture } from "@/lib/sports/events-feed";
+import { buildWeekendStrip, type AreaScreening } from "@/lib/specials/weekend";
 import { getSiteBaseUrl } from "@/lib/site-url";
 import { sanityImageUrl } from "@/lib/venues/photo";
+import { loadSpecials } from "@/services/specials";
 import { resolveVenueImage, type VenueDetail } from "@/services/venues";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -120,6 +123,32 @@ function metaDescriptionExtras(
       ? `${enrichment.screeningHighlights.length} upcoming ${enrichment.screeningHighlights.length === 1 ? "screening" : "screenings"} listed.`
       : null;
   return { amenityHint, screeningHint };
+}
+
+function areaScreenings(venues: readonly VenueDetail[]): AreaScreening[] {
+  return venues.flatMap((venue) =>
+    (venue.upcoming_screenings ?? []).flatMap((item) => {
+      const title = item.title?.trim() ?? "";
+      if (!title) return [];
+      return [{ venueSlug: venue.slug, title, startsAt: item.startsAt ?? null }];
+    }),
+  );
+}
+
+function watchWeekendCards(input: {
+  fixtures: UpcomingFixture[];
+  venues: VenueDetail[];
+  specials: Awaited<ReturnType<typeof loadSpecials>>;
+  sportSlug?: string | null;
+}) {
+  return buildWeekendStrip({
+    fixtures: input.fixtures,
+    areaVenueSlugs: new Set(input.venues.map((venue) => venue.slug)),
+    areaScreenings: areaScreenings(input.venues),
+    specials: input.specials,
+    now: new Date(),
+    sportSlug: input.sportSlug,
+  });
 }
 
 function watchHubPhoto(venue: VenueDetail): string | null {
@@ -310,9 +339,10 @@ async function WatchOnlyCityPage({
   fixturesView: boolean;
   siteUrl: string;
 }) {
-  const [venueRows, fixtures] = await Promise.all([
+  const [venueRows, fixtures, specials] = await Promise.all([
     getWatchVenuesInLocation(location.slug),
     loadWatchCityFixtures(),
+    loadSpecials(),
   ]);
   const venues = dedupeVenuesBySlug(venueRows);
   const title = watchCityHubHeading(location.title);
@@ -341,6 +371,9 @@ async function WatchOnlyCityPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <IntentNav intent="watch" locationTitle={location.title} />
+      <ThisWeekendStrip
+        cards={watchWeekendCards({ fixtures, venues, specials })}
+      />
       {/*
         Fixture strip and venue cards render before FAQ. Do not wrap this
         block in Suspense — a hole streams FAQ ahead of the cards.
@@ -678,7 +711,7 @@ export async function IntentSeoPage({
   if (!location) notFound();
 
   const guideCitySlug = location.parentSlug || location.slug;
-  const [results, nearby, fixtures, citySports] = await Promise.all([
+  const [results, nearby, fixtures, citySports, specials] = await Promise.all([
     getVenuesByLocationAndActivityWithFallback(
       intent,
       resolved.locationSlug,
@@ -690,6 +723,7 @@ export async function IntentSeoPage({
     intent === "watch"
       ? listWatchSportsInLocation(guideCitySlug)
       : Promise.resolve([]),
+    intent === "watch" ? loadSpecials() : Promise.resolve([]),
   ]);
   const venues =
     intent === "watch" ? dedupeVenuesBySlug(results.venues) : results.venues;
@@ -768,6 +802,16 @@ export async function IntentSeoPage({
         activityName={activity.name}
         locationTitle={location.title}
       />
+      {intent === "watch" ? (
+        <ThisWeekendStrip
+          cards={watchWeekendCards({
+            fixtures,
+            venues,
+            specials,
+            sportSlug: activity.sportSlug,
+          })}
+        />
+      ) : null}
       {/*
         Fixture strip and venue cards render here, before FAQ, from data
         already awaited above. Do not wrap the list in Suspense — a hole

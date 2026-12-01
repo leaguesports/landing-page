@@ -13,6 +13,11 @@ export type FeaturedHomeVenue = {
   sports: { slug: string; name: string }[];
   imageUrl: string;
   imageAlt: string;
+  /** Present on event-page cards when the venue document has a contact. */
+  bookingUrl?: string | null;
+  website?: string | null;
+  phone?: string | null;
+  whatsapp?: string | null;
 };
 
 type PhotoVenue = {

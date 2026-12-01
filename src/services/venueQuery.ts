@@ -63,6 +63,8 @@ export type Venue = {
   /** `contactInfo.email`, with the same contact coalesce as phone. */
   email?: string | null;
   website?: string | null;
+  /** Optional booking link. Absent on documents that have not added one. */
+  bookingUrl?: string | null;
   upcoming_screenings?: VenueScreening[] | null;
   /** Hole-by-hole golf scorecard when the venue hosts golf. */
   golfCourse?: GolfCourseCms | null;
@@ -104,6 +106,7 @@ export type VenueRow = {
   whatsapp?: string | null;
   email?: string | null;
   website?: string | null;
+  bookingUrl?: string | null;
   upcoming_screenings?: VenueScreening[] | null;
   golfCourse?: GolfCourseCms | null;
   metadata?: Venue["metadata"];
@@ -167,6 +170,7 @@ export const VENUE_PROJECTION = `
   "whatsapp": coalesce(contact.whatsapp, contactInfo.whatsapp, whatsapp),
   "email": coalesce(contact.email, contactInfo.email, email),
   "website": coalesce(contact.website, contactInfo.website, website),
+  "bookingUrl": coalesce(bookingUrl, contact.bookingUrl, contactInfo.bookingUrl),
   "has_generator_backup": coalesce(amenities.has_generator_backup, has_generator_backup),
   "has_big_screens": coalesce(amenities.has_big_screens, has_big_screens),
   "has_live_audio": coalesce(amenities.has_live_audio, has_live_audio),
@@ -326,6 +330,7 @@ export function mapVenueRow(row: VenueRow): VenueDetail | null {
     whatsapp: row.whatsapp?.trim() || null,
     email: row.email?.trim() || null,
     website: row.website ?? null,
+    bookingUrl: row.bookingUrl?.trim() || null,
     upcoming_screenings: (row.upcoming_screenings ?? []).filter(
       (s) => s?.title && s?.startsAt,
     ),

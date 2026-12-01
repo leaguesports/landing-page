@@ -166,6 +166,13 @@ export function buildIntentActivity(input: {
   };
 }
 
+/** Display name for a known series slug. Null when the slug is not in the map. */
+export function knownSeriesLabel(slug: string | null | undefined): string | null {
+  const normalized = normalizeSportSlug(slug);
+  if (!normalized) return null;
+  return SERIES_DISPLAY[normalized] ?? null;
+}
+
 /** True when slug is a catalog sport, series alias, or known series display key. */
 export function isAllowlistedActivitySlug(slug: string | null | undefined): boolean {
   const normalized = normalizeSportSlug(slug);

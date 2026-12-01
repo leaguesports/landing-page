@@ -6,6 +6,7 @@
 
 import type { FixtureRelatedLink } from "./links.ts";
 import { eventSportVoice } from "./sport-voice.ts";
+import { knownSeriesLabel } from "../intent/activity.ts";
 import { FIXTURE_TIMEZONE } from "../sports/events-feed.ts";
 
 export type FixtureProfileVenue = {
@@ -86,6 +87,8 @@ function uniqueTexts(values: Array<string | null | undefined>): string[] {
 function readableSeries(series: string | null | undefined): string | null {
   const text = series?.trim() ?? "";
   if (!text) return null;
+  const known = knownSeriesLabel(text);
+  if (known) return known;
   if (text === text.toLowerCase() && text.includes("-")) return null;
   return text;
 }

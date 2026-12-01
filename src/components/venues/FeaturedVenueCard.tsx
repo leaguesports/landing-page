@@ -5,13 +5,20 @@ import Image from "next/image";
 import Link from "next/link";
 
 /** Photo card shared with the home featured-venues row. */
-export function FeaturedVenueCard({ venue }: { venue: FeaturedHomeVenue }) {
+export function FeaturedVenueCard({
+  venue,
+  fill = true,
+}: {
+  venue: FeaturedHomeVenue;
+  /** Stretch with the grid cell. Off when a sibling (the reserve row) sits under the photo. */
+  fill?: boolean;
+}) {
   const photo = venue.imageUrl.trim();
 
   return (
     <Link
       href={`/venues/${venue.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#141814] transition-colors hover:border-white/30"
+      className={`group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#141814] transition-colors hover:border-white/30 ${fill ? "h-full" : "h-auto"}`}
       data-featured-venue-card={venue.slug}
     >
       <span className="relative block aspect-[16/10] bg-zinc-900">

@@ -32,6 +32,7 @@ import {
   getUpcomingFixtures,
 } from "@/services/events";
 import { permanentRedirect } from "next/navigation";
+import { loadSpecials } from "@/services/specials";
 import { getVenueCardsBySlugs } from "@/services/venueHub";
 import type { Metadata } from "next";
 
@@ -212,7 +213,10 @@ export default async function EventFixturePage({ params }: PageProps) {
   });
 
   const highlighted = highlightFixtureVenues(fixture.venues, fixture.hostVenue?.slug);
-  const fetchedVenueCards = await getVenueCardsBySlugs(highlighted.map((venue) => venue.slug));
+  const [fetchedVenueCards, specials] = await Promise.all([
+    getVenueCardsBySlugs(highlighted.map((venue) => venue.slug)),
+    loadSpecials(),
+  ]);
   const venueCards = withFeaturedVenueCards(
     highlighted,
     fetchedVenueCards,
@@ -251,6 +255,7 @@ export default async function EventFixturePage({ params }: PageProps) {
       venueCards={venueCards}
       circuitLine={weekend ? openF1CircuitLine(weekend.meeting) : null}
       jsonLd={jsonLd}
+      specials={specials}
     />
   );
 }
