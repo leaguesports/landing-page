@@ -68,12 +68,15 @@ export function screeningVenueSuburb(
 
 /**
  * Every screening venue, grouped by area.
- * Host stays first inside its area. Areas and the rest of the names sort A–Z.
+ * Host stays first inside its area. Areas sort A–Z.
+ * `preferredArea` (a watch page's own city) is pinned first; the rest stay A–Z.
+ * Omit it on event pages, which have no page city.
  * Nothing is dropped for count or city.
  */
 export function groupScreeningVenuesByArea<T extends ScreeningVenueRef>(
   venues: readonly T[],
   hostSlug?: string | null,
+  preferredArea?: string | null,
 ): ScreeningVenueGroup<T>[] {
   const host = hostSlug?.trim().toLowerCase() ?? "";
   const groups = new Map<string, ScreeningVenueGroup<T>>();
@@ -90,8 +93,16 @@ export function groupScreeningVenuesByArea<T extends ScreeningVenueRef>(
     groups.set(area.toLowerCase(), group);
   }
 
+  const pinned = preferredArea?.replace(/\s+/g, " ").trim().toLowerCase() ?? "";
   return [...groups.values()]
-    .sort((a, b) => a.area.localeCompare(b.area, "en"))
+    .sort((a, b) => {
+      if (pinned) {
+        const aPin = a.area.toLowerCase() === pinned ? 0 : 1;
+        const bPin = b.area.toLowerCase() === pinned ? 0 : 1;
+        if (aPin !== bPin) return aPin - bPin;
+      }
+      return a.area.localeCompare(b.area, "en");
+    })
     .map((group) => ({
       area: group.area,
       venues: [...group.venues].sort((a, b) => {

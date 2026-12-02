@@ -126,15 +126,20 @@ describe("venuesForWatchAreaFixture", () => {
         { slug: "local-only", name: "Local Only", area: "Johannesburg" },
       ],
     });
-    const groups = groupWatchAreaFixtureVenues(refs);
+    const alphabetical = groupWatchAreaFixtureVenues(refs);
     assert.deepEqual(
-      groups.map((group) => ({
+      alphabetical.map((group) => group.area),
+      ["Cape Town", "Johannesburg"],
+    );
+    const localFirst = groupWatchAreaFixtureVenues(refs, null, "Johannesburg");
+    assert.deepEqual(
+      localFirst.map((group) => ({
         area: group.area,
         slugs: group.venues.map((venue) => venue.slug),
       })),
       [
-        { area: "Cape Town", slugs: ["firemans-arms-cape-town", "mitchells"] },
         { area: "Johannesburg", slugs: ["beer-park-sandton", "local-only"] },
+        { area: "Cape Town", slugs: ["firemans-arms-cape-town", "mitchells"] },
       ],
     );
     assert.equal(

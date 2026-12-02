@@ -34,6 +34,40 @@ describe("groupScreeningVenuesByArea", () => {
     );
   });
 
+  it("keeps alphabetical cities when no page city is set", () => {
+    const groups = groupScreeningVenuesByArea(venues, null);
+    assert.deepEqual(
+      groups.map((group) => group.area),
+      ["Cape Town", "Johannesburg"],
+    );
+  });
+
+  it("pins the page city first and leaves the other cities alphabetical", () => {
+    const groups = groupScreeningVenuesByArea(
+      [
+        ...venues,
+        { slug: "durban-bar", name: "Durban Bar", area: "Durban" },
+        { slug: "pretoria-bar", name: "Pretoria Bar", area: "Pretoria" },
+      ],
+      null,
+      "Johannesburg",
+    );
+    assert.deepEqual(
+      groups.map((group) => group.area),
+      ["Johannesburg", "Cape Town", "Durban", "Pretoria"],
+    );
+    const preview = previewScreeningGroups(groups, 3);
+    assert.deepEqual(
+      preview.groups[0]?.area,
+      "Johannesburg",
+    );
+    assert.ok(preview.groups.every((group, index) => index === 0 || group.area !== "Johannesburg"));
+    assert.equal(
+      preview.groups.reduce((sum, group) => sum + group.venues.length, 0),
+      3,
+    );
+  });
+
   it("labels a missing city as Other and does not cap the list at four", () => {
     const groups = groupScreeningVenuesByArea([
       { slug: "a", name: "A", area: "" },

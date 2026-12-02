@@ -178,6 +178,7 @@ export function venuesForWatchAreaFixture(input: {
 export function groupWatchAreaFixtureVenues(
   venues: readonly ScreeningVenueRef[],
   hostSlug?: string | null,
+  pageCity?: string | null,
 ): ScreeningVenueGroup<ScreeningVenueRef>[] {
-  return groupScreeningVenuesByArea(venues, hostSlug);
+  return groupScreeningVenuesByArea(venues, hostSlug, pageCity);
 }

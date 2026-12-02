@@ -206,7 +206,11 @@ export function WatchSportAreaPage({
       localVenues,
     });
     const groups = decorateScreeningGroups(
-      groupWatchAreaFixtureVenues(refs, match?.hostVenue?.slug).map((group) => ({
+      groupWatchAreaFixtureVenues(
+        refs,
+        match?.hostVenue?.slug,
+        location.parentTitle || location.title,
+      ).map((group) => ({
         area: group.area,
         venues: group.venues.map((ref) => {
           return (
