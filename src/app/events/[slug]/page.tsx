@@ -4,7 +4,8 @@ import { resolveFixturePageFaqs } from "@/lib/events/fixtureFaqs";
 import { isFixtureIndexable } from "@/lib/events/index-bar";
 import { buildEventJsonLd } from "@/lib/events/jsonLd";
 import { fixtureInternalLinks } from "@/lib/events/links";
-import { highlightFixtureVenues, withFeaturedVenueCards } from "@/lib/events/highlight-venues";
+import { groupScreeningVenuesByArea, screeningAreaLabel } from "@/lib/events/screening-venues";
+import { withFeaturedVenueCards } from "@/lib/events/highlight-venues";
 import { fixtureProfileKeywords } from "@/lib/events/profile";
 import { eventDetailListHref, eventMoreSportLabel } from "@/lib/events/scope";
 import { fixtureSeoDescription, fixtureSeoTitle } from "@/lib/events/meta";
@@ -212,16 +213,30 @@ export default async function EventFixturePage({ params }: PageProps) {
     siteUrl: getSiteBaseUrl(),
   });
 
-  const highlighted = highlightFixtureVenues(fixture.venues, fixture.hostVenue?.slug);
   const [fetchedVenueCards, specials] = await Promise.all([
-    getVenueCardsBySlugs(highlighted.map((venue) => venue.slug)),
+    getVenueCardsBySlugs(fixture.venues.map((venue) => venue.slug)),
     loadSpecials(),
   ]);
   const venueCards = withFeaturedVenueCards(
-    highlighted,
+    fixture.venues,
     fetchedVenueCards,
     sport && fixture.sportSlug ? { slug: fixture.sportSlug, name: sport } : null,
   );
+  const cardBySlug = new Map(venueCards.map((card) => [card.slug, card]));
+  const venueGroups = groupScreeningVenuesByArea(
+    fixture.venues.map((venue) => ({
+      slug: venue.slug,
+      name: venue.name,
+      area: screeningAreaLabel(venue.city),
+    })),
+    fixture.hostVenue?.slug,
+  ).map((group) => ({
+    area: group.area,
+    venues: group.venues.flatMap((venue) => {
+      const card = cardBySlug.get(venue.slug);
+      return card ? [card] : [];
+    }),
+  }));
 
   const feed = ensureFixtureFeed({
     slug: fixture.slug,
@@ -252,7 +267,7 @@ export default async function EventFixturePage({ params }: PageProps) {
       listHref={eventDetailListHref(fixture.sportSlug)}
       matrix={matrix}
       feed={feed}
-      venueCards={venueCards}
+      venueGroups={venueGroups}
       circuitLine={weekend ? openF1CircuitLine(weekend.meeting) : null}
       jsonLd={jsonLd}
       specials={specials}

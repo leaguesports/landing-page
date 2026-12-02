@@ -14,15 +14,18 @@ export function WatchFixtureCard({
   title,
   face,
   sportLabel,
-  pressed,
+  pressed = false,
   onSelect,
+  poster = false,
 }: {
   fixtureKey: string;
   title: string;
   face: WatchFixtureFace;
   sportLabel: string | null;
-  pressed: boolean;
-  onSelect: () => void;
+  pressed?: boolean;
+  onSelect?: () => void;
+  /** Static split poster. Used on sport/area fixture cards. */
+  poster?: boolean;
 }) {
   const paired = Boolean(face.home && face.away);
   const homeFill = watchFixtureFill(face.home?.primaryColour, "home");
@@ -37,21 +40,15 @@ export function WatchFixtureCard({
     .filter(Boolean)
     .join(", ");
 
-  return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      aria-label={accessible}
-      data-watch-fixture={fixtureKey}
-      data-fixture-centre={face.centre.kind}
-      data-fixture-sides={face.sidesSource}
-      onClick={onSelect}
-      className={`relative isolate flex min-h-[132px] w-full flex-col justify-between overflow-hidden rounded-2xl px-1 py-2.5 text-left ${
-        pressed
-          ? "ring-2 ring-inset ring-emerald-400"
-          : "ring-1 ring-inset ring-white/20 hover:ring-white/40"
-      }`}
-    >
+  const frame = `relative isolate flex min-h-[132px] w-full flex-col justify-between overflow-hidden rounded-2xl px-1 py-2.5 text-left ${
+    poster
+      ? "ring-1 ring-inset ring-black/10"
+      : pressed
+        ? "ring-2 ring-inset ring-emerald-400"
+        : "ring-1 ring-inset ring-white/20 hover:ring-white/40"
+  }`;
+  const body = (
+    <>
       {paired ? (
         <>
           <span
@@ -103,6 +100,35 @@ export function WatchFixtureCard({
           {face.bottomPill}
         </span>
       ) : null}
+    </>
+  );
+
+  if (poster) {
+    return (
+      <div
+        aria-hidden
+        data-watch-fixture={fixtureKey}
+        data-fixture-centre={face.centre.kind}
+        data-fixture-sides={face.sidesSource}
+        className={frame}
+      >
+        {body}
+      </div>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      aria-label={accessible}
+      data-watch-fixture={fixtureKey}
+      data-fixture-centre={face.centre.kind}
+      data-fixture-sides={face.sidesSource}
+      onClick={onSelect}
+      className={frame}
+    >
+      {body}
     </button>
   );
 }

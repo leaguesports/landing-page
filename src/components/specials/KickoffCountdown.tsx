@@ -23,9 +23,11 @@ function formatCountdown(startsAt: string, now: Date): string | null {
 export function KickoffCountdown({
   startsAt,
   timeLabel,
+  tone = "dark",
 }: {
   startsAt: string;
   timeLabel: string;
+  tone?: "dark" | "light";
 }) {
   const [countdown, setCountdown] = useState<string | null>(null);
 
@@ -38,10 +40,15 @@ export function KickoffCountdown({
     return () => window.clearInterval(id);
   }, [startsAt]);
 
+  const light = tone === "light";
   return (
-    <p className="text-sm text-zinc-300">
-      <span className="font-medium text-white">{timeLabel}</span>
-      {countdown ? <span className="text-emerald-300"> · {countdown}</span> : null}
+    <p className={light ? "text-sm text-zinc-600" : "text-sm text-zinc-300"}>
+      <span className={light ? "font-medium text-zinc-950" : "font-medium text-white"}>
+        {timeLabel}
+      </span>
+      {countdown ? (
+        <span className={light ? "text-emerald-800" : "text-emerald-300"}> · {countdown}</span>
+      ) : null}
     </p>
   );
 }

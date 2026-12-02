@@ -10,24 +10,18 @@ import {
 import { FixtureLiveBoardView } from "@/components/events/FixtureLiveBoard";
 import { OpenF1WeekendSection } from "@/components/events/OpenF1WeekendSection";
 import { VenueSectionNav } from "@/app/venues/[venue]/_components/VenueSectionNav";
-import { ReserveLink } from "@/components/specials/ReserveLink";
-import { RESERVE_BUTTON_DARK } from "@/components/specials/reserve-styles";
-import { SpecialOffer } from "@/components/specials/SpecialOffer";
-import { FeaturedVenueCard } from "@/components/venues/FeaturedVenueCard";
+import { ScreeningVenues } from "@/components/events/ScreeningVenues";
 import { watchFixtureSides } from "@/lib/intent/watch-fixture-card";
+import {
+  decorateScreeningGroups,
+  type ScreeningVenueGroup,
+} from "@/lib/events/screening-venues";
 import type { FeaturedHomeVenue } from "@/lib/venues/featured-home";
 import { buildFixtureProfile } from "@/lib/events/profile";
 import { eventSportVoice } from "@/lib/events/sport-voice";
-import { intentPath } from "@/lib/intent/paths";
 import type { FixtureRelatedLink } from "@/lib/events/links";
 import type { CtaMatrix } from "@/lib/conversion/cta-matrix";
 import type { OpenF1Weekend } from "@/lib/openf1/openf1";
-import {
-  reserveHrefForSpecial,
-  reserveHrefForVenue,
-  reserveMessageForSpecial,
-  specialMatchesFixtureVenue,
-} from "@/lib/specials/match";
 import type { VenueSpecial } from "@/sanity/schemaTypes/special";
 import type { FixtureFaq, UpcomingFixture } from "@/lib/sports/events-feed";
 import type { FixtureFeedSnapshot } from "@/types/fixture-feed";
@@ -48,7 +42,7 @@ export function EventArticle({
   listHref,
   matrix,
   feed,
-  venueCards,
+  venueGroups,
   circuitLine,
   jsonLd,
   specials,
@@ -66,7 +60,7 @@ export function EventArticle({
   listHref: string;
   matrix: CtaMatrix;
   feed: FixtureFeedSnapshot;
-  venueCards: FeaturedHomeVenue[];
+  venueGroups: ScreeningVenueGroup<FeaturedHomeVenue>[];
   circuitLine: string | null;
   jsonLd: unknown;
   specials: VenueSpecial[];
@@ -100,8 +94,12 @@ export function EventArticle({
     { name: profile.shortName, path: `/events/${fixture.slug}` },
   ];
   const sides = watchFixtureSides({ title: fixture.title, teams: fixture.teams });
-  const moreVenueCount = fixture.venues.length - venueCards.length;
-  const watchAllHref = intentPath("watch", fixture.sportSlug);
+  const screeningGroups = decorateScreeningGroups(
+    venueGroups,
+    { slug: fixture.slug, title: fixture.title, startsAt: fixture.startsAt },
+    specials,
+    new Date(),
+  );
   const sectionTabs = [
     hasEditorial ? { id: "about", label: "About" } : null,
     weekend ? { id: "weekend-timetable", label: "Timetable" } : null,
@@ -200,76 +198,15 @@ export function EventArticle({
                 <h2 id="watch-title" className="font-display text-3xl tracking-wide text-zinc-950">
                   Where to watch
                 </h2>
-                {venueCards.length > 0 ? (
-                  <>
-                    <ul className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
-                      {venueCards.map((venue) => {
-                        const message = reserveMessageForSpecial(
-                          {
-                            title: fixture.title,
-                            eventTitle: fixture.title,
-                            eventStartsAt: fixture.startsAt,
-                          },
-                          fixture,
-                        );
-                        const matched = specials.filter((special) =>
-                          specialMatchesFixtureVenue(special, fixture, venue.slug, new Date()),
-                        );
-                        const fallback =
-                          matched.length === 0
-                            ? reserveHrefForVenue(venue, message)
-                            : null;
-                        const hasFooter = matched.length > 0 || Boolean(fallback);
-                        return (
-                          <li key={venue.slug} className="flex min-w-0">
-                            <FeaturedVenueCard
-                              venue={venue}
-                              footer={
-                                hasFooter ? (
-                                  <div className="space-y-3 border-t border-white/10 pt-3">
-                                    {matched.map((special) => (
-                                      <SpecialOffer
-                                        key={special.id}
-                                        embedded
-                                        title={special.title}
-                                        offer={special.offer}
-                                        imageUrl={special.imageUrl}
-                                        imageAlt={special.imageAlt}
-                                        href={reserveHrefForSpecial(special, message)}
-                                        pageType="event"
-                                        slug={fixture.slug}
-                                        sport={fixture.sportSlug}
-                                        surface="dark"
-                                        venueName={venue.name}
-                                      />
-                                    ))}
-                                    {fallback ? (
-                                      <ReserveLink
-                                        href={fallback}
-                                        pageType="event"
-                                        slug={fixture.slug}
-                                        sport={fixture.sportSlug}
-                                        venueName={venue.name}
-                                        className={RESERVE_BUTTON_DARK}
-                                      />
-                                    ) : null}
-                                  </div>
-                                ) : undefined
-                              }
-                            />
-                          </li>
-                        );
-                      })}
-                    </ul>
-                    {moreVenueCount > 0 ? (
-                      <p className="mt-4 text-sm text-zinc-600">
-                        <Link href={watchAllHref} className="font-medium text-zinc-950 hover:text-emerald-800">
-                          {moreVenueCount} more venue{moreVenueCount === 1 ? "" : "s"}
-                        </Link>{" "}
-                        screening this.
-                      </p>
-                    ) : null}
-                  </>
+                {screeningGroups.some((group) => group.venues.length > 0) ? (
+                  <div className="mt-4">
+                    <ScreeningVenues
+                      groups={screeningGroups}
+                      pageType="event"
+                      sport={fixture.sportSlug}
+                      slug={fixture.slug}
+                    />
+                  </div>
                 ) : (
                   <div className="mt-4">
                     <p className="text-base leading-relaxed text-zinc-700">
