@@ -13,6 +13,9 @@ import {
   watchAreaCountLabel,
   watchAreaFilterAvailability,
   watchAreaPosterFill,
+  watchFixtureBarLabel,
+  watchFixtureStartsExpanded,
+  WATCH_FIXTURE_BAR_PREVIEW,
 } from "./watch-area.ts";
 
 function fixture(partial: Partial<UpcomingFixture> & Pick<UpcomingFixture, "slug" | "title">): UpcomingFixture {
@@ -32,6 +35,17 @@ describe("watch area hero counts", () => {
     assert.equal(watchAreaCountLabel(12, "venue"), "12 venues");
     assert.equal(watchAreaCountLabel(1, "fixture"), "1 upcoming fixture");
     assert.equal(watchAreaCountLabel(3, "fixture"), "3 upcoming fixtures");
+  });
+});
+
+describe("watch fixture rows", () => {
+  it("counts bars from the real venue list and opens only the next fixture", () => {
+    assert.equal(watchFixtureBarLabel(0), "0 bars");
+    assert.equal(watchFixtureBarLabel(1), "1 bar");
+    assert.equal(watchFixtureBarLabel(13), "13 bars");
+    assert.equal(WATCH_FIXTURE_BAR_PREVIEW, 3);
+    assert.equal(watchFixtureStartsExpanded(0), true);
+    assert.equal(watchFixtureStartsExpanded(1), false);
   });
 });
 

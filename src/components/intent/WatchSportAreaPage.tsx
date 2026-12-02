@@ -13,7 +13,6 @@ import type { IntentActivity } from "@/lib/intent/activity";
 import type { IntentFaq } from "@/lib/intent/copy";
 import type { IntentLocation } from "@/lib/intent/data";
 import { intentPath } from "@/lib/intent/paths";
-import { buildWatchFixtureFace } from "@/lib/intent/watch-fixture-card";
 import {
   buildWatchHubModel,
   resolveWatchFixtureSelection,
@@ -206,8 +205,6 @@ export function WatchSportAreaPage({
       localVenueSlugs: row.venueSlugs,
       localVenues,
     });
-    const names: Record<string, string> = {};
-    for (const ref of refs) names[ref.slug] = ref.name;
     const groups = decorateScreeningGroups(
       groupWatchAreaFixtureVenues(refs, match?.hostVenue?.slug).map((group) => ({
         area: group.area,
@@ -236,16 +233,8 @@ export function WatchSportAreaPage({
       key: row.key,
       title: row.title,
       slug: match?.slug ?? row.eventSlug,
-      kickoffLabel: row.kickoffLabel,
-      competition: row.competition,
+      startsAt: row.startsAt,
       sportSlug: row.sportSlug ?? activity.sportSlug,
-      face: buildWatchFixtureFace({
-        title: row.title,
-        startsAt: row.startsAt,
-        teams: match?.teams,
-        venueSlugs: refs.map((ref) => ref.slug),
-        venueNames: names,
-      }),
       groups,
     };
   });

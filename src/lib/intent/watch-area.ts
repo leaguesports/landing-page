@@ -56,6 +56,19 @@ const SPORT_POSTER_FILL: Record<string, string> = {
 /** Right-hand fill on the sport/area poster. A neutral panel, not a place colour. */
 export const WATCH_AREA_POSTER_FILL = "#18181b";
 
+/** Bars shown before "Show more" inside an expanded fixture row. */
+export const WATCH_FIXTURE_BAR_PREVIEW = 3;
+
+export function watchFixtureBarLabel(count: number): string {
+  const n = Number.isFinite(count) ? Math.max(0, Math.trunc(count)) : 0;
+  return `${n} ${n === 1 ? "bar" : "bars"}`;
+}
+
+/** The next fixture is the first row. Later rows start collapsed. */
+export function watchFixtureStartsExpanded(index: number): boolean {
+  return index === 0;
+}
+
 export function watchAreaCountLabel(count: number, noun: "venue" | "fixture"): string {
   const n = Number.isFinite(count) ? Math.max(0, Math.trunc(count)) : 0;
   if (noun === "venue") return `${n} ${n === 1 ? "venue" : "venues"}`;

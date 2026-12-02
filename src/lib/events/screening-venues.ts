@@ -44,6 +44,29 @@ export function screeningAreaLabel(city: string | null | undefined): string {
 }
 
 /**
+ * Suburb line for a bar inside a city group.
+ * Drops the city when the place line already ends with it, so the group
+ * heading is the only city label.
+ */
+export function screeningVenueSuburb(
+  place: string | null | undefined,
+  area: string,
+): string | null {
+  const text = place?.replace(/\s+/g, " ").trim() ?? "";
+  if (!text) return null;
+  const city = area.replace(/\s+/g, " ").trim();
+  if (city && text.toLowerCase() === city.toLowerCase()) return null;
+  if (city) {
+    const suffix = `, ${city}`.toLowerCase();
+    if (text.toLowerCase().endsWith(suffix)) {
+      const suburb = text.slice(0, text.length - suffix.length).trim();
+      return suburb || null;
+    }
+  }
+  return text;
+}
+
+/**
  * Every screening venue, grouped by area.
  * Host stays first inside its area. Areas and the rest of the names sort A–Z.
  * Nothing is dropped for count or city.

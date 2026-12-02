@@ -7,6 +7,7 @@ import {
   groupScreeningVenuesByArea,
   previewScreeningGroups,
   screeningAreaLabel,
+  screeningVenueSuburb,
 } from "./screening-venues.ts";
 
 const venues = [
@@ -54,6 +55,18 @@ describe("groupScreeningVenuesByArea", () => {
       groups[1]?.venues.map((venue) => venue.slug),
       ["a", "c"],
     );
+  });
+});
+
+describe("screeningVenueSuburb", () => {
+  it("drops the city already shown as the group heading", () => {
+    assert.equal(
+      screeningVenueSuburb("Sandown, Johannesburg", "Johannesburg"),
+      "Sandown",
+    );
+    assert.equal(screeningVenueSuburb("Cape Town", "Cape Town"), null);
+    assert.equal(screeningVenueSuburb("  ", "Johannesburg"), null);
+    assert.equal(screeningVenueSuburb("Rosebank", "Other"), "Rosebank");
   });
 });
 
