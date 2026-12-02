@@ -11,11 +11,11 @@ const venues = [
 ];
 
 describe("highlightFixtureVenues", () => {
-  it("keeps four venues and puts the host first", () => {
+  it("keeps every venue and puts the host first", () => {
     const shown = highlightFixtureVenues(venues, "ellis-park");
     assert.deepEqual(
       shown.map((venue) => venue.slug),
-      ["ellis-park", "alpha", "cape", "midrand"],
+      ["ellis-park", "alpha", "cape", "midrand", "zeta"],
     );
   });
 
@@ -41,9 +41,11 @@ describe("highlightFixtureVenues", () => {
     assert.equal(cards[1]?.imageUrl, "");
   });
 
-  it("returns every venue when there are four or fewer", () => {
+  it("sorts by name when there is no host", () => {
     const shown = highlightFixtureVenues(venues.slice(0, 3), null);
-    assert.equal(shown.length, 3);
-    assert.equal(shown[0]?.slug, "alpha");
+    assert.deepEqual(
+      shown.map((venue) => venue.slug),
+      ["alpha", "ellis-park", "zeta"],
+    );
   });
 });

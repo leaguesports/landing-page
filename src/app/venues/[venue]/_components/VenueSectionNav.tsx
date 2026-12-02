@@ -6,6 +6,7 @@ import {
   History,
   Info,
   List,
+  MapPin,
   Medal,
   Play,
   Radio,
@@ -18,6 +19,7 @@ import { useEffect, useRef, useState } from "react";
 
 const SECTION_ICONS: Record<string, LucideIcon> = {
   fixtures: Tv,
+  venues: MapPin,
   play: Trophy,
   book: CalendarCheck,
   about: Info,
