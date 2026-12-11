@@ -11,6 +11,7 @@ import {
   classifySiteSearch,
   parseVenueSearch,
 } from "@/lib/search/venueSearch";
+import { track } from "@/lib/analytics/track";
 import { MapPin, Search, Trophy, Tv } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
@@ -60,6 +61,11 @@ export function HeroSearch({
   }, [intent, onIntentChange]);
 
   function selectSuggestion(suggestion: SearchSuggestion) {
+    track("search_result_click", {
+      search_location: "hero",
+      result_group: suggestion.kind,
+      intent,
+    });
     const parsed = parseVenueSearch(query, intent);
     let nextQuery = suggestion.label;
     if (suggestion.kind !== "sport" && parsed.sportName) {
@@ -106,13 +112,22 @@ export function HeroSearch({
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    const trimmed = query.trim();
+    const submitClassified = classifySiteSearch(query, intent);
+    track("search_submit", {
+      search_location: "hero",
+      intent,
+      query_length: trimmed.length,
+      ...(submitClassified.kind !== "empty"
+        ? { kind: submitClassified.kind }
+        : {}),
+    });
     if (!selected) {
-      const classified = classifySiteSearch(query, intent);
-      if (classified.kind === "venue-name") {
+      if (submitClassified.kind === "venue-name") {
         const exact = venueSearch.results.find(
-          (venue) => venue.name.toLowerCase() === query.trim().toLowerCase(),
+          (venue) => venue.name.toLowerCase() === trimmed.toLowerCase(),
         );
-        navigate(exact ? `/venues/${exact.slug}` : classified.href);
+        navigate(exact ? `/venues/${exact.slug}` : submitClassified.href);
         return;
       }
     }

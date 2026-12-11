@@ -22,6 +22,8 @@ export const CONVERSION_EVENTS = [
   "lobby_join",
   "lobby_propose_shown",
   "lobby_propose_accept",
+  "search_submit",
+  "search_result_click",
 ] as const;
 
 export type ConversionEvent = (typeof CONVERSION_EVENTS)[number];

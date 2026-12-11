@@ -7,6 +7,7 @@ import {
   planNavbarSearch,
   type NavbarSearchGroup,
 } from "@/lib/search/navbarSearch";
+import { track } from "@/lib/analytics/track";
 import { LoaderCircle, Search, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
@@ -153,7 +154,15 @@ export function NavbarSearch() {
     });
   }, [active, listId]);
 
-  function go(href: string) {
+  function go(href: string, resultClick?: { row: SearchRow; position: number }) {
+    if (resultClick) {
+      track("search_result_click", {
+        search_location: "navbar",
+        result_group: resultClick.row.group,
+        result_position: resultClick.position,
+        query_length: trimmed.length,
+      });
+    }
     updateField({ open: false, active: -1 });
     router.push(href);
   }
@@ -162,9 +171,15 @@ export function NavbarSearch() {
     event.preventDefault();
     const highlighted = active >= 0 ? rows[active] : null;
     if (highlighted) {
-      go(highlighted.href);
+      go(highlighted.href, { row: highlighted, position: active });
       return;
     }
+    track("search_submit", {
+      search_location: "navbar",
+      query_length: trimmed.length,
+      result_count: rows.length,
+      has_results: rows.length > 0,
+    });
     go(navbarSearchSubmitHref(trimmed, venueSearch.results));
   }
 
@@ -284,7 +299,7 @@ export function NavbarSearch() {
                     aria-selected={selected}
                     onMouseEnter={() => updateField({ active: index })}
                     onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => go(row.href)}
+                    onClick={() => go(row.href, { row, position: index })}
                     className={[
                       "flex w-full min-h-11 items-center justify-between gap-3 px-3 py-2 text-left",
                       selected ? "bg-white/8" : "hover:bg-white/5",

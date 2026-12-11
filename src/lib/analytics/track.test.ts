@@ -28,6 +28,8 @@ describe("conversion event catalog", () => {
       "lobby_join",
       "lobby_propose_shown",
       "lobby_propose_accept",
+      "search_submit",
+      "search_result_click",
     ]);
   });
 
@@ -42,6 +44,8 @@ describe("conversion event catalog", () => {
 
   it("accepts known enums only", () => {
     assert.equal(isConversionEvent("cta_click"), true);
+    assert.equal(isConversionEvent("search_submit"), true);
+    assert.equal(isConversionEvent("search_result_click"), true);
     assert.equal(isConversionEvent("page_view"), false);
     assert.equal(isPageType("play_city_sport"), true);
     assert.equal(isPageType("lobby"), true);
