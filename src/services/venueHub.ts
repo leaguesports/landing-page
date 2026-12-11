@@ -315,7 +315,7 @@ function venueCardFromDetail(venue: VenueDetail): FeaturedHomeVenue | null {
 export async function getVenueCardsBySlugs(
   slugs: readonly string[],
 ): Promise<FeaturedHomeVenue[]> {
-  const wanted = [...new Set(slugs.map((slug) => slug.trim()).filter(Boolean))].slice(0, 8);
+  const wanted = [...new Set(slugs.map((slug) => slug.trim()).filter(Boolean))];
   if (wanted.length === 0 || !isSanityConfigured()) return [];
 
   try {

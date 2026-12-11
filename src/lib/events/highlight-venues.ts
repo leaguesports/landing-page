@@ -1,8 +1,5 @@
 import type { FeaturedHomeVenue } from "../venues/featured-home.ts";
 
-/** How many screening venues an event page highlights. The rest stay on Watch. */
-export const FIXTURE_VENUE_HIGHLIGHT_LIMIT = 4;
-
 export function withFeaturedVenueCards(
   venues: readonly { slug: string; name: string; city?: string | null }[],
   fetched: readonly FeaturedHomeVenue[],
@@ -27,18 +24,24 @@ export function withFeaturedVenueCards(
   });
 }
 
+/** Every screening venue. Host first, then name. Not capped by count or city. */
 export function highlightFixtureVenues<T extends { slug: string; name: string }>(
   venues: readonly T[],
   hostSlug?: string | null,
-  limit = FIXTURE_VENUE_HIGHLIGHT_LIMIT,
 ): T[] {
   const host = hostSlug?.trim().toLowerCase() ?? "";
+  const seen = new Set<string>();
   return [...venues]
+    .filter((venue) => {
+      const slug = venue.slug.trim().toLowerCase();
+      if (!slug || seen.has(slug)) return false;
+      seen.add(slug);
+      return true;
+    })
     .sort((a, b) => {
       const aHost = host && a.slug.toLowerCase() === host ? 0 : 1;
       const bHost = host && b.slug.toLowerCase() === host ? 0 : 1;
       if (aHost !== bHost) return aHost - bHost;
       return a.name.localeCompare(b.name, "en");
-    })
-    .slice(0, Math.max(0, limit));
+    });
 }

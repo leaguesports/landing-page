@@ -7,6 +7,7 @@ import { IntentHub } from "@/components/intent/IntentHub";
 import { IntentNav } from "@/components/intent/IntentNav";
 import { IntentVenuesSection } from "@/components/intent/IntentVenuesSection";
 import { WatchCityExperience } from "@/components/intent/WatchCityExperience";
+import { WatchSportAreaPage } from "@/components/intent/WatchSportAreaPage";
 import { ThisWeekendStrip } from "@/components/specials/ThisWeekendStrip";
 import { WatchCityFooter } from "@/components/intent/WatchCityFooter";
 import {
@@ -71,6 +72,7 @@ import { buildWeekendStrip, type AreaScreening } from "@/lib/specials/weekend";
 import { getSiteBaseUrl } from "@/lib/site-url";
 import { sanityImageUrl } from "@/lib/venues/photo";
 import { loadSpecials } from "@/services/specials";
+import { getVenueCardsBySlugs } from "@/services/venueHub";
 import { resolveVenueImage, type VenueDetail } from "@/services/venues";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -711,7 +713,14 @@ export async function IntentSeoPage({
   if (!location) notFound();
 
   const guideCitySlug = location.parentSlug || location.slug;
-  const [results, nearby, fixtures, citySports, specials] = await Promise.all([
+  const fixturesPromise =
+    intent === "watch" ? loadWatchCityFixtures() : Promise.resolve([]);
+  const fixtureCardsPromise = fixturesPromise.then((list) =>
+    intent === "watch"
+      ? getVenueCardsBySlugs(list.flatMap((fixture) => fixture.venues.map((venue) => venue.slug)))
+      : [],
+  );
+  const [results, nearby, fixtures, citySports, specials, fixtureCards] = await Promise.all([
     getVenuesByLocationAndActivityWithFallback(
       intent,
       resolved.locationSlug,
@@ -719,11 +728,12 @@ export async function IntentSeoPage({
       location,
     ),
     listLocationsForActivity(intent, activity),
-    intent === "watch" ? loadWatchCityFixtures() : Promise.resolve([]),
+    fixturesPromise,
     intent === "watch"
       ? listWatchSportsInLocation(guideCitySlug)
       : Promise.resolve([]),
     intent === "watch" ? loadSpecials() : Promise.resolve([]),
+    fixtureCardsPromise,
   ]);
   const venues =
     intent === "watch" ? dedupeVenuesBySlug(results.venues) : results.venues;
@@ -791,6 +801,32 @@ export async function IntentSeoPage({
     .slice(0, 8)
     .map((item) => ({ slug: item.slug, title: item.title }));
 
+  if (intent === "watch") {
+    return (
+      <WatchSportAreaPage
+        heading={heading}
+        activity={activity}
+        location={location}
+        distanceCityTitle={location.parentTitle || location.title}
+        venues={venues}
+        fixtures={fixtures}
+        fixtureCards={fixtureCards}
+        specials={specials}
+        citySports={citySports}
+        introParagraphs={introParagraphs}
+        faqs={faqs}
+        jsonLd={jsonLd}
+        sourcePage={intentPath(intent, activity.slug, location.slug)}
+        initialFixture={initialFixture}
+        usedCityFallback={results.usedCityFallback}
+        fallbackSuburb={results.suburbTitle}
+        fallbackCity={results.cityTitle}
+        guideCitySlug={guideCitySlug}
+        guideCityTitle={location.parentTitle || location.title}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-[#0c0f0c] pb-24 text-white">
       <script
@@ -802,52 +838,12 @@ export async function IntentSeoPage({
         activityName={activity.name}
         locationTitle={location.title}
       />
-      {intent === "watch" ? (
-        <ThisWeekendStrip
-          cards={watchWeekendCards({
-            fixtures,
-            venues,
-            specials,
-            sportSlug: activity.sportSlug,
-          })}
-        />
-      ) : null}
       {/*
-        Fixture strip and venue cards render here, before FAQ, from data
-        already awaited above. Do not wrap the list in Suspense — a hole
-        streams FAQ ahead of the cards.
+        Venue cards render here, before FAQ, from data already awaited
+        above. Do not wrap the list in Suspense — a hole streams FAQ
+        ahead of the cards.
       */}
-      {intent === "watch" ? (
-        <FanzoWatchHub
-          mode="sport"
-          heading={heading}
-          sportName={activity.name}
-          sportSlug={activity.sportSlug}
-          locationTitle={location.title}
-          distanceCityTitle={location.parentTitle || location.title}
-          pageCitySlug={location.slug}
-          guideCitySlug={guideCitySlug}
-          guideCityTitle={location.parentTitle || location.title}
-          cityHubHref={
-            isWatchCityHubLocation(location)
-              ? intentPath("watch", location.slug)
-              : location.parentSlug
-                ? intentPath("watch", location.parentSlug)
-                : null
-          }
-          venues={venues}
-          fixtures={fixtures}
-          sports={citySports}
-          matrix={matrix}
-          sourcePage={intentPath(intent, activity.slug, location.slug)}
-          initialFixture={initialFixture}
-          fixturesView={fixturesView}
-          usedCityFallback={results.usedCityFallback}
-          fallbackSuburb={results.suburbTitle}
-          fallbackCity={results.cityTitle}
-        />
-      ) : (
-        <>
+      <>
           <IntentHero
             intent={intent}
             activity={activity}
@@ -882,8 +878,7 @@ export async function IntentSeoPage({
             locationSlug={location.slug}
             sourcePage={intentPath(intent, activity.slug, location.slug)}
           />
-        </>
-      )}
+      </>
       <IntentFaqSection intent={intent} faqs={faqs} />
     </div>
   );

@@ -162,7 +162,7 @@ export const EVENTS_SCREENINGS_QUERY = `*[
   "upcoming_screenings": upcoming_screenings[
     defined(startsAt) && startsAt >= $notBefore
   ] | order(startsAt asc) [0...16]{ title, startsAt }
-} | order(nextKickoff asc) [0...40]`;
+} | order(nextKickoff asc)`;
 
 /**
  * Upcoming CMS events only (not the oldest historical slice).
@@ -194,7 +194,7 @@ export const EVENTS_SCREENINGS_ON_DAY_QUERY = `*[
   "upcoming_screenings": upcoming_screenings[
     defined(startsAt) && startsAt >= $dayStart && startsAt < $dayEnd
   ] | order(startsAt asc) [0...16]{ title, startsAt }
-} | order(nextKickoff asc) [0...40]`;
+} | order(nextKickoff asc)`;
 
 /** Day-scoped CMS events for /events/[slug] lookups. */
 export const EVENTS_CMS_ON_DAY_QUERY = `*[
