@@ -116,11 +116,11 @@ export function canRemovePadelSet(draft: PadelCaptureDraft): boolean {
 }
 
 export function padelCaptureHref(): string {
-  return "/play?mode=padel&action=record";
+  return "/play/app?mode=padel&action=record";
 }
 
 export function padelHomeHref(): string {
-  return "/play?mode=padel";
+  return "/play/app?mode=padel";
 }
 
 export function isPadelCaptureAction(value: string | null | undefined): boolean {

@@ -4,6 +4,7 @@ import type { Metadata, Viewport } from "next";
 export const metadata: Metadata = {
   title: "Play",
   description: "Switch between Social, Golf, and Padel.",
+  robots: { index: false, follow: true },
 };
 
 export const viewport: Viewport = {
@@ -17,7 +18,7 @@ function firstParam(value: string | string[] | undefined): string | null {
   return value ?? null;
 }
 
-export default async function PlayPage({
+export default async function PlayAppPage({
   searchParams,
 }: {
   searchParams: Promise<{

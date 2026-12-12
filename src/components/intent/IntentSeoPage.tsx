@@ -17,6 +17,7 @@ import {
   intentDetailHeading,
   intentDetailTitle,
   intentLandingDescription,
+  intentLandingFaqs,
   intentLandingTitle,
   watchCityHubDescription,
   watchCityHubFaqs,
@@ -588,11 +589,13 @@ export async function IntentSeoPage({
     const series = choices.filter((item) => item.kind === "series");
     const title = intentLandingTitle(intent);
     const description = intentLandingDescription(intent);
+    const landingFaqs = intentLandingFaqs(intent);
     const jsonLd = buildIntentJsonLd({
       intent,
       title,
       description,
       siteUrl,
+      faqs: landingFaqs.length > 0 ? landingFaqs : undefined,
     });
 
     return (
@@ -634,6 +637,9 @@ export async function IntentSeoPage({
             }))}
             emptyMessage="No series listed yet."
           />
+        ) : null}
+        {landingFaqs.length > 0 ? (
+          <IntentFaqSection intent={intent} faqs={landingFaqs} />
         ) : null}
       </div>
     );

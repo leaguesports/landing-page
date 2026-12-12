@@ -63,13 +63,35 @@ export function parsePlayMode(value: string | null | undefined): PlayMode | null
   return (PLAY_MODES as readonly string[]).includes(token) ? (token as PlayMode) : null;
 }
 
-/** Exact /play app. Directory pages (/play/golf, /play/padel, /play/darts) stay put. */
+const PLAY_APP_PATH = "/play/app";
+
+/** Interactive mode shell at /play/app. Directory pages stay on /play/{sport}. */
 export function isPlayModeAppPath(pathname: string): boolean {
-  return pathname === "/play" || pathname === "/play/";
+  return pathname === PLAY_APP_PATH || pathname === `${PLAY_APP_PATH}/`;
 }
 
 export function playModeHref(mode: PlayMode): string {
-  return `/play?mode=${mode}`;
+  return `${PLAY_APP_PATH}?mode=${mode}`;
+}
+
+const PLAY_APP_QUERY_KEYS = ["mode", "feed", "action"] as const;
+
+/** Deep links with mode/feed/action belong on /play/app, not the SEO hub. */
+export function playAppRedirectPath(
+  search: Record<string, string | string[] | undefined>,
+): string | null {
+  const hasAppQuery = PLAY_APP_QUERY_KEYS.some((key) => search[key] !== undefined);
+  if (!hasAppQuery) return null;
+  const params = new URLSearchParams();
+  for (const [key, raw] of Object.entries(search)) {
+    if (raw === undefined) continue;
+    const values = Array.isArray(raw) ? raw : [raw];
+    for (const value of values) {
+      params.append(key, value);
+    }
+  }
+  const qs = params.toString();
+  return qs ? `${PLAY_APP_PATH}?${qs}` : PLAY_APP_PATH;
 }
 
 export function playModeFromSearch(search: string): {

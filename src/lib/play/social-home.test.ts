@@ -55,8 +55,8 @@ describe("social feed toggle", () => {
     assert.equal(socialFeedFromSearch("?mode=social&feed=nearby"), "nearby");
     assert.equal(socialFeedFromSearch("feed=nearby"), "nearby");
     assert.equal(socialFeedFromSearch("?mode=social&feed=darts"), "friends");
-    assert.equal(socialFeedHref("friends"), "/play?mode=social");
-    assert.equal(socialFeedHref("nearby"), "/play?mode=social&feed=nearby");
+    assert.equal(socialFeedHref("friends"), "/play/app?mode=social");
+    assert.equal(socialFeedHref("nearby"), "/play/app?mode=social&feed=nearby");
   });
 
   it("moves with the arrow keys and syncs the choice through the reducer", () => {
@@ -75,10 +75,10 @@ describe("social feed toggle", () => {
 
     const nearby = reduceSocialHome(friends, { type: "select", feed: "nearby" });
     assert.equal(nearby.feed, "nearby");
-    assert.equal(socialFeedHref(nearby.feed), "/play?mode=social&feed=nearby");
+    assert.equal(socialFeedHref(nearby.feed), "/play/app?mode=social&feed=nearby");
     const back = reduceSocialHome(nearby, { type: "key", key: "ArrowLeft" });
     assert.equal(back.feed, "friends");
-    assert.equal(socialFeedHref(back.feed), "/play?mode=social");
+    assert.equal(socialFeedHref(back.feed), "/play/app?mode=social");
     assert.equal(reduceSocialHome(friends, { type: "select", feed: "darts" }), friends);
     assert.equal(
       reduceSocialHome(friends, { type: "hydrate", search: "?mode=social&feed=nearby" }).feed,
@@ -167,7 +167,10 @@ describe("social empty feed", () => {
       new URL("../../components/play/PlayModeApp.tsx", import.meta.url),
       "utf8",
     );
-    const page = readFileSync(new URL("../../app/play/page.tsx", import.meta.url), "utf8");
+    const page = readFileSync(
+      new URL("../../app/play/app/page.tsx", import.meta.url),
+      "utf8",
+    );
     const css = readFileSync(
       new URL("../../components/play/play-mode.css", import.meta.url),
       "utf8",

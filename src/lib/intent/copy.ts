@@ -86,6 +86,27 @@ export function intentLandingDescription(intent: IntentKind): string {
     : "Find courts, clubs, and pitches near you. Pick a sport, then choose your suburb.";
 }
 
+export function intentLandingFaqs(intent: IntentKind): IntentFaq[] {
+  if (intent === "watch") return [];
+  return [
+    {
+      question: "How do I find somewhere to play sport near me?",
+      answer:
+        "Choose a sport above, then pick a suburb to see courts and clubs listed on LeagueSports. Open a venue page for directions and booking details.",
+    },
+    {
+      question: "What is the play app on LeagueSports?",
+      answer:
+        "The [play app](/play/app) is a quick social, golf, and padel workspace for scores and activity. Use the sport and suburb pages here when you are choosing where to play.",
+    },
+    {
+      question: "Can I list a venue?",
+      answer:
+        "Yes. Use List your venue to add courts, clubs, or pitches so players can find you by sport and suburb.",
+    },
+  ];
+}
+
 function isJohannesburg(title: string, slug?: string | null): boolean {
   if (slug?.trim().toLowerCase() === "johannesburg") return true;
   return title.trim().toLowerCase() === "johannesburg";
