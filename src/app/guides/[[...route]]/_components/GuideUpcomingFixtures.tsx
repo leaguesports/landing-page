@@ -22,20 +22,20 @@ export function GuideUpcomingFixtures({
       <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
         <h2
           id={id}
-          className={`scroll-mt-28 border-l-[3px] ${accentClass} pl-4 font-display text-3xl tracking-wide text-white sm:text-4xl`}
+          className={`scroll-mt-28 border-l-[3px] ${accentClass} pl-4 font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl`}
         >
           {title}
         </h2>
         <Link
           href={seeAllHref}
-          className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-sky-300 hover:text-sky-200"
+          className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-sky-800 hover:text-sky-900"
         >
           See all events
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
         </Link>
       </div>
       {intro ? (
-        <p className="mb-3 max-w-3xl text-sm leading-relaxed text-zinc-300 sm:text-base">
+        <p className="mb-3 max-w-3xl text-sm leading-relaxed text-zinc-700 sm:text-base">
           {intro}
         </p>
       ) : null}
@@ -45,9 +45,9 @@ export function GuideUpcomingFixtures({
             <li key={fixture.href}>
               <Link
                 href={fixture.href}
-                className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-white/8 bg-[#141814] px-3.5 py-2 transition-colors hover:border-white/16"
+                className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 transition-colors hover:border-zinc-400"
               >
-                <span className="font-display text-base leading-tight tracking-wide text-white group-hover:text-sky-300 sm:text-lg">
+                <span className="font-display text-base leading-tight tracking-wide text-zinc-950 group-hover:text-sky-700 sm:text-lg">
                   {fixture.title}
                 </span>
                 <ArrowUpRight

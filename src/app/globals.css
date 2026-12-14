@@ -306,8 +306,8 @@ button {
 
 /* Shared venue-list mark (guide + watch hub) — quiet pattern, never a sport-tint wall or map tile. */
 .guide-venue-mark {
-  background-color: #171c17;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.16) 0.6px, transparent 0.6px);
+  background-color: #f4f4f5;
+  background-image: radial-gradient(rgba(9, 9, 11, 0.12) 0.6px, transparent 0.6px);
   background-size: 7px 7px;
 }
 

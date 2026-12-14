@@ -65,7 +65,10 @@ import {
 import { buildIntentJsonLd } from "@/lib/intent/jsonLd";
 import type { IntentKind } from "@/lib/intent/paths";
 import { intentPath } from "@/lib/intent/paths";
-import { isWatchCityHubLocation, resolveIntentRoute } from "@/lib/intent/routes";
+import {
+  isWatchCityHubLocation,
+  resolveIntentRoute,
+} from "@/lib/intent/routes";
 import type { UpcomingFixture } from "@/lib/sports/events-feed";
 import { buildWeekendStrip, type AreaScreening } from "@/lib/specials/weekend";
 import { getSiteBaseUrl } from "@/lib/site-url";
@@ -130,7 +133,9 @@ function areaScreenings(venues: readonly VenueDetail[]): AreaScreening[] {
     (venue.upcoming_screenings ?? []).flatMap((item) => {
       const title = item.title?.trim() ?? "";
       if (!title) return [];
-      return [{ venueSlug: venue.slug, title, startsAt: item.startsAt ?? null }];
+      return [
+        { venueSlug: venue.slug, title, startsAt: item.startsAt ?? null },
+      ];
     }),
   );
 }
@@ -324,7 +329,13 @@ async function watchCityMetadata(location: IntentLocation): Promise<Metadata> {
     },
     twitter: { card: "summary_large_image", title, description },
     robots: { index: venues.length > 0, follow: true },
-    keywords: ["watch", location.title, "venues", "LeagueSports", "South Africa"],
+    keywords: [
+      "watch",
+      location.title,
+      "venues",
+      "LeagueSports",
+      "South Africa",
+    ],
   };
 }
 
@@ -365,7 +376,7 @@ async function WatchOnlyCityPage({
   const sourcePage = intentPath("watch", location.slug);
 
   return (
-    <div className="min-h-screen bg-[#0c0f0c] pb-24 text-white">
+    <div className="min-h-screen bg-white pb-24 text-zinc-950">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -474,7 +485,10 @@ export async function generateIntentMetadata(
 
   const location = await getLocationBySlug(resolved.locationSlug);
   if (!location) {
-    return { title: "Location not found", robots: { index: false, follow: false } };
+    return {
+      title: "Location not found",
+      robots: { index: false, follow: false },
+    };
   }
 
   const [results, fixtures] = await Promise.all([
@@ -581,9 +595,7 @@ export async function IntentSeoPage({
 
   if (resolved.kind === "landing") {
     const choices =
-      intent === "watch"
-        ? await listWatchActivities()
-        : await listPlaySports();
+      intent === "watch" ? await listWatchActivities() : await listPlaySports();
     const sports = choices.filter((item) => item.kind === "sport");
     const series = choices.filter((item) => item.kind === "series");
     const title = intentLandingTitle(intent);
@@ -596,7 +608,7 @@ export async function IntentSeoPage({
     });
 
     return (
-      <div className="min-h-screen bg-[#0c0f0c] text-white">
+      <div className="min-h-screen bg-white text-zinc-950">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -616,7 +628,8 @@ export async function IntentSeoPage({
             id: item.id,
             slug: item.slug,
             name: item.name,
-            subtitle: intent === "watch" ? `Watch ${item.name}` : `Play ${item.name}`,
+            subtitle:
+              intent === "watch" ? `Watch ${item.name}` : `Play ${item.name}`,
           }))}
           emptyMessage={`No ${intent} sports listed yet.`}
         />
@@ -671,7 +684,7 @@ export async function IntentSeoPage({
     });
 
     return (
-      <div className="min-h-screen bg-[#0c0f0c] text-white">
+      <div className="min-h-screen bg-white text-zinc-950">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -792,7 +805,7 @@ export async function IntentSeoPage({
     .map((item) => ({ slug: item.slug, title: item.title }));
 
   return (
-    <div className="min-h-screen bg-[#0c0f0c] pb-24 text-white">
+    <div className="min-h-screen bg-white pb-24 text-zinc-950">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

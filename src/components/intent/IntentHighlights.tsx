@@ -21,10 +21,10 @@ export function IntentHighlights({
     return null;
   }
 
-  const accent = intent === "watch" ? "text-sky-400" : "text-emerald-400";
+  const accent = intent === "watch" ? "text-sky-700" : "text-emerald-700";
 
   return (
-    <section className="border-t border-white/5 px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
+    <section className="border-t border-zinc-100 px-4 py-10 sm:px-6 sm:py-12 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <p
           className={`mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] ${accent}`}
@@ -32,10 +32,10 @@ export function IntentHighlights({
           <Sparkles className="h-3.5 w-3.5" aria-hidden />
           At a glance
         </p>
-        <h2 className="font-display text-2xl tracking-wide text-white sm:text-3xl">
+        <h2 className="font-display text-2xl tracking-wide text-zinc-950 sm:text-3xl">
           What these listings offer
         </h2>
-        <ul className="mt-4 space-y-2 text-sm leading-relaxed text-zinc-400">
+        <ul className="mt-4 space-y-2 text-sm leading-relaxed text-zinc-600">
           {verifiedCount > 0 ? (
             <li>
               {verifiedCount} verified{" "}

@@ -7,7 +7,7 @@ export function GuideToc({ headings }: { headings: GuideHeading[] }) {
   return (
     <nav
       aria-label="On this page"
-      className="mb-10 rounded-2xl border border-white/8 bg-[#141814] px-4 py-3.5 sm:px-5"
+      className="mb-10 rounded-2xl border border-zinc-200 bg-white px-4 py-3.5 sm:px-5"
       data-guide-toc=""
     >
       <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
@@ -18,7 +18,7 @@ export function GuideToc({ headings }: { headings: GuideHeading[] }) {
           <li key={heading.id}>
             <a
               href={`#${heading.id}`}
-              className="inline-flex rounded-full border border-white/10 px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors hover:border-white/20 hover:bg-white/5 hover:text-white"
+              className="inline-flex rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:bg-zinc-100 hover:text-zinc-950"
             >
               {heading.text}
             </a>

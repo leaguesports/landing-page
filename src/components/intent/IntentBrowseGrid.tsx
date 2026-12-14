@@ -28,16 +28,14 @@ export function IntentBrowseGrid({
   items,
   emptyMessage,
 }: IntentBrowseGridProps) {
-  const accent = intent === "watch" ? "text-sky-400" : "text-emerald-400";
+  const accent = intent === "watch" ? "text-sky-700" : "text-emerald-700";
   const hoverBorder =
-    intent === "watch"
-      ? "hover:border-sky-400/30"
-      : "hover:border-emerald-400/30";
+    intent === "watch" ? "hover:border-sky-400" : "hover:border-emerald-400";
 
   return (
     <section
       id="browse"
-      className="scroll-mt-28 border-t border-white/5 px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
+      className="scroll-mt-28 border-t border-zinc-100 px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
         <header className="mb-8 max-w-3xl sm:mb-10">
@@ -46,10 +44,10 @@ export function IntentBrowseGrid({
           >
             {eyebrow}
           </p>
-          <h2 className="font-display text-3xl tracking-wide text-white sm:text-4xl">
+          <h2 className="font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl">
             {title}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base">
             {description}
           </p>
         </header>
@@ -64,9 +62,9 @@ export function IntentBrowseGrid({
                 <Link
                   key={item.id}
                   href={href}
-                  className={`group block rounded-3xl border border-white/8 bg-[#141814] p-5 transition-colors sm:p-6 ${hoverBorder}`}
+                  className={`group block rounded-3xl border border-zinc-200 bg-white p-5 transition-colors sm:p-6 ${hoverBorder}`}
                 >
-                  <h3 className="text-lg font-medium text-white transition-colors group-hover:text-white">
+                  <h3 className="text-lg font-medium text-zinc-950 transition-colors group-hover:text-zinc-950">
                     {item.name}
                   </h3>
                   {item.subtitle ? (
@@ -77,8 +75,8 @@ export function IntentBrowseGrid({
             })}
           </div>
         ) : (
-          <div className="rounded-3xl border border-white/8 bg-[#141814] px-6 py-12 text-center">
-            <p className="text-sm text-zinc-400">{emptyMessage}</p>
+          <div className="rounded-3xl border border-zinc-200 bg-white px-6 py-12 text-center">
+            <p className="text-sm text-zinc-600">{emptyMessage}</p>
             <Link
               href={intentPath(intent)}
               className={`mt-4 inline-flex text-sm font-medium ${accent}`}

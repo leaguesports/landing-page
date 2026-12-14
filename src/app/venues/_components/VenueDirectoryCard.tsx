@@ -8,15 +8,10 @@ import Image from "next/image";
 import Link from "next/link";
 
 function venuePlaceLine(venue: Venue): string {
-  return [venue.address.suburb, venue.address.city]
-    .filter(Boolean)
-    .join(", ");
+  return [venue.address.suburb, venue.address.city].filter(Boolean).join(", ");
 }
 
-function venueSportLabels(
-  venue: Venue,
-  intent: string | null,
-): string[] {
+function venueSportLabels(venue: Venue, intent: string | null): string[] {
   const play = venue.sports.map((item) => item.name).filter(Boolean);
   const watch = venue.broadcasts.map((item) => item.name).filter(Boolean);
   const names =
@@ -39,9 +34,7 @@ export function VenueDirectoryCard({
   const imageSrc = venuePhotoUrl(venue, { width: 800, height: 480 });
   const place = venuePlaceLine(venue);
   const sports = venueSportLabels(venue, intent);
-  const when = nextScreening
-    ? formatFixtureWhen(nextScreening.startsAt)
-    : null;
+  const when = nextScreening ? formatFixtureWhen(nextScreening.startsAt) : null;
 
   return (
     <Link
@@ -49,7 +42,7 @@ export function VenueDirectoryCard({
       className={
         embedded
           ? "group flex flex-col"
-          : "group flex flex-col overflow-hidden rounded-3xl border border-white/8 bg-[#141814] transition-colors hover:border-white/16"
+          : "group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white transition-colors hover:border-zinc-400"
       }
     >
       <div>
@@ -73,7 +66,7 @@ export function VenueDirectoryCard({
         )}
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h2 className="text-base font-medium leading-snug text-white transition-colors group-hover:text-[var(--color-brand)] sm:text-lg">
+        <h2 className="text-base font-medium leading-snug text-zinc-950 transition-colors group-hover:text-emerald-700 sm:text-lg">
           {venue.name}
         </h2>
         {place ? (
@@ -83,13 +76,13 @@ export function VenueDirectoryCard({
           </p>
         ) : null}
         {typeof venue.rating === "number" ? (
-          <p className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-amber-300">
-            <Star className="h-3.5 w-3.5 fill-amber-300" aria-hidden />
+          <p className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-amber-600">
+            <Star className="h-3.5 w-3.5 fill-amber-500" aria-hidden />
             {venue.rating.toFixed(1)}
           </p>
         ) : null}
         {intent === "watch" && nextScreening ? (
-          <p className="mt-3 inline-flex items-start gap-1.5 text-sm text-sky-300">
+          <p className="mt-3 inline-flex items-start gap-1.5 text-sm text-sky-800">
             <CalendarDays className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
             <span>
               {nextScreening.title}
@@ -102,7 +95,7 @@ export function VenueDirectoryCard({
             {sports.map((name) => (
               <li
                 key={name}
-                className="inline-flex rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-zinc-300"
+                className="inline-flex rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] text-zinc-700"
               >
                 {name}
               </li>

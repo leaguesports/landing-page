@@ -10,7 +10,10 @@ import {
 } from "../search/nameSearch.ts";
 import { SPORT_CATALOG } from "../sports/catalog.ts";
 import { isHubPlayDashboardSport } from "../sports/hub-ia.ts";
-import { UPCOMING_GRACE_MS, type UpcomingFixture } from "../sports/events-feed.ts";
+import {
+  UPCOMING_GRACE_MS,
+  type UpcomingFixture,
+} from "../sports/events-feed.ts";
 
 /** Minimum characters before /venues name search runs. */
 export const VENUE_HUB_SEARCH_MIN = VENUE_NAME_SEARCH_MIN;
@@ -87,7 +90,9 @@ export function fixtureMatchesHubSport(
   sportSlug: string | null | undefined,
 ): boolean {
   if (!sportSlug?.trim()) return true;
-  const variants = activityQuerySlugs(sportSlug).map((slug) => slug.toLowerCase());
+  const variants = activityQuerySlugs(sportSlug).map((slug) =>
+    slug.toLowerCase(),
+  );
   if (variants.length === 0) return true;
   const current = fixture.sportSlug?.trim().toLowerCase();
   return Boolean(current && variants.includes(current));
@@ -184,12 +189,10 @@ export function dedupeVenuesBySlug<T extends { slug: string }>(
 }
 
 /** Prefer CMS hero, then any Play sport with an image asset. */
-export function venueHasCardPhoto(
-  venue: {
-    hero_image?: unknown;
-    sports?: Array<{ image?: unknown } | null> | null;
-  },
-): boolean {
+export function venueHasCardPhoto(venue: {
+  hero_image?: unknown;
+  sports?: Array<{ image?: unknown } | null> | null;
+}): boolean {
   if (hasImageAsset(venue.hero_image)) return true;
   for (const sport of venue.sports ?? []) {
     if (sport && hasImageAsset(sport.image)) return true;
@@ -330,4 +333,32 @@ export function isVenueHubDirectoryHref(href: string): boolean {
   const location = play[2];
   if (isHubPlayDashboardSport(sport) && !location) return false;
   return true;
+}
+
+export type VenueFinderLink = { slug: string; label: string; href: string };
+
+/** Sport tiles for the /venues finder hero, filtered to the chosen intent. */
+export function venueFinderSports(intent: "watch" | "play"): VenueFinderLink[] {
+  return SPORT_CATALOG.filter((sport) =>
+    sport.capabilities.includes(intent),
+  ).map((sport) => ({
+    slug: sport.slug,
+    label: sport.name,
+    href:
+      intent === "play"
+        ? playSportDirectoryHref(sport.slug)
+        : intentPath("watch", sport.slug),
+  }));
+}
+
+/** City chips for the /venues finder hero. */
+export function venueFinderCities(intent: "watch" | "play"): VenueFinderLink[] {
+  return CITY_DIRECTORY.map((city) => ({
+    slug: city.slug,
+    label: city.name,
+    href:
+      intent === "play"
+        ? `/venues?intent=play&location=${encodeURIComponent(city.slug)}`
+        : intentPath("watch", city.slug),
+  }));
 }

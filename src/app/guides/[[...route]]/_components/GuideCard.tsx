@@ -12,7 +12,7 @@ export function GuideCard({ guide }: { guide: Guide }) {
   return (
     <Link
       href={guideHref(guide.slug)}
-      className="group block overflow-hidden rounded-3xl border border-white/8 bg-[#141814] transition-colors hover:border-white/16"
+      className="group block overflow-hidden rounded-3xl border border-zinc-200 bg-white transition-colors hover:border-zinc-400"
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-zinc-800">
         {imageUrl ? (
@@ -30,7 +30,7 @@ export function GuideCard({ guide }: { guide: Guide }) {
       </div>
 
       <div className="px-4 py-4 sm:px-5">
-        <h2 className="text-[15px] font-medium leading-snug text-white group-hover:text-[var(--color-brand)] sm:text-base">
+        <h2 className="text-[15px] font-medium leading-snug text-zinc-950 group-hover:text-emerald-700 sm:text-base">
           {guide.title}
         </h2>
         {guide.description ? (

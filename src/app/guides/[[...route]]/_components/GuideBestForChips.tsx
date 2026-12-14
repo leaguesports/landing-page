@@ -9,14 +9,16 @@ import { PortableText } from "next-sanity";
 import Link from "next/link";
 
 const CHIP_LINK =
-  "font-semibold text-[var(--color-brand)] underline decoration-[var(--color-brand)]/35 underline-offset-[3px] hover:text-emerald-300";
+  "font-semibold text-emerald-700 underline decoration-emerald-700/35 underline-offset-[3px] hover:text-emerald-900";
 
 const chipComponents: PortableTextComponents = {
   block: {
     normal: ({ children }) => <span>{children}</span>,
   },
   marks: {
-    strong: ({ children }) => <strong className="font-semibold text-white">{children}</strong>,
+    strong: ({ children }) => (
+      <strong className="font-semibold text-zinc-950">{children}</strong>
+    ),
     em: ({ children }) => <em>{children}</em>,
     link: ({ children, value }) => {
       const href =
@@ -73,7 +75,7 @@ export function GuideBestForChips({
     <section aria-labelledby={id} className="mt-10" data-guide-best-for="">
       <h2
         id={id}
-        className={`mb-5 scroll-mt-28 border-l-[3px] ${accentClass} pl-4 font-display text-3xl tracking-wide text-white sm:text-4xl`}
+        className={`mb-5 scroll-mt-28 border-l-[3px] ${accentClass} pl-4 font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl`}
       >
         {title}
       </h2>
@@ -81,9 +83,12 @@ export function GuideBestForChips({
         {items.map((item) => (
           <li
             key={typeof item._key === "string" ? item._key : title}
-            className="max-w-full rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium leading-relaxed text-zinc-300"
+            className="max-w-full rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium leading-relaxed text-zinc-700"
           >
-            <PortableText value={[asInlineBlock(item)]} components={chipComponents} />
+            <PortableText
+              value={[asInlineBlock(item)]}
+              components={chipComponents}
+            />
           </li>
         ))}
       </ul>

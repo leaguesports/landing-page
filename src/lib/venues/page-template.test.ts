@@ -276,6 +276,10 @@ describe("venue short name and place", () => {
       venueShortDisplayName("The Baron Sandton", { suburb: "Sandton" }),
       "The Baron",
     );
+    assert.equal(
+      venueShortDisplayName("The Troyeville", { suburb: "Troyeville", city: "Johannesburg" }),
+      "The Troyeville",
+    );
     assert.equal(venueWatchPlace({ suburb: "Rosebank", city: "Johannesburg" }), "Rosebank");
     assert.equal(
       venuePlayPlace({ suburb: "Century City", city: "Cape Town" }),

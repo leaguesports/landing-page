@@ -13,13 +13,13 @@ export function WatchCityFooter({
 }) {
   return (
     <section
-      className="border-t border-white/5 px-4 py-12 sm:px-6 lg:px-8"
+      className="border-t border-zinc-100 px-4 py-12 sm:px-6 lg:px-8"
       data-watch-footer=""
     >
       <div className="mx-auto max-w-7xl space-y-10">
         {relatedGuides.length > 0 ? (
           <div data-watch-related-guides="">
-            <h2 className="font-display text-2xl tracking-wide text-white sm:text-3xl">
+            <h2 className="font-display text-2xl tracking-wide text-zinc-950 sm:text-3xl">
               Related guides
             </h2>
             <ul className="mt-4 space-y-2">
@@ -27,7 +27,7 @@ export function WatchCityFooter({
                 <li key={guide.href}>
                   <Link
                     href={guide.href}
-                    className="text-sm font-medium text-emerald-300 hover:text-white"
+                    className="text-sm font-medium text-emerald-800 hover:text-zinc-950"
                   >
                     {guide.label}
                   </Link>
@@ -39,7 +39,7 @@ export function WatchCityFooter({
 
         {siblings.length > 0 ? (
           <div data-watch-sibling-sports="">
-            <h2 className="font-display text-2xl tracking-wide text-white sm:text-3xl">
+            <h2 className="font-display text-2xl tracking-wide text-zinc-950 sm:text-3xl">
               Other sports
             </h2>
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -47,7 +47,7 @@ export function WatchCityFooter({
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-flex rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-sm text-zinc-300 transition-colors hover:border-white/20 hover:text-white"
+                    className="inline-flex rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5 text-sm text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950"
                   >
                     {link.label}
                   </Link>
@@ -60,7 +60,7 @@ export function WatchCityFooter({
         <p>
           <Link
             href="/claim"
-            className="text-sm font-medium text-emerald-300 hover:text-white"
+            className="text-sm font-medium text-emerald-800 hover:text-zinc-950"
           >
             List your venue
           </Link>

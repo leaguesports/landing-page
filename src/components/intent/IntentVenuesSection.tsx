@@ -61,18 +61,17 @@ export function IntentVenuesSection({
   locationSlug,
   sourcePage,
 }: IntentVenuesSectionProps) {
-  const accent = intent === "watch" ? "text-sky-400" : "text-emerald-400";
+  const accent = intent === "watch" ? "text-sky-700" : "text-emerald-700";
   const fallbackSuburb = suburbTitle ?? locationTitle;
   const fallbackCity = cityTitle ?? "this city";
   const verb = intent === "watch" ? "Watch" : "Play";
   const now = new Date();
-  const listedVenues =
-    intent === "watch" ? dedupeVenuesBySlug(venues) : venues;
+  const listedVenues = intent === "watch" ? dedupeVenuesBySlug(venues) : venues;
 
   return (
     <section
       id="venues"
-      className="scroll-mt-28 border-t border-white/5 px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
+      className="scroll-mt-28 border-t border-zinc-100 px-4 py-14 sm:px-6 sm:py-16 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
         <header className="mb-8 max-w-3xl sm:mb-10">
@@ -81,12 +80,12 @@ export function IntentVenuesSection({
           >
             Venues
           </p>
-          <h2 className="font-display text-3xl tracking-wide text-white sm:text-4xl">
+          <h2 className="font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl">
             {intent === "watch"
               ? `${activityName} venues in ${locationTitle}`
               : `${verb} ${activityName} in ${locationTitle}`}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base">
             {intent === "watch"
               ? `Bars and fan zones tagged for ${activityName}.`
               : "Courts and clubs hosting this sport"}
@@ -97,15 +96,17 @@ export function IntentVenuesSection({
           <div
             className={`mb-6 rounded-2xl border px-4 py-3.5 sm:px-5 ${
               intent === "watch"
-                ? "border-sky-400/20 bg-sky-400/8"
-                : "border-emerald-400/20 bg-emerald-400/8"
+                ? "border-sky-200 bg-sky-50"
+                : "border-emerald-200 bg-emerald-50"
             }`}
           >
-            <p className="text-sm leading-relaxed text-zinc-200">
+            <p className="text-sm leading-relaxed text-zinc-800">
               No venues found directly in{" "}
-              <span className="font-medium text-white">{fallbackSuburb}</span>{" "}
+              <span className="font-medium text-zinc-950">
+                {fallbackSuburb}
+              </span>{" "}
               yet. Showing top matches in nearby{" "}
-              <span className="font-medium text-white">{fallbackCity}</span>.
+              <span className="font-medium text-zinc-950">{fallbackCity}</span>.
             </p>
           </div>
         ) : null}
@@ -117,10 +118,15 @@ export function IntentVenuesSection({
               data-watch-venue-list=""
             >
               {listedVenues.map((venue) => {
-                const next = mergeVenueUpcomingScreenings(venue, fixtures, now, {
-                  sportSlug,
-                  broadcastSlugs: venueBroadcastSportSlugs(venue.broadcasts),
-                })[0];
+                const next = mergeVenueUpcomingScreenings(
+                  venue,
+                  fixtures,
+                  now,
+                  {
+                    sportSlug,
+                    broadcastSlugs: venueBroadcastSportSlugs(venue.broadcasts),
+                  },
+                )[0];
                 const suburb = venue.address.suburb?.trim() ?? "";
                 const venueSlug = venue.slug?.trim() ?? "";
                 return (
@@ -159,12 +165,12 @@ export function IntentVenuesSection({
                   intent={intent}
                   nextScreening={
                     intent === "watch"
-                      ? mergeVenueUpcomingScreenings(venue, fixtures, now, {
+                      ? (mergeVenueUpcomingScreenings(venue, fixtures, now, {
                           sportSlug,
                           broadcastSlugs: venueBroadcastSportSlugs(
                             venue.broadcasts,
                           ),
-                        })[0] ?? null
+                        })[0] ?? null)
                       : null
                   }
                 />
@@ -173,9 +179,9 @@ export function IntentVenuesSection({
           )
         ) : (
           <div className="space-y-4">
-            <div className="rounded-3xl border border-white/8 bg-[#141814] px-6 py-12 text-center">
-              <MapPin className="mx-auto mb-3 h-10 w-10 text-zinc-600" />
-              <p className="text-sm text-zinc-400">
+            <div className="rounded-3xl border border-zinc-200 bg-white px-6 py-12 text-center">
+              <MapPin className="mx-auto mb-3 h-10 w-10 text-zinc-500" />
+              <p className="text-sm text-zinc-600">
                 No {intent} venues for {activityName} in {locationTitle} yet.
               </p>
               <Link
@@ -187,12 +193,15 @@ export function IntentVenuesSection({
               </Link>
             </div>
             <CoverageNotify
+              tone="light"
               sport={activitySlug}
               sportName={activityName}
               city={locationSlug}
               cityName={locationTitle}
               sourcePage={sourcePage}
-              pageType={intent === "watch" ? "watch_city_sport" : "play_city_sport"}
+              pageType={
+                intent === "watch" ? "watch_city_sport" : "play_city_sport"
+              }
               trackFallbackOnView
             />
           </div>
@@ -200,7 +209,7 @@ export function IntentVenuesSection({
 
         {intent === "watch" && relatedGuides.length > 0 ? (
           <div className="mt-10" data-watch-related-guides="">
-            <h2 className="font-display text-2xl tracking-wide text-white sm:text-3xl">
+            <h2 className="font-display text-2xl tracking-wide text-zinc-950 sm:text-3xl">
               Related guides
             </h2>
             <ul className="mt-4 space-y-2">
@@ -208,7 +217,7 @@ export function IntentVenuesSection({
                 <li key={guide.href}>
                   <Link
                     href={guide.href}
-                    className="text-sm font-medium text-sky-300 hover:text-white"
+                    className="text-sm font-medium text-sky-800 hover:text-zinc-950"
                   >
                     {guide.label}
                   </Link>
@@ -220,7 +229,7 @@ export function IntentVenuesSection({
 
         {related.length > 0 ? (
           <div className="mt-12">
-            <h3 className="font-display text-2xl tracking-wide text-white">
+            <h3 className="font-display text-2xl tracking-wide text-zinc-950">
               Nearby areas
             </h3>
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -228,7 +237,7 @@ export function IntentVenuesSection({
                 <li key={item.slug}>
                   <Link
                     href={intentPath(intent, activitySlug, item.slug)}
-                    className="inline-flex rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-sm text-zinc-300 transition-colors hover:border-white/20 hover:text-white"
+                    className="inline-flex rounded-full border border-zinc-200 bg-zinc-50 px-3.5 py-1.5 text-sm text-zinc-700 transition-colors hover:border-zinc-400 hover:text-zinc-950"
                   >
                     {item.title}
                   </Link>

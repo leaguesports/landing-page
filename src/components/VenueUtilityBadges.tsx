@@ -34,7 +34,7 @@ export type VenueUtilityFlags = {
 export type VenueContactVenue = VenueUtilityFlags & VenueContactFields;
 
 const SECONDARY_ACTION_CLASS =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/12 px-5 py-2.5 text-sm font-medium text-zinc-300 transition-colors hover:border-white hover:text-white";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-zinc-200 px-5 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-950 hover:text-zinc-950";
 
 type BadgeTone = "power" | "av" | "amenity";
 
@@ -50,8 +50,8 @@ type BadgeDef = {
 const TONE_CLASS: Record<BadgeTone, string> = {
   power:
     "border-amber-400/60 bg-amber-400 text-zinc-950 shadow-[0_0_0_1px_rgba(251,191,36,0.35)]",
-  av: "border-emerald-500/35 bg-emerald-500/10 text-emerald-300",
-  amenity: "border-white/12 bg-white/5 text-zinc-300",
+  av: "border-emerald-200 bg-emerald-50 text-emerald-800",
+  amenity: "border-zinc-200 bg-zinc-50 text-zinc-700",
 };
 
 export function VenueUtilityBadges({
@@ -71,7 +71,13 @@ export function VenueUtilityBadges({
 }) {
   const badges: BadgeDef[] = [];
 
-  if (venueAmenityShown("has_generator_backup", venue.has_generator_backup, supportsWatch)) {
+  if (
+    venueAmenityShown(
+      "has_generator_backup",
+      venue.has_generator_backup,
+      supportsWatch,
+    )
+  ) {
     badges.push({
       key: "generator",
       label: "Generator / Inverter Backup",
@@ -81,7 +87,9 @@ export function VenueUtilityBadges({
       tone: "power",
     });
   }
-  if (venueAmenityShown("has_big_screens", venue.has_big_screens, supportsWatch)) {
+  if (
+    venueAmenityShown("has_big_screens", venue.has_big_screens, supportsWatch)
+  ) {
     badges.push({
       key: "screens",
       label: "HD Big Screens",
@@ -91,7 +99,9 @@ export function VenueUtilityBadges({
       tone: "av",
     });
   }
-  if (venueAmenityShown("has_live_audio", venue.has_live_audio, supportsWatch)) {
+  if (
+    venueAmenityShown("has_live_audio", venue.has_live_audio, supportsWatch)
+  ) {
     badges.push({
       key: "audio",
       label: "Live Commentary On",
@@ -101,7 +111,9 @@ export function VenueUtilityBadges({
       tone: "av",
     });
   }
-  if (venueAmenityShown("has_craft_drafts", venue.has_craft_drafts, supportsWatch)) {
+  if (
+    venueAmenityShown("has_craft_drafts", venue.has_craft_drafts, supportsWatch)
+  ) {
     badges.push({
       key: "drafts",
       label: "Draft Beer",
@@ -121,7 +133,9 @@ export function VenueUtilityBadges({
       tone: "amenity",
     });
   }
-  if (venueAmenityShown("has_outdoor_area", venue.has_outdoor_area, supportsWatch)) {
+  if (
+    venueAmenityShown("has_outdoor_area", venue.has_outdoor_area, supportsWatch)
+  ) {
     badges.push({
       key: "outdoor",
       label: "Outdoor Area",
@@ -145,7 +159,10 @@ export function VenueUtilityBadges({
   if (badges.length === 0) return null;
 
   return (
-    <ul className={`flex flex-wrap gap-2 ${className}`} aria-label="Venue features">
+    <ul
+      className={`flex flex-wrap gap-2 ${className}`}
+      aria-label="Venue features"
+    >
       {badges.map((badge) => (
         <li
           key={badge.key}
@@ -193,7 +210,7 @@ export function VenueContactActions({
           {cta.label}
         </Link>
       ) : (
-        <p className="inline-flex min-h-11 items-center rounded-full border border-dashed border-white/12 px-4 py-2 text-sm text-zinc-500">
+        <p className="inline-flex min-h-11 items-center rounded-full border border-dashed border-zinc-200 px-4 py-2 text-sm text-zinc-500">
           {cta.label}
         </p>
       )}
