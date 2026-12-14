@@ -1,8 +1,9 @@
 "use client";
 
+import { MobileTabBar } from "@/components/MobileTabBar";
 import { isPlayModeAppPath } from "@/lib/play/mode";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
 export function ChromeFrame({
   nav,
@@ -28,6 +29,11 @@ export function ChromeFrame({
         {children}
       </main>
       {play ? null : footer}
+      {play ? null : (
+        <Suspense fallback={null}>
+          <MobileTabBar />
+        </Suspense>
+      )}
     </>
   );
 }

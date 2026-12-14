@@ -4,7 +4,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { ChromeFrame } from "@/components/ChromeFrame";
 import { AppSessionProvider } from "@/components/providers/AppSessionProvider";
-import { Bebas_Neue, Outfit, Permanent_Marker } from "next/font/google";
+import { Bebas_Neue, Inter, Inter_Tight, Outfit, Permanent_Marker } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 export const permanentMarker = Permanent_Marker({
@@ -21,6 +21,20 @@ const bebas = Bebas_Neue({
   variable: "--font-bebas",
 });
 
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const interTight = Inter_Tight({
+  weight: ["600", "700", "800"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter-tight",
+});
+
+/** Bebas and Outfit stay loaded for the /play app's own stylesheet. */
 const outfit = Outfit({
   subsets: ["latin"],
   display: "swap",
@@ -64,7 +78,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${permanentMarker.variable} ${bebas.variable} ${outfit.variable}`}
+      className={`${permanentMarker.variable} ${bebas.variable} ${outfit.variable} ${inter.variable} ${interTight.variable}`}
     >
       <body className="flex min-h-screen min-w-0 flex-col overflow-x-clip bg-[var(--background)] text-[var(--foreground)] antialiased">
         <AppSessionProvider>

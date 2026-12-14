@@ -72,7 +72,7 @@ export function StickyCtaBar({
 
   return (
     <div
-      className={`pointer-events-none fixed inset-x-0 z-40 p-3 sm:p-4 ${offsetClassName || "bottom-0"}`.trim()}
+      className={`pointer-events-none fixed inset-x-0 z-40 p-3 sm:p-4 ${offsetClassName || "bottom-[calc(3.5rem+env(safe-area-inset-bottom))] lg:bottom-0"}`.trim()}
     >
       <div
         role="region"
