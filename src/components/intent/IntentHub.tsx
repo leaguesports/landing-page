@@ -79,12 +79,20 @@ export function IntentHub({
               Upcoming fixtures
             </Link>
           ) : (
-            <Link
-              href={intentPath("play", "padel")}
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/12 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white hover:text-zinc-950"
-            >
-              Play padel
-            </Link>
+            <>
+              <Link
+                href="/play/app"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-400/10 px-6 py-2.5 text-sm font-medium text-emerald-100 transition-colors hover:border-emerald-300/50 hover:bg-emerald-400/20"
+              >
+                Open the play app
+              </Link>
+              <Link
+                href={intentPath("play", "padel")}
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/12 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white hover:text-zinc-950"
+              >
+                Play padel
+              </Link>
+            </>
           )}
         </div>
       </div>

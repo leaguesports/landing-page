@@ -365,22 +365,34 @@ describe("signed-in hub IA (#145 / #150 / #153 / #155 / #157 / #192 / #212)", ()
   });
 
   it("maps Capture results to finished-score routes for padel, golf, and darts", () => {
-    assert.equal(HUB_CAPTURE_PADEL_HREF, "/play?mode=padel&action=record");
+    assert.equal(
+      HUB_CAPTURE_PADEL_HREF,
+      "/play/app?mode=padel&action=record",
+    );
     assert.equal(HUB_CAPTURE_GOLF_HREF, "/play/golf");
     assert.equal(HUB_CAPTURE_DARTS_HREF, "/play/darts");
     assert.deepEqual(Object.keys(HUB_PLAY_CAPTURE_BY_SLUG), ["padel"]);
-    assert.equal(hubPlayCaptureHref("padel"), "/play?mode=padel&action=record");
+    assert.equal(
+      hubPlayCaptureHref("padel"),
+      "/play/app?mode=padel&action=record",
+    );
     assert.equal(hubPlayCaptureHref("golf"), null);
     assert.equal(hubPlayCaptureHref("darts"), null);
     assert.equal(hubPlayHrefForVerb("padel", "start"), null);
-    assert.equal(hubPlayHrefForVerb("padel", "capture"), "/play?mode=padel&action=record");
+    assert.equal(
+      hubPlayHrefForVerb("padel", "capture"),
+      "/play/app?mode=padel&action=record",
+    );
     assert.equal(hubPlayHrefForVerb("golf", "capture"), null);
     assert.equal(hubPlayHrefForVerb("motorsport", "capture"), null);
 
     const padelCapture = hubPlaySportOptions(SPORT_CATALOG, "all", null, "capture");
     assert.equal(padelCapture.length, 1);
     assert.equal(padelCapture[0]?.slug, "padel");
-    assert.equal(padelCapture[0]?.href, "/play?mode=padel&action=record");
+    assert.equal(
+      padelCapture[0]?.href,
+      "/play/app?mode=padel&action=record",
+    );
     assert.deepEqual(
       hubPlaySportOptions(SPORT_CATALOG, "darts", null, "capture"),
       [],

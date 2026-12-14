@@ -66,8 +66,8 @@ export function socialFeedFromSearch(search: string): SocialFeed {
 
 /** Friends omits the feed param. Nearby is the spec URL. */
 export function socialFeedHref(feed: SocialFeed): string {
-  if (feed === "nearby") return "/play?mode=social&feed=nearby";
-  return "/play?mode=social";
+  if (feed === "nearby") return "/play/app?mode=social&feed=nearby";
+  return "/play/app?mode=social";
 }
 
 export function initialSocialHome(feedParam: string | null): SocialHomeState {

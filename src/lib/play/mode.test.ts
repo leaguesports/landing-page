@@ -8,6 +8,7 @@ import {
   modeSheetRows,
   nextFocusIndex,
   parsePlayMode,
+  playAppRedirectPath,
   playModeHref,
   playModeUrlDecision,
   readStoredPlayMode,
@@ -68,22 +69,23 @@ describe("play mode parsing and persistence", () => {
     );
     assert.deepEqual(
       playModeUrlDecision({ urlMode: "Golf", storedMode: null, urlPresent: true }),
-      { mode: "golf", href: "/play?mode=golf" },
+      { mode: "golf", href: "/play/app?mode=golf" },
     );
     assert.deepEqual(
       playModeUrlDecision({ urlMode: "nope", storedMode: "padel", urlPresent: true }),
-      { mode: "social", href: "/play?mode=social" },
+      { mode: "social", href: "/play/app?mode=social" },
     );
     assert.deepEqual(
       playModeUrlDecision({ urlMode: null, storedMode: "padel", urlPresent: false }),
-      { mode: "padel", href: "/play?mode=padel" },
+      { mode: "padel", href: "/play/app?mode=padel" },
     );
     assert.deepEqual(
       playModeUrlDecision({ urlMode: null, storedMode: null, urlPresent: false }),
       { mode: "social", href: null },
     );
-    assert.equal(playModeHref("social"), "/play?mode=social");
-    assert.equal(isPlayModeAppPath("/play"), true);
+    assert.equal(playModeHref("social"), "/play/app?mode=social");
+    assert.equal(isPlayModeAppPath("/play/app"), true);
+    assert.equal(isPlayModeAppPath("/play"), false);
     assert.equal(isPlayModeAppPath("/play/golf"), false);
     assert.equal(isPlayModeAppPath("/play/padel"), false);
     assert.equal(isPlayModeAppPath("/play/darts"), false);
@@ -169,8 +171,28 @@ describe("mode sheet", () => {
     assert.equal(reduceModeSheet(initialModeSheet("golf"), { type: "key", key: "Enter" }).open, false);
   });
 
-  it("keeps the /play shell free of the bottom tab bar and live fetches", () => {
-    const page = readFileSync(new URL("../../app/play/page.tsx", import.meta.url), "utf8");
+  it("redirects mode, feed, and action query params to /play/app", () => {
+    assert.equal(playAppRedirectPath({}), null);
+    assert.equal(playAppRedirectPath({ sport: "padel" }), null);
+    assert.equal(
+      playAppRedirectPath({ mode: "padel" }),
+      "/play/app?mode=padel",
+    );
+    assert.equal(
+      playAppRedirectPath({ mode: "social", feed: "nearby" }),
+      "/play/app?mode=social&feed=nearby",
+    );
+    assert.equal(
+      playAppRedirectPath({ action: "record", mode: "padel" }),
+      "/play/app?action=record&mode=padel",
+    );
+  });
+
+  it("keeps the /play/app shell free of the bottom tab bar and live fetches", () => {
+    const page = readFileSync(
+      new URL("../../app/play/app/page.tsx", import.meta.url),
+      "utf8",
+    );
     const app = readFileSync(
       new URL("../../components/play/PlayModeApp.tsx", import.meta.url),
       "utf8",
