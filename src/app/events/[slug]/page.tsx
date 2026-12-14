@@ -4,7 +4,10 @@ import { resolveFixturePageFaqs } from "@/lib/events/fixtureFaqs";
 import { isFixtureIndexable } from "@/lib/events/index-bar";
 import { buildEventJsonLd } from "@/lib/events/jsonLd";
 import { fixtureInternalLinks } from "@/lib/events/links";
-import { highlightFixtureVenues, withFeaturedVenueCards } from "@/lib/events/highlight-venues";
+import {
+  highlightFixtureVenues,
+  withFeaturedVenueCards,
+} from "@/lib/events/highlight-venues";
 import { fixtureProfileKeywords } from "@/lib/events/profile";
 import { eventDetailListHref, eventMoreSportLabel } from "@/lib/events/scope";
 import {
@@ -107,7 +110,11 @@ export async function generateMetadata({
       type: "website",
       locale: "en_ZA",
       ...(circuitImage
-        ? { images: [{ url: circuitImage, alt: weekend?.meeting.circuitShortName }] }
+        ? {
+            images: [
+              { url: circuitImage, alt: weekend?.meeting.circuitShortName },
+            ],
+          }
         : {}),
     },
     twitter: { card: "summary_large_image", title, description },
@@ -179,6 +186,10 @@ export default async function EventFixturePage({ params }: PageProps) {
   const intro = fixture.seoIntro?.trim() || null;
   const localAngle = fixture.localAngle?.trim() || null;
   const related = upcoming.filter((item) => item.slug !== fixture.slug);
+  const upNext = [
+    ...related.filter((item) => item.sportSlug === fixture.sportSlug),
+    ...related.filter((item) => item.sportSlug !== fixture.sportSlug),
+  ].slice(0, 3);
   const internalLinks = fixtureInternalLinks(fixture, related);
   const share = buildFixtureWhatsAppShare({
     title: fixture.title,
@@ -216,7 +227,10 @@ export default async function EventFixturePage({ params }: PageProps) {
     siteUrl: getSiteBaseUrl(),
   });
 
-  const highlighted = highlightFixtureVenues(fixture.venues, fixture.hostVenue?.slug);
+  const highlighted = highlightFixtureVenues(
+    fixture.venues,
+    fixture.hostVenue?.slug,
+  );
   const [fetchedVenueCards, specials] = await Promise.all([
     getVenueCardsBySlugs(highlighted.map((venue) => venue.slug)),
     loadSpecials(),
@@ -224,7 +238,9 @@ export default async function EventFixturePage({ params }: PageProps) {
   const venueCards = withFeaturedVenueCards(
     highlighted,
     fetchedVenueCards,
-    sport && fixture.sportSlug ? { slug: fixture.sportSlug, name: sport } : null,
+    sport && fixture.sportSlug
+      ? { slug: fixture.sportSlug, name: sport }
+      : null,
   );
 
   const matrix = selectCtaMatrix({
@@ -252,6 +268,7 @@ export default async function EventFixturePage({ params }: PageProps) {
       circuitLine={weekend ? openF1CircuitLine(weekend.meeting) : null}
       jsonLd={jsonLd}
       specials={specials}
+      upNext={upNext}
     />
   );
 }
