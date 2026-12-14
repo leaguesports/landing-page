@@ -3,6 +3,7 @@ import { getApiProxyRewrites } from "./src/lib/api-origin";
 import { getSecurityHeaders } from "./src/lib/security-headers";
 import {
   HUB_PLAY_DEEP_LINK_REDIRECTS,
+  HIDDEN_FEATURE_REDIRECTS,
   REMOVED_SPORT_REDIRECTS,
 } from "./src/lib/sports/hub-redirects";
 
@@ -80,6 +81,11 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       })),
       ...REMOVED_SPORT_REDIRECTS.map((row) => ({
+        source: row.source,
+        destination: row.destination,
+        statusCode: 301,
+      })),
+      ...HIDDEN_FEATURE_REDIRECTS.map((row) => ({
         source: row.source,
         destination: row.destination,
         statusCode: 301,

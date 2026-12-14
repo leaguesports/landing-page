@@ -1,37 +1,15 @@
-import { PlayModeApp } from "@/components/play/PlayModeApp";
-import type { Metadata, Viewport } from "next";
+import {
+  generateIntentMetadata,
+  IntentSeoPage,
+} from "@/components/intent/IntentSeoPage";
+import type { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Play",
-  description: "Switch between Social, Golf, and Padel.",
-};
-
-export const viewport: Viewport = {
-  themeColor: "#ffffff",
-  width: "device-width",
-  initialScale: 1,
-};
-
-function firstParam(value: string | string[] | undefined): string | null {
-  if (Array.isArray(value)) return value[0] ?? null;
-  return value ?? null;
+// /play is a venue finder: pick a sport, then a city. The old Social, Golf
+// and Padel scoring app in components/play is hidden, not deleted.
+export async function generateMetadata(): Promise<Metadata> {
+  return generateIntentMetadata("play", []);
 }
 
-export default async function PlayPage({
-  searchParams,
-}: {
-  searchParams: Promise<{
-    mode?: string | string[];
-    feed?: string | string[];
-    action?: string | string[];
-  }>;
-}) {
-  const params = await searchParams;
-  return (
-    <PlayModeApp
-      initialModeParam={firstParam(params.mode)}
-      initialFeedParam={firstParam(params.feed)}
-      initialActionParam={firstParam(params.action)}
-    />
-  );
+export default async function PlayPage() {
+  return <IntentSeoPage intent="play" route={[]} />;
 }
