@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Wordmark } from "@/components/Wordmark";
 import { HEADER_SITELINKS, SITEMAP_PAGE_LINK } from "@/lib/seo/sitelinks";
 
 export default function Footer() {
@@ -8,27 +9,24 @@ export default function Footer() {
         <div className="py-14 sm:py-16">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
             <div className="space-y-4 md:col-span-1">
-              <div className="font-display text-2xl tracking-wide text-white">
-                LEAGUE
-                <span className="text-[var(--color-brand)]">SPORTS</span>
-              </div>
+              <Wordmark className="text-2xl text-white" />
               <p className="max-w-xs text-sm leading-relaxed text-zinc-400">
                 South Africa&apos;s local sports platform — find where to watch,
                 play, and meet your next match.
               </p>
               <ul className="flex flex-wrap gap-x-4 gap-y-2">
-                {HEADER_SITELINKS.filter((link) => link.href.startsWith("/watch/")).map(
-                  (link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-zinc-300 transition-colors hover:text-white"
-                      >
-                        {link.title}
-                      </Link>
-                    </li>
-                  ),
-                )}
+                {HEADER_SITELINKS.filter((link) =>
+                  link.href.startsWith("/watch/"),
+                ).map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-zinc-300 transition-colors hover:text-white"
+                    >
+                      {link.title}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -85,14 +83,6 @@ export default function Footer() {
                     {SITEMAP_PAGE_LINK.title}
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    href="/roadmap"
-                    className="text-sm text-zinc-300 transition-colors hover:text-white"
-                  >
-                    Roadmap
-                  </Link>
-                </li>
               </ul>
             </div>
 
@@ -107,22 +97,6 @@ export default function Footer() {
                     className="text-sm text-zinc-300 transition-colors hover:text-white"
                   >
                     Guides
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/communities"
-                    className="text-sm text-zinc-300 transition-colors hover:text-white"
-                  >
-                    Communities
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="/athletes"
-                    className="text-sm text-zinc-300 transition-colors hover:text-white"
-                  >
-                    For athletes
                   </Link>
                 </li>
               </ul>

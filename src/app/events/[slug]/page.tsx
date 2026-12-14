@@ -16,7 +16,6 @@ import { metadataTitle } from "@/lib/seo/document-title";
 import { selectCtaMatrix } from "@/lib/conversion/cta-matrix";
 import { missingObjectOgTitle } from "@/lib/conversion/deep-links";
 import { buildFixtureWhatsAppShare } from "@/lib/events/whatsapp-share";
-import { ensureFixtureFeed } from "@/lib/fixtures/feed-store";
 import {
   findOpenF1RaceSession,
   getOpenF1WeekendByEventSlug,
@@ -228,13 +227,6 @@ export default async function EventFixturePage({ params }: PageProps) {
     sport && fixture.sportSlug ? { slug: fixture.sportSlug, name: sport } : null,
   );
 
-  const feed = ensureFixtureFeed({
-    slug: fixture.slug,
-    title: fixture.title,
-    sportSlug: fixture.sportSlug,
-    venueCount,
-  });
-
   const matrix = selectCtaMatrix({
     pageType: "event",
     sport: fixture.sportSlug,
@@ -256,7 +248,6 @@ export default async function EventFixturePage({ params }: PageProps) {
       moreLabel={eventMoreSportLabel(fixture.sportSlug)}
       listHref={eventDetailListHref(fixture.sportSlug)}
       matrix={matrix}
-      feed={feed}
       venueCards={venueCards}
       circuitLine={weekend ? openF1CircuitLine(weekend.meeting) : null}
       jsonLd={jsonLd}
