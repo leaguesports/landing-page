@@ -15,8 +15,11 @@ export const COVERAGE_PROXY_SOURCES = [
   COVERAGE_UNSUBSCRIBE_PATH,
 ] as const;
 
-export const COVERAGE_SPORTS = ["padel", "golf", "darts"] as const;
-export type CoverageSport = (typeof COVERAGE_SPORTS)[number];
+/** Any sport or series slug the site uses, e.g. `rugby`, `premier-league`. */
+export type CoverageSport = string;
+
+const COVERAGE_SPORT_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const COVERAGE_SPORT_MAX = 60;
 
 export type CoverageIntentInput = {
   email: string;
@@ -45,7 +48,11 @@ const SOURCE_PAGE_MAX = 500;
 const CITY_MAX = 80;
 
 export function isCoverageSport(value: unknown): value is CoverageSport {
-  return value === "padel" || value === "golf" || value === "darts";
+  return (
+    typeof value === "string" &&
+    value.length <= COVERAGE_SPORT_MAX &&
+    COVERAGE_SPORT_PATTERN.test(value)
+  );
 }
 
 export function normalizeCoverageEmail(value: unknown): string | null {
@@ -85,13 +92,13 @@ export function normalizeCoverageSport(
   value: unknown,
 ): CoverageSport | undefined {
   if (typeof value !== "string") return undefined;
-  const sport = value.trim().toLowerCase();
+  const sport = value.trim().toLowerCase().replace(/[\s_]+/g, "-");
   return isCoverageSport(sport) ? sport : undefined;
 }
 
 /**
  * Build a POST body for `/api/intents/coverage`.
- * Unknown sports are omitted (API only stores padel / golf / darts).
+ * Anything that isn't a slug is omitted, so the signup is stored as "any sport".
  * Returns null when the email is invalid.
  */
 export function buildCoveragePayload(

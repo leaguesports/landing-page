@@ -40,7 +40,7 @@ describe("buildCoveragePayload", () => {
     });
   });
 
-  it("drops sports the coverage API does not store", () => {
+  it("keeps watch sports such as soccer", () => {
     const payload = buildCoveragePayload({
       email: "fan@example.com",
       sport: "soccer",
@@ -48,7 +48,7 @@ describe("buildCoveragePayload", () => {
       sourcePage: "https://leaguesports.co.za/watch/soccer/johannesburg?x=1",
     });
     assert.ok(payload);
-    assert.equal(payload.sport, undefined);
+    assert.equal(payload.sport, "soccer");
     assert.equal(payload.city, "johannesburg");
     assert.equal(payload.sourcePage, "/watch/soccer/johannesburg?x=1");
   });
@@ -105,5 +105,16 @@ describe("coverageHonestyCopy", () => {
       coverageHonestyCopy({ sportName: "padel", cityName: "Cape Town" }),
       /No fake padel listings in Cape Town/,
     );
+  });
+});
+
+describe("coverage sport", () => {
+  it("passes through any sport or series slug", () => {
+    assert.equal(buildCoveragePayload({ email: "a@b.com", sport: "Rugby" })?.sport, "rugby");
+    assert.equal(
+      buildCoveragePayload({ email: "a@b.com", sport: "Premier League" })?.sport,
+      "premier-league",
+    );
+    assert.equal(buildCoveragePayload({ email: "a@b.com", sport: "rugby!" })?.sport, undefined);
   });
 });
