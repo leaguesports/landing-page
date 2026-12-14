@@ -83,7 +83,7 @@ describe("play mode parsing and persistence", () => {
       { mode: "social", href: null },
     );
     assert.equal(playModeHref("social"), "/play?mode=social");
-    assert.equal(isPlayModeAppPath("/play"), true);
+    assert.equal(isPlayModeAppPath("/play"), false);
     assert.equal(isPlayModeAppPath("/play/golf"), false);
     assert.equal(isPlayModeAppPath("/play/padel"), false);
     assert.equal(isPlayModeAppPath("/play/darts"), false);
@@ -179,8 +179,8 @@ describe("mode sheet", () => {
       new URL("../../components/ChromeFrame.tsx", import.meta.url),
       "utf8",
     );
-    assert.match(page, /PlayModeApp/);
-    assert.doesNotMatch(page, /HubBottomNav|PlayHubChrome/);
+    assert.match(page, /IntentSeoPage/);
+    assert.doesNotMatch(page, /PlayModeApp|HubBottomNav|PlayHubChrome/);
     assert.match(app, /role="dialog"/);
     assert.match(app, /aria-modal="true"/);
     assert.doesNotMatch(app, /fetch\(|getServerAuthState|HubBottomNav/);

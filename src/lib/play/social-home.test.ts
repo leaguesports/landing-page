@@ -167,7 +167,6 @@ describe("social empty feed", () => {
       new URL("../../components/play/PlayModeApp.tsx", import.meta.url),
       "utf8",
     );
-    const page = readFileSync(new URL("../../app/play/page.tsx", import.meta.url), "utf8");
     const css = readFileSync(
       new URL("../../components/play/play-mode.css", import.meta.url),
       "utf8",
@@ -180,7 +179,6 @@ describe("social empty feed", () => {
     assert.match(app, /GolfHome/);
     assert.match(app, /PadelHome/);
     assert.doesNotMatch(app, /className="soon"/);
-    assert.match(page, /initialFeedParam/);
     assert.match(css, /\.social-home \.seg[\s\S]*border-radius:\s*999px/);
     assert.match(css, /\.social-home \.seg button[\s\S]*transition:\s*none/);
     assert.match(css, /\.social-home \.seg button\[aria-selected="true"\][\s\S]*background:\s*#09090b/);
