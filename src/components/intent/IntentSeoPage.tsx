@@ -15,6 +15,7 @@ import {
   intentDetailDescription,
   intentDetailFaqs,
   intentDetailHeading,
+  intentDetailDocumentTitle,
   intentDetailTitle,
   intentLandingDescription,
   intentLandingTitle,
@@ -501,7 +502,12 @@ export async function generateIntentMetadata(
     venueCount: venues.length,
     usedCityFallback: results.usedCityFallback,
   });
-  const title = intentDetailTitle(intent, activity.name, location.title);
+  const title = intentDetailDocumentTitle(
+    intent,
+    activity.name,
+    location.title,
+    venues.length,
+  );
   const description = intentDetailDescription(
     intent,
     activity.name,

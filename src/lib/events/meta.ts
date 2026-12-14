@@ -79,17 +79,19 @@ export function fixtureSeoTitle(input: FixtureMetaInput): string {
 
 /**
  * Document <title>. A CMS seoTitle wins. Otherwise lead with the fixture and
- * the "where to watch" intent: Google's sports box already shows the teams,
- * competition and kickoff, so the plain "A vs B · Competition · date" title
- * gives searchers no reason to click. The page H1 keeps `fixtureSeoTitle`.
+ * what South African searchers ask for ("what time is X in South Africa",
+ * "where to watch X"). Google's sports box already shows the teams and
+ * competition. The page H1 keeps `fixtureSeoTitle`.
  */
 export function fixtureDocumentTitle(input: FixtureMetaInput): string {
   const override = input.seoTitle?.trim();
   if (override) return withRealStartTime(override, input.startsAt);
 
+  const name = teamLine(input);
   const when = formatFixtureStartLabel(input.startsAt);
-  const base = `${teamLine(input)}: where to watch in SA`;
-  return when ? `${base} · ${when}` : base;
+  return when
+    ? `${name} time in SA: ${when} | Where to watch`
+    : `${name}: where to watch in SA`;
 }
 
 const BROADCAST_META_MAX = 70;

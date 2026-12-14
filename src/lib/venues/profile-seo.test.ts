@@ -53,6 +53,25 @@ const hybrid: VenueProfileInput = {
   description: "Screens and two courts.",
 };
 
+describe("venue title", () => {
+  it("leads with the name and skips a place the name already says", () => {
+    assert.equal(
+      venueProfileTitle({
+        name: "Shooters Fourways",
+        address: { suburb: "Fourways", city: "Johannesburg" },
+        broadcasts: [{ name: "Rugby", slug: "rugby" }],
+        sports: [],
+        website: "https://example.co.za",
+      }),
+      "Shooters Fourways, Johannesburg: rugby on TV · contact & directions",
+    );
+    assert.equal(
+      venueProfileTitle({ name: "Hall", broadcasts: [], sports: [] }),
+      "Hall: address & directions",
+    );
+  });
+});
+
 describe("venue profile kind", () => {
   it("splits watch, play, hybrid, and a plain listing", () => {
     assert.equal(venueProfileKind(sportsBar), "watch");
@@ -69,7 +88,7 @@ describe("venue profile copy", () => {
   it("writes a watch title, lede, and description from the sports it screens", () => {
     assert.equal(
       venueProfileTitle(sportsBar),
-      "Watch soccer and rugby at Benchwarmers Sports Bar, Rosebank, Johannesburg",
+      "Benchwarmers Sports Bar, Rosebank: soccer and rugby on TV · contact & directions",
     );
     assert.match(venueProfileLede(sportsBar), /Rosebank, Johannesburg/);
     assert.match(venueProfileLede(sportsBar), /soccer and rugby/);
@@ -81,7 +100,7 @@ describe("venue profile copy", () => {
   it("writes play copy from the sport and the court count in the description", () => {
     assert.equal(
       venueProfileTitle(court),
-      "Play padel at Action Padel, Century City, Cape Town",
+      "Action Padel, Century City: Padel · address & directions",
     );
     assert.match(venueProfileLede(court), /play padel/);
     assert.match(venueProfileLede(court), /2 outdoor courts/);
@@ -91,7 +110,10 @@ describe("venue profile copy", () => {
   });
 
   it("says a hybrid both screens and hosts play", () => {
-    assert.match(venueProfileTitle(hybrid), /^Watch and play at The Baron/);
+    assert.equal(
+      venueProfileTitle(hybrid),
+      "The Baron, Sandton: sport on TV plus padel · address & directions",
+    );
     assert.match(venueProfileLede(hybrid), /watch Rugby and play padel/i);
     assert.match(
       venueProfileFaqs(hybrid).map((faq) => faq.question).join(" "),
