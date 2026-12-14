@@ -63,7 +63,6 @@ export function parsePlayMode(value: string | null | undefined): PlayMode | null
   return (PLAY_MODES as readonly string[]).includes(token) ? (token as PlayMode) : null;
 }
 
-/** Exact /play app. Directory pages (/play/golf, /play/padel, /play/darts) stay put. */
 /**
  * The scoring app no longer owns /play (it is now the venue finder), so no
  * path gets the white app chrome. Kept so ChromeFrame needs no change.
