@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  fixtureDocumentTitle,
   fixtureSeoDescription,
   fixtureSeoTitle,
   formatFixtureStartLabel,
@@ -41,6 +42,34 @@ describe("fixtureSeoTitle", () => {
   });
 });
 
+describe("fixtureDocumentTitle", () => {
+  it("leads with the fixture and the where-to-watch intent", () => {
+    assert.equal(
+      fixtureDocumentTitle({
+        title: "Unused",
+        competition: "Rugby Championship",
+        teams: [{ name: "Springboks" }, { name: "All Blacks" }],
+        startsAt: "2026-09-06T16:00:00.000Z",
+      }),
+      "Springboks vs All Blacks: where to watch in SA · Sun 6 Sept, 18:00 SAST",
+    );
+    assert.equal(
+      fixtureDocumentTitle({ title: "Abu Dhabi Grand Prix" }),
+      "Abu Dhabi Grand Prix: where to watch in SA",
+    );
+  });
+
+  it("keeps a CMS seoTitle", () => {
+    assert.equal(
+      fixtureDocumentTitle({
+        title: "Boks vs ABs",
+        seoTitle: "Springboks vs All Blacks — where to watch",
+      }),
+      "Springboks vs All Blacks — where to watch",
+    );
+  });
+});
+
 describe("formatFixtureStartLabel", () => {
   it("formats the kickoff in Africa/Johannesburg", () => {
     assert.equal(
@@ -75,7 +104,7 @@ describe("fixtureSeoDescription", () => {
     );
     assert.match(
       fixtureSeoDescription({ title: "Derby", venueCount: 2 }),
-      /2 venues screening/,
+      /2 bars and venues screening/,
     );
     assert.equal(
       fixtureSeoDescription({
@@ -100,5 +129,28 @@ describe("fixtureSeoDescription", () => {
       }),
       /Madring, Madrid, Spain/,
     );
+  });
+
+  it("names the broadcast and venue count, within 160 characters", () => {
+    const text = fixtureSeoDescription({
+      title: "Unused",
+      teams: [{ name: "Springboks" }, { name: "All Blacks" }],
+      startsAt: "2026-09-06T16:00:00.000Z",
+      venueCount: 3,
+      broadcastInfo: "Live on SuperSport Rugby",
+    });
+    assert.equal(
+      text,
+      "Springboks vs All Blacks: Sun 6 Sept, 18:00 SAST. Live on SuperSport Rugby. 3 bars and venues screening it, with specials and bookings.",
+    );
+    assert.ok(text.length <= 160);
+  });
+
+  it("skips a long broadcast note", () => {
+    const text = fixtureSeoDescription({
+      title: "Derby",
+      broadcastInfo: "x ".repeat(60),
+    });
+    assert.doesNotMatch(text, /x x/);
   });
 });

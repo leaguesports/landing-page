@@ -7,7 +7,11 @@ import { fixtureInternalLinks } from "@/lib/events/links";
 import { highlightFixtureVenues, withFeaturedVenueCards } from "@/lib/events/highlight-venues";
 import { fixtureProfileKeywords } from "@/lib/events/profile";
 import { eventDetailListHref, eventMoreSportLabel } from "@/lib/events/scope";
-import { fixtureSeoDescription, fixtureSeoTitle } from "@/lib/events/meta";
+import {
+  fixtureDocumentTitle,
+  fixtureSeoDescription,
+  fixtureSeoTitle,
+} from "@/lib/events/meta";
 import { metadataTitle } from "@/lib/seo/document-title";
 import { selectCtaMatrix } from "@/lib/conversion/cta-matrix";
 import { missingObjectOgTitle } from "@/lib/conversion/deep-links";
@@ -71,7 +75,7 @@ export async function generateMetadata({
     : null;
   const race = weekend ? findOpenF1RaceSession(weekend.sessions) : null;
   const indexable = isFixtureIndexable(fixture);
-  const title = fixtureSeoTitle({
+  const title = fixtureDocumentTitle({
     title: fixture.title,
     seoTitle: fixture.seoTitle,
     competition: fixture.competition,
@@ -88,6 +92,7 @@ export async function generateMetadata({
     startsAt: race?.dateStart ?? fixture.startsAt,
     venueCount: fixture.venues.length,
     circuitLine: weekend ? openF1CircuitLine(weekend.meeting) : null,
+    broadcastInfo: fixture.broadcastInfo,
   });
   const canonical = `/events/${fixture.slug}`;
   const circuitImage = weekend ? openF1CircuitImageUrl(weekend.meeting) : null;

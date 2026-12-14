@@ -11,6 +11,7 @@ export type FixtureMetaInput = {
   startsAt?: string | null;
   venueCount?: number;
   circuitLine?: string | null;
+  broadcastInfo?: string | null;
 };
 
 const START_TIME_PLACEHOLDER = /sast start time/gi;
@@ -76,9 +77,34 @@ export function fixtureSeoTitle(input: FixtureMetaInput): string {
   return bits.join(" · ");
 }
 
-function withKickoff(sentence: string, when: string | null): string {
-  if (!when) return sentence;
-  return sentence.replace(/\.\s*$/, `, ${when}.`);
+/**
+ * Document <title>. A CMS seoTitle wins. Otherwise lead with the fixture and
+ * the "where to watch" intent: Google's sports box already shows the teams,
+ * competition and kickoff, so the plain "A vs B · Competition · date" title
+ * gives searchers no reason to click. The page H1 keeps `fixtureSeoTitle`.
+ */
+export function fixtureDocumentTitle(input: FixtureMetaInput): string {
+  const override = input.seoTitle?.trim();
+  if (override) return withRealStartTime(override, input.startsAt);
+
+  const when = formatFixtureStartLabel(input.startsAt);
+  const base = `${teamLine(input)}: where to watch in SA`;
+  return when ? `${base} · ${when}` : base;
+}
+
+const BROADCAST_META_MAX = 70;
+
+/** One short broadcast sentence for meta descriptions, or null. */
+function broadcastLine(info: string | null | undefined): string | null {
+  const text = info?.replace(/\s+/g, " ").trim() ?? "";
+  if (!text || text.length > BROADCAST_META_MAX) return null;
+  return /[.!?]$/.test(text) ? text : `${text}.`;
+}
+
+function clampDescription(text: string): string {
+  if (text.length <= 160) return text;
+  const clipped = text.slice(0, 157).replace(/\s+\S*$/, "");
+  return `${clipped}…`;
 }
 
 export function fixtureSeoDescription(input: FixtureMetaInput): string {
@@ -97,20 +123,35 @@ export function fixtureSeoDescription(input: FixtureMetaInput): string {
   const when = formatFixtureStartLabel(input.startsAt);
   const venueCount = input.venueCount ?? 0;
   const circuit = input.circuitLine?.trim();
+  const broadcast = broadcastLine(input.broadcastInfo);
+  const starts = when ? `${title}: ${when}.` : null;
   if (venueCount > 0) {
-    return withKickoff(
-      `Live updates for ${title} plus ${venueCount} venue${venueCount === 1 ? "" : "s"} screening nearby.`,
-      when,
+    const venues =
+      venueCount === 1
+        ? "1 venue screening it, with specials and bookings."
+        : `${venueCount} bars and venues screening it, with specials and bookings.`;
+    return clampDescription(
+      [starts ?? `Where to watch ${title}.`, broadcast, venues].filter(Boolean).join(" "),
     );
   }
   if (circuit) {
-    return withKickoff(
-      `Weekend timetable and watch options for ${title} at ${circuit} on LeagueSports.`,
-      when,
+    return clampDescription(
+      [
+        starts,
+        broadcast,
+        `Weekend timetable in SA time and where to watch ${title} at ${circuit}.`,
+      ]
+        .filter(Boolean)
+        .join(" "),
     );
   }
-  return withKickoff(
-    `Live feed and watch options for ${title} on LeagueSports.`,
-    when,
+  return clampDescription(
+    [
+      starts,
+      broadcast,
+      `Kickoff in SA time, TV and streaming options, and where to watch ${title} near you.`,
+    ]
+      .filter(Boolean)
+      .join(" "),
   );
 }
