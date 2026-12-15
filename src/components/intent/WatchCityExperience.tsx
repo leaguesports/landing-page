@@ -25,10 +25,9 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 
-const chipOn =
-  "border-transparent bg-emerald-400 font-semibold text-zinc-950";
+const chipOn = "border-transparent bg-emerald-400 font-semibold text-zinc-950";
 const chipOff =
-  "border-white/10 bg-white/5 text-zinc-200 hover:border-white/20 hover:text-white";
+  "border-zinc-200 bg-zinc-50 text-zinc-800 hover:border-zinc-400 hover:text-zinc-950";
 
 export type WatchCityExperienceProps = {
   mode: "sport" | "city";
@@ -96,7 +95,9 @@ export function WatchCityExperience({
   const venuesRef = useRef<HTMLElement | null>(null);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const [suburb, setSuburb] = useState<string | null>(null);
-  const [fixtureKey, setFixtureKey] = useState<string | null>(initialFixtureKey);
+  const [fixtureKey, setFixtureKey] = useState<string | null>(
+    initialFixtureKey,
+  );
   const geo = useGeolocation();
   const hasCoords = cards.some(
     (card) => card.latitude != null && card.longitude != null,
@@ -141,7 +142,9 @@ export function WatchCityExperience({
   const dayGroups = groupWatchFixturesByDay(fixtureRows);
   const stripCompetition = watchStripCompetition(carouselRows);
   const sportCount = new Set(
-    fixtureRows.map((row) => row.sportSlug).filter((slug): slug is string => Boolean(slug)),
+    fixtureRows
+      .map((row) => row.sportSlug)
+      .filter((slug): slug is string => Boolean(slug)),
   ).size;
   const showSportMicro = mode === "city" && sportCount > 1;
   const allFixturesHref = watchAllFixturesHref(sourcePage);
@@ -181,22 +184,25 @@ export function WatchCityExperience({
 
   return (
     <div data-watch-hub={mode}>
-      <header className="border-b border-white/5 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <header className="border-b border-zinc-100 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <h1 className="font-display max-w-4xl text-4xl tracking-wide text-white sm:text-5xl">
+          <h1 className="font-display max-w-4xl text-4xl tracking-wide text-zinc-950 sm:text-5xl">
             {heading}
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
             {promise}
           </p>
-          <p className="mt-3 text-sm font-medium text-emerald-300" data-watch-count="">
+          <p
+            className="mt-3 text-sm font-medium text-emerald-800"
+            data-watch-count=""
+          >
             {livingCount}
           </p>
           {mode === "sport" && cityHubHref ? (
             <p className="mt-2">
               <Link
                 href={cityHubHref}
-                className="text-sm font-medium text-emerald-300 hover:text-white"
+                className="text-sm font-medium text-emerald-800 hover:text-zinc-950"
               >
                 All sports in {distanceCityTitle}
               </Link>
@@ -205,7 +211,10 @@ export function WatchCityExperience({
 
           {mode === "city" && sportChips.length > 0 ? (
             <div className="mt-5" data-watch-sport-chips="">
-              <div className="flex gap-2 overflow-x-auto pb-1" aria-label="Sports">
+              <div
+                className="flex gap-2 overflow-x-auto pb-1"
+                aria-label="Sports"
+              >
                 <span
                   className={`inline-flex shrink-0 items-center rounded-full border px-3 py-1.5 text-sm ${chipOn}`}
                   aria-current="page"
@@ -287,7 +296,7 @@ export function WatchCityExperience({
 
       <section
         aria-labelledby="watch-fixtures"
-        className="border-b border-white/5 px-4 py-6 sm:px-6 lg:px-8"
+        className="border-b border-zinc-100 px-4 py-6 sm:px-6 lg:px-8"
         data-watch-calendar={fixtureRows.length > 0 ? "fixtures" : "empty"}
       >
         <div className="mx-auto max-w-7xl">
@@ -297,7 +306,7 @@ export function WatchCityExperience({
                 <div className="min-w-0">
                   <h2
                     id="watch-fixtures"
-                    className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-400"
+                    className="text-xs font-semibold uppercase tracking-[0.16em] text-zinc-600"
                   >
                     {upcomingLabel}
                   </h2>
@@ -314,7 +323,7 @@ export function WatchCityExperience({
                         type="button"
                         aria-label="Previous fixtures"
                         onClick={() => scrollCarousel(-1)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white hover:bg-white hover:text-zinc-950"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-300 text-zinc-950 hover:bg-zinc-800 hover:text-white"
                       >
                         <ChevronLeft className="h-4 w-4" aria-hidden />
                       </button>
@@ -322,7 +331,7 @@ export function WatchCityExperience({
                         type="button"
                         aria-label="Next fixtures"
                         onClick={() => scrollCarousel(1)}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-white hover:bg-white hover:text-zinc-950"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-300 text-zinc-950 hover:bg-zinc-800 hover:text-white"
                       >
                         <ChevronRight className="h-4 w-4" aria-hidden />
                       </button>
@@ -331,7 +340,7 @@ export function WatchCityExperience({
                   {fixturesView ? (
                     <Link
                       href={sourcePage}
-                      className="text-sm font-semibold text-emerald-300 hover:text-white"
+                      className="text-sm font-semibold text-emerald-800 hover:text-zinc-950"
                     >
                       Show less
                     </Link>
@@ -339,7 +348,7 @@ export function WatchCityExperience({
                     <Link
                       href={allFixturesHref}
                       data-watch-view-all=""
-                      className="text-sm font-semibold text-emerald-300 hover:text-white"
+                      className="text-sm font-semibold text-emerald-800 hover:text-zinc-950"
                     >
                       View all →
                     </Link>
@@ -348,10 +357,13 @@ export function WatchCityExperience({
               </div>
 
               {fixturesView ? (
-                <div className="mt-4 max-w-xl space-y-6" data-watch-fixture-strip="all">
+                <div
+                  className="mt-4 max-w-xl space-y-6"
+                  data-watch-fixture-strip="all"
+                >
                   {dayGroups.map((group) => (
                     <div key={group.id} data-watch-fixture-day={group.id}>
-                      <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400">
+                      <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-600">
                         {group.label}
                       </h3>
                       <div className="mt-2 space-y-3">
@@ -405,26 +417,32 @@ export function WatchCityExperience({
             <>
               <h2
                 id="watch-fixtures"
-                className="max-w-3xl font-display text-2xl tracking-wide text-white sm:text-3xl"
+                className="max-w-3xl font-display text-2xl tracking-wide text-zinc-950 sm:text-3xl"
               >
                 {empty.title}
               </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
                 {empty.body}
               </p>
               <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium">
-                <Link href={empty.eventsHref} className="text-emerald-300 hover:text-white">
+                <Link
+                  href={empty.eventsHref}
+                  className="text-emerald-800 hover:text-zinc-950"
+                >
                   Browse Events
                 </Link>
                 {empty.guide ? (
-                  <Link href={empty.guide.href} className="text-emerald-300 hover:text-white">
+                  <Link
+                    href={empty.guide.href}
+                    className="text-emerald-800 hover:text-zinc-950"
+                  >
                     {empty.guide.label}
                   </Link>
                 ) : null}
                 {empty.sibling ? (
                   <Link
                     href={empty.sibling.href}
-                    className="text-emerald-300 hover:text-white"
+                    className="text-emerald-800 hover:text-zinc-950"
                   >
                     {empty.sibling.label}
                   </Link>
@@ -436,16 +454,17 @@ export function WatchCityExperience({
       </section>
 
       {selected ? (
-        <div className="sticky top-28 z-30 border-b border-emerald-400/30 bg-[#0c0f0c]/95 px-4 py-2 backdrop-blur">
+        <div className="sticky top-28 z-30 border-b border-emerald-300 bg-white/95 px-4 py-2 backdrop-blur">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
-            <p className="min-w-0 truncate text-sm text-white">
-              <span className="text-emerald-300">Showing</span> {selectionDetail}
+            <p className="min-w-0 truncate text-sm text-zinc-950">
+              <span className="text-emerald-800">Showing</span>{" "}
+              {selectionDetail}
             </p>
             <button
               type="button"
               onClick={clearFixture}
               data-watch-clear=""
-              className="shrink-0 rounded-full border border-white/15 px-3 py-1.5 text-sm font-medium text-white hover:bg-white hover:text-zinc-950"
+              className="shrink-0 rounded-full border border-zinc-300 px-3 py-1.5 text-sm font-medium text-zinc-950 hover:bg-zinc-800 hover:text-white"
             >
               Clear
             </button>
@@ -461,10 +480,10 @@ export function WatchCityExperience({
       >
         <div className="mx-auto max-w-7xl">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-            <h2 className="font-display text-3xl tracking-wide text-white sm:text-4xl">
+            <h2 className="font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl">
               {venueHeading}
             </h2>
-            <p className="text-sm text-zinc-400">
+            <p className="text-sm text-zinc-600">
               {selected && selectionDetail
                 ? `Showing ${selectionDetail}`
                 : filtering
@@ -476,7 +495,7 @@ export function WatchCityExperience({
                   <button
                     type="button"
                     onClick={clearFixture}
-                    className="font-medium text-emerald-300 hover:text-white"
+                    className="font-medium text-emerald-800 hover:text-zinc-950"
                   >
                     Clear
                   </button>
@@ -486,13 +505,13 @@ export function WatchCityExperience({
           </div>
 
           {usedCityFallback && cards.length > 0 ? (
-            <p className="mb-4 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm leading-relaxed text-zinc-200">
+            <p className="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm leading-relaxed text-zinc-800">
               No venues found directly in{" "}
-              <span className="font-medium text-white">
+              <span className="font-medium text-zinc-950">
                 {fallbackSuburb ?? "this suburb"}
               </span>{" "}
               yet. Showing top matches in nearby{" "}
-              <span className="font-medium text-white">
+              <span className="font-medium text-zinc-950">
                 {fallbackCity ?? cityTitle}
               </span>
               .
@@ -534,12 +553,13 @@ export function WatchCityExperience({
             </div>
           ) : cards.length === 0 ? (
             <div className="space-y-4">
-              <div className="rounded-3xl border border-white/8 bg-[#141814] px-6 py-12 text-center">
-                <p className="text-sm text-zinc-400">
+              <div className="rounded-3xl border border-zinc-200 bg-white px-6 py-12 text-center">
+                <p className="text-sm text-zinc-600">
                   No watch venues in {cityTitle} yet.
                 </p>
               </div>
               <CoverageNotify
+                tone="light"
                 sport={sportSlug}
                 sportName={sportName}
                 city={citySlug}
@@ -550,8 +570,8 @@ export function WatchCityExperience({
               />
             </div>
           ) : (
-            <div className="rounded-2xl border border-white/8 bg-[#141814] px-5 py-8">
-              <p className="text-sm text-zinc-300">
+            <div className="rounded-2xl border border-zinc-200 bg-white px-5 py-8">
+              <p className="text-sm text-zinc-700">
                 {selected && suburb
                   ? `No ${suburb} venues showing ${selected.title}.`
                   : selected
@@ -566,7 +586,7 @@ export function WatchCityExperience({
                   setSuburb(null);
                   setFixtureKey(null);
                 }}
-                className="mt-3 text-sm font-medium text-emerald-300 hover:text-white"
+                className="mt-3 text-sm font-medium text-emerald-800 hover:text-zinc-950"
               >
                 Clear filters
               </button>

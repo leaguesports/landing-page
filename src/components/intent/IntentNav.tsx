@@ -19,7 +19,7 @@ export function IntentNav({
       : "bg-emerald-500 hover:bg-emerald-400";
 
   return (
-    <nav className="sticky top-16 z-40 border-b border-white/6 bg-[#0c0f0c]/80 backdrop-blur-xl">
+    <nav className="sticky top-16 z-40 border-b border-zinc-200 bg-white/80 backdrop-blur-xl">
       <div className="mx-auto flex h-12 max-w-7xl items-center gap-2 overflow-x-auto px-4 sm:px-6 lg:px-8">
         <Link
           href={intentPath(intent)}
@@ -29,24 +29,28 @@ export function IntentNav({
         </Link>
         {activityName ? (
           <>
-            <span className="text-zinc-600" aria-hidden>
+            <span className="text-zinc-500" aria-hidden>
               /
             </span>
-            <span className="truncate text-sm text-zinc-400">{activityName}</span>
+            <span className="truncate text-sm text-zinc-600">
+              {activityName}
+            </span>
           </>
         ) : null}
         {locationTitle ? (
           <>
-            <span className="text-zinc-600" aria-hidden>
+            <span className="text-zinc-500" aria-hidden>
               /
             </span>
-            <span className="truncate text-sm text-zinc-300">{locationTitle}</span>
+            <span className="truncate text-sm text-zinc-700">
+              {locationTitle}
+            </span>
           </>
         ) : null}
         <div className="ml-auto hidden sm:block">
           <a
             href="#venues"
-            className="rounded-full px-3 py-1.5 text-sm text-zinc-400 transition-colors hover:bg-white/6 hover:text-white"
+            className="rounded-full px-3 py-1.5 text-sm text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-950"
           >
             Venues
           </a>

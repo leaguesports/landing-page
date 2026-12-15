@@ -29,16 +29,16 @@ export function IntentHero({
   locationSlug,
   sourcePage,
 }: IntentHeroProps) {
-  const accent = intent === "watch" ? "text-sky-400" : "text-emerald-400";
+  const accent = intent === "watch" ? "text-sky-700" : "text-emerald-700";
   const wash =
     intent === "watch"
-      ? "from-sky-950/45 via-[#0c0f0c] to-[#0c0f0c]"
-      : "from-emerald-950/45 via-[#0c0f0c] to-[#0c0f0c]";
-  const glow = intent === "watch" ? "bg-sky-500/10" : "bg-emerald-400/10";
+      ? "from-sky-50 via-white to-white"
+      : "from-emerald-50 via-white to-white";
+  const glow = intent === "watch" ? "bg-sky-200/40" : "bg-emerald-50";
   const verb = intent === "watch" ? "Watch" : "Play";
 
   return (
-    <section className="relative overflow-hidden border-b border-white/5">
+    <section className="relative overflow-hidden border-b border-zinc-100">
       <div className={`absolute inset-0 bg-linear-to-br ${wash}`} />
       <div
         className={`pointer-events-none absolute right-0 top-1/4 h-80 w-80 rounded-full ${glow} blur-3xl`}
@@ -50,19 +50,22 @@ export function IntentHero({
         >
           {verb} · {locationTitle}
         </p>
-        <h1 className="font-display max-w-4xl text-4xl tracking-wide text-white sm:text-5xl lg:text-6xl">
+        <h1 className="font-display max-w-4xl text-4xl tracking-wide text-zinc-950 sm:text-5xl lg:text-6xl">
           {heading}
         </h1>
 
-        <div className="mt-5 max-w-2xl space-y-3 text-base leading-relaxed text-zinc-400">
+        <div className="mt-5 max-w-2xl space-y-3 text-base leading-relaxed text-zinc-600">
           {introParagraphs.map((paragraph) => (
             <p key={paragraph.slice(0, 48)}>{paragraph}</p>
           ))}
         </div>
 
         {(venueCount > 0 || amenityStats.length > 0) && (
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Listing highlights">
-            <li className="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-200">
+          <ul
+            className="mt-6 flex flex-wrap gap-2"
+            aria-label="Listing highlights"
+          >
+            <li className="inline-flex rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-800">
               {venueCount} {venueCount === 1 ? "venue" : "venues"}
             </li>
             {(intent === "watch"
@@ -75,8 +78,8 @@ export function IntentHero({
                 key={stat.key}
                 className={`inline-flex rounded-full border px-3 py-1.5 text-xs font-medium ${
                   intent === "watch"
-                    ? "border-sky-400/20 bg-sky-400/10 text-sky-100"
-                    : "border-emerald-400/20 bg-emerald-400/10 text-emerald-100"
+                    ? "border-sky-200 bg-sky-50 text-sky-900"
+                    : "border-emerald-200 bg-emerald-50 text-emerald-900"
                 }`}
               >
                 {intent === "watch"
@@ -86,7 +89,7 @@ export function IntentHero({
                   : stat.label}
               </li>
             ))}
-            <li className="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-zinc-400">
+            <li className="inline-flex rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-600">
               {activity.name}
             </li>
           </ul>
@@ -94,6 +97,7 @@ export function IntentHero({
 
         <div className="mt-8">
           <ConversionKit
+            surface="light"
             matrix={matrix}
             tone={intent === "watch" ? "watch" : "play"}
             sport={activity.sportSlug || activity.slug}
@@ -102,7 +106,9 @@ export function IntentHero({
             cityName={locationTitle}
             sourcePage={sourcePage}
             pageKey={`${intent}:${activity.slug}:${locationSlug}`}
-            pageType={intent === "watch" ? "watch_city_sport" : "play_city_sport"}
+            pageType={
+              intent === "watch" ? "watch_city_sport" : "play_city_sport"
+            }
             showSticky
             showFallback={false}
           />

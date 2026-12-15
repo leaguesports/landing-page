@@ -1,6 +1,6 @@
 "use client";
 
-import { BrandMark } from "@/components/BrandMark";
+import { Check } from "lucide-react";
 import { getGoogleSignInUrl } from "@/lib/api-client";
 import { isApiConfigured } from "@/lib/api-origin";
 import { stashAuthReturnTo } from "@/lib/auth-return-to";
@@ -18,8 +18,10 @@ function readSafeReturnTo(raw: string | null): string | undefined {
     if (absolute.origin !== window.location.origin) return undefined;
     if (absolute.username || absolute.password) return undefined;
     const relative = `${absolute.pathname}${absolute.search}${absolute.hash}`;
-    if (!relative.startsWith("/") || relative.startsWith("//")) return undefined;
-    if (relative === "/login" || relative.startsWith("/login?")) return undefined;
+    if (!relative.startsWith("/") || relative.startsWith("//"))
+      return undefined;
+    if (relative === "/login" || relative.startsWith("/login?"))
+      return undefined;
     return relative;
   } catch {
     return undefined;
@@ -73,100 +75,88 @@ function LoginForm() {
   }
 
   return (
-    <div className="relative w-full max-w-md">
-      <div className="pointer-events-none absolute -inset-px rounded-[1.75rem] bg-linear-to-br from-emerald-400/25 via-white/5 to-sky-400/15 opacity-80 blur-[1px]" />
-      <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#101410]/90 p-8 shadow-[0_24px_80px_rgba(0,0,0,0.45)] backdrop-blur-md sm:p-10">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-emerald-300/50 to-transparent" />
+    <div className="w-full max-w-[420px] rounded-3xl border border-zinc-200 bg-white p-7 shadow-[0_24px_60px_-30px_rgba(9,9,11,0.25)] sm:p-9">
+      <h1 className="font-display text-3xl text-zinc-950 sm:text-4xl">
+        Log in or sign up
+      </h1>
+      <p className="mt-2 text-[15px] leading-relaxed text-zinc-600">
+        One tap with Google. No passwords to remember.
+      </p>
 
-        <div className="animate-rise text-center">
-          <BrandMark
-            className="mx-auto h-16 w-16 sm:h-20 sm:w-20"
-            size={80}
-            priority
-          />
-          <p className="mt-4 font-display text-[clamp(2.5rem,10vw,3.25rem)] leading-none tracking-wide text-white">
-            LEAGUE
-            <span className="text-[var(--color-brand)]">SPORTS</span>
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-            Watch, play, and track sport in South Africa.
-          </p>
-        </div>
+      <button
+        type="button"
+        onClick={handleGoogleLogin}
+        disabled={!signInUrl || busy}
+        className="mt-7 flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-zinc-300 bg-white px-5 text-[15px] font-semibold text-zinc-950 transition hover:border-zinc-950 hover:bg-zinc-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950/25 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <GoogleMark className="h-5 w-5 shrink-0" />
+        {busy ? "Redirecting…" : "Continue with Google"}
+      </button>
 
-        <div className="animate-rise-delay mt-10 space-y-4">
-          <h1 className="text-center text-xl font-semibold tracking-tight text-white">
-            Log in to continue
-          </h1>
-          <p className="text-center text-sm leading-relaxed text-zinc-500">
-            Follow venues and fixtures, lock scorecards, and keep your athlete
-            hub in sync.
-          </p>
-        </div>
+      {!apiReady && (
+        <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-center text-xs text-amber-900">
+          Sign in isn&apos;t available right now. Please try again later.
+        </p>
+      )}
 
-        <div className="animate-rise-delay-2 mt-8 space-y-4">
-          <button
-            type="button"
-            onClick={handleGoogleLogin}
-            disabled={!signInUrl || busy}
-            className="group flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-white/12 bg-white py-3.5 text-sm font-semibold text-zinc-950 transition-transform hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+      <ul className="mt-8 space-y-3 border-t border-zinc-100 pt-6">
+        {LOGIN_PERKS.map((perk) => (
+          <li
+            key={perk}
+            className="flex items-center gap-3 text-sm text-zinc-700"
           >
-            <GoogleMark className="h-5 w-5 shrink-0 transition-transform group-hover:scale-105" />
-            {busy ? "Redirecting…" : "Continue with Google"}
-          </button>
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand)]">
+              <Check
+                className="h-3.5 w-3.5 text-zinc-950"
+                strokeWidth={3}
+                aria-hidden
+              />
+            </span>
+            {perk}
+          </li>
+        ))}
+      </ul>
 
-          {!apiReady && (
-            <p className="text-center text-xs leading-relaxed text-zinc-500">
-              Sign in is unavailable. Set{" "}
-              <code className="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-400">
-                API_ORIGIN
-              </code>{" "}
-              or{" "}
-              <code className="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 text-zinc-400">
-                NEXT_PUBLIC_API_URL
-              </code>{" "}
-              to the Railway API origin.
-            </p>
-          )}
-
-          <p className="text-center text-xs leading-relaxed text-zinc-600">
-            By continuing you agree to our{" "}
-            <Link
-              href="/terms"
-              className="text-zinc-400 underline-offset-2 hover:text-zinc-200 hover:underline"
-            >
-              Terms
-            </Link>{" "}
-            and{" "}
-            <Link
-              href="/privacy"
-              className="text-zinc-400 underline-offset-2 hover:text-zinc-200 hover:underline"
-            >
-              Privacy Policy
-            </Link>
-            .
-          </p>
-        </div>
-      </div>
+      <p className="mt-7 text-xs leading-relaxed text-zinc-500">
+        By continuing you agree to our{" "}
+        <Link
+          href="/terms"
+          className="font-medium text-zinc-700 underline underline-offset-2 hover:text-zinc-950"
+        >
+          Terms
+        </Link>{" "}
+        and{" "}
+        <Link
+          href="/privacy"
+          className="font-medium text-zinc-700 underline underline-offset-2 hover:text-zinc-950"
+        >
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </div>
   );
 }
 
+const LOGIN_PERKS = [
+  "Know which bars are showing your match",
+  "Save the venues you go to",
+  "Get a heads-up before kick-off",
+];
+
 function LoginFallback() {
   return (
-    <div className="h-80 w-full max-w-md animate-pulse rounded-3xl border border-white/8 bg-[#141814]/80" />
+    <div className="h-[460px] w-full max-w-[420px] animate-pulse rounded-3xl bg-white" />
   );
 }
 
 export default function LoginPage() {
   return (
-    <div className="relative flex min-h-[calc(100vh-8rem)] items-center justify-center overflow-hidden px-4 py-14 sm:px-6 lg:px-8">
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-[8%] top-10 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl animate-pulse-glow" />
-        <div className="absolute bottom-8 right-[10%] h-80 w-80 rounded-full bg-sky-500/15 blur-3xl animate-float" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-size-[4rem_4rem] animate-mesh opacity-70" />
-        <div className="absolute inset-0 bg-linear-to-b from-[#0c0f0c]/30 via-transparent to-[#0c0f0c]" />
-      </div>
-
+    <div className="relative isolate flex min-h-[calc(100vh-4rem)] items-start justify-center overflow-hidden bg-zinc-50 px-4 py-12 sm:items-center sm:py-20">
+      <span
+        aria-hidden
+        className="absolute inset-x-0 top-0 -z-10 h-80 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(61,255,138,0.28)_0%,rgba(61,255,138,0)_100%)]"
+      />
       <Suspense fallback={<LoginFallback />}>
         <LoginForm />
       </Suspense>

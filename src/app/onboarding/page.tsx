@@ -1,9 +1,6 @@
 import { OnboardingWizard } from "@/components/onboarding/OnboardingWizard";
 import { getServerAuthState } from "@/lib/server-auth";
-import {
-  getPreferences,
-  needsOnboarding,
-} from "@/lib/preferences/preferences";
+import { getPreferences, needsOnboarding } from "@/lib/preferences/preferences";
 import { SPORT_CATALOG } from "@/lib/sports/catalog";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -27,7 +24,7 @@ export default async function OnboardingPage() {
     "";
 
   return (
-    <div className="min-h-screen bg-[#0c0f0c] text-white">
+    <div className="min-h-screen bg-white text-zinc-950">
       <OnboardingWizard displayName={displayName} sports={SPORT_CATALOG} />
     </div>
   );

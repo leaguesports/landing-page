@@ -161,7 +161,7 @@ export default async function EventFixturePage({ params }: PageProps) {
     const target = await findEventSlugRedirect(slug);
     if (target && target !== slug) permanentRedirect(`/events/${target}`);
     return (
-      <div className="min-h-screen bg-[#0c0f0c] text-white">
+      <div className="min-h-screen bg-white text-zinc-950">
         <DeepLinkRecovery kind="event" objectName={slug} />
       </div>
     );

@@ -42,7 +42,9 @@ function getBaseUrl(): string {
   return "https://leaguesports.co.za";
 }
 
-function venueOgImageUrl(venue: Pick<VenueDetail, "hero_image" | "sports">): string | undefined {
+function venueOgImageUrl(
+  venue: Pick<VenueDetail, "hero_image" | "sports">,
+): string | undefined {
   return sanityImageUrl(resolveVenueImage(venue), { width: 1200, height: 630 });
 }
 
@@ -90,7 +92,11 @@ export async function generateMetadata({
       type: "website",
       locale: "en_ZA",
       ...(ogImage
-        ? { images: [{ url: ogImage, width: 1200, height: 630, alt: venue.name }] }
+        ? {
+            images: [
+              { url: ogImage, width: 1200, height: 630, alt: venue.name },
+            ],
+          }
         : {}),
     },
     twitter: {
@@ -109,7 +115,7 @@ export default async function VenuePage({ params }: Props) {
   const venue = await getVenueBySlug(venueSlug);
   if (!venue) {
     return (
-      <div className="min-h-screen bg-[#0c0f0c] text-white">
+      <div className="min-h-screen bg-white text-zinc-950">
         <DeepLinkRecovery kind="venue" objectName={venueSlug} />
       </div>
     );

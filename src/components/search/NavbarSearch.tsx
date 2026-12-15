@@ -22,7 +22,7 @@ import {
 } from "react";
 
 const INPUT_CLASS =
-  "h-10 w-full min-w-0 rounded-full border border-white/10 bg-black/30 pr-10 pl-9 text-sm text-white outline-none placeholder:text-zinc-500 focus:border-emerald-400/50 focus:ring-2 focus:ring-emerald-400/20 [&::-webkit-search-cancel-button]:hidden";
+  "h-10 w-full min-w-0 rounded-full border border-black/10 bg-white pr-10 pl-9 text-sm text-zinc-950 shadow-sm outline-none placeholder:text-zinc-500 focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/15 [&::-webkit-search-cancel-button]:hidden";
 
 const GROUP_LABEL: Record<NavbarSearchGroup | "venue", string> = {
   match: "Go to",
@@ -97,13 +97,15 @@ export function NavbarSearch() {
 
   const rows = useMemo(() => {
     if (!trimmed) return [...NAVBAR_SEARCH_START];
-    const venues: SearchRow[] = venueSearch.results.slice(0, 5).map((venue) => ({
-      id: `venue-${venue.cmsId}`,
-      label: venue.name,
-      detail: venue.city ?? "South Africa",
-      href: `/venues/${venue.slug}`,
-      group: "venue",
-    }));
+    const venues: SearchRow[] = venueSearch.results
+      .slice(0, 5)
+      .map((venue) => ({
+        id: `venue-${venue.cmsId}`,
+        label: venue.name,
+        detail: venue.city ?? "South Africa",
+        href: `/venues/${venue.slug}`,
+        group: "venue",
+      }));
     const combined = [
       ...(plan.destination ? [plan.destination] : []),
       ...venues,
@@ -154,7 +156,10 @@ export function NavbarSearch() {
     });
   }, [active, listId]);
 
-  function go(href: string, resultClick?: { row: SearchRow; position: number }) {
+  function go(
+    href: string,
+    resultClick?: { row: SearchRow; position: number },
+  ) {
     if (resultClick) {
       track("search_result_click", {
         search_location: "navbar",
@@ -207,7 +212,10 @@ export function NavbarSearch() {
 
   const showPanel = open && (rows.length > 0 || trimmed.length > 0);
   const showHint =
-    open && venueSearch.tooShort && plan.catalog.length === 0 && !plan.destination;
+    open &&
+    venueSearch.tooShort &&
+    plan.catalog.length === 0 &&
+    !plan.destination;
   const showEmpty =
     open &&
     venueSearch.empty &&
@@ -265,7 +273,7 @@ export function NavbarSearch() {
           onClick={() => {
             updateField({ query: "", active: -1, open: true });
           }}
-          className="absolute top-1/2 right-2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-zinc-500 hover:bg-white/8 hover:text-white"
+          className="absolute top-1/2 right-2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-zinc-500 hover:bg-zinc-100 hover:text-zinc-950"
         >
           <X className="h-3.5 w-3.5" aria-hidden />
         </button>
@@ -277,7 +285,7 @@ export function NavbarSearch() {
             id={listId}
             role="listbox"
             aria-label="Search suggestions"
-            className="max-h-[min(24rem,calc(100vh-6rem))] overflow-y-auto rounded-2xl border border-white/10 bg-[#141814] py-1 shadow-[0_24px_50px_-20px_rgba(0,0,0,0.75)]"
+            className="max-h-[min(24rem,calc(100vh-6rem))] overflow-y-auto rounded-2xl border border-zinc-200 bg-white py-1 shadow-[0_24px_50px_-20px_rgba(9,9,11,0.35)]"
           >
             {rows.map((row, index) => {
               const heading =
@@ -302,11 +310,11 @@ export function NavbarSearch() {
                     onClick={() => go(row.href, { row, position: index })}
                     className={[
                       "flex w-full min-h-11 items-center justify-between gap-3 px-3 py-2 text-left",
-                      selected ? "bg-white/8" : "hover:bg-white/5",
+                      selected ? "bg-zinc-100" : "hover:bg-zinc-50",
                     ].join(" ")}
                   >
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-medium text-white">
+                      <span className="block truncate text-sm font-medium text-zinc-950">
                         {row.label}
                       </span>
                       <span className="mt-0.5 block truncate text-xs text-zinc-500">
@@ -318,13 +326,17 @@ export function NavbarSearch() {
               );
             })}
             {venueSearch.pending && trimmed ? (
-              <li className="px-3 py-2 text-sm text-zinc-400">Searching venues…</li>
+              <li className="px-3 py-2 text-sm text-zinc-600">
+                Searching venues…
+              </li>
             ) : null}
             {showHint ? (
-              <li className="px-3 py-2 text-sm text-zinc-500">{venueSearch.hint}</li>
+              <li className="px-3 py-2 text-sm text-zinc-500">
+                {venueSearch.hint}
+              </li>
             ) : null}
             {showError ? (
-              <li className="px-3 py-2 text-sm text-amber-300/90">
+              <li className="px-3 py-2 text-sm text-amber-700">
                 {venueSearch.errorCopy}
               </li>
             ) : null}

@@ -1,8 +1,10 @@
 import { EventsCityFilter } from "@/components/events/EventsCityFilter";
 import { EventsSportFilter } from "@/components/events/EventsSportFilter";
-import { FeaturedFixtureHero } from "@/components/events/FeaturedFixtureHero";
-import { FixtureRow } from "@/components/events/FixtureList";
-import { buildEventsItemListJsonLd, eventsHubKeywords } from "@/lib/events/hub-seo";
+import { ComingUpRow, FeaturedMatch } from "@/components/home/HomeLanding";
+import {
+  buildEventsItemListJsonLd,
+  eventsHubKeywords,
+} from "@/lib/events/hub-seo";
 import {
   eventsListCopy,
   eventsListHref,
@@ -78,20 +80,20 @@ export default async function EventsPage({
   });
 
   return (
-    <div className="min-h-screen bg-[#0c0f0c] text-white">
+    <div className="min-h-screen bg-white text-zinc-950">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="border-b border-white/5 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <section className="border-b border-zinc-100 bg-zinc-50 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-brand)]">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-emerald-800">
             What&apos;s on
           </p>
-          <h1 className="font-display text-4xl tracking-wide text-white sm:text-5xl">
+          <h1 className="font-display text-4xl text-zinc-950 sm:text-6xl">
             {copy.heading}
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
             {copy.sub}
           </p>
 
@@ -103,16 +105,18 @@ export default async function EventsPage({
       </section>
 
       <section className="px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-        <div className="mx-auto max-w-7xl">
+        <div
+          className={`mx-auto max-w-7xl ${featured ? "lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-10" : ""}`}
+        >
           {featured ? (
-            <div className="mb-8">
-              <FeaturedFixtureHero fixture={featured} now={now} compact />
+            <div className="mb-8 flex lg:sticky lg:top-24 lg:mb-0">
+              <FeaturedMatch fixture={featured} />
             </div>
           ) : null}
 
           {fixtures.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-white/12 bg-[#141814] px-5 py-10 text-center">
-              <p className="text-sm leading-relaxed text-zinc-400">
+            <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-5 py-10 text-center">
+              <p className="text-sm leading-relaxed text-zinc-600">
                 {sport && cityName
                   ? `No upcoming ${copy.heading.toLowerCase()} listed for ${cityName} yet.`
                   : sport
@@ -123,12 +127,8 @@ export default async function EventsPage({
               </p>
               {sport || city ? (
                 <Link
-                  href={
-                    sport
-                      ? eventsListHref({ sport })
-                      : eventsListHref()
-                  }
-                  className="mt-5 inline-flex min-h-10 items-center justify-center text-sm font-medium text-sky-300 hover:text-white"
+                  href={sport ? eventsListHref({ sport }) : eventsListHref()}
+                  className="mt-5 inline-flex min-h-10 items-center justify-center text-sm font-medium text-sky-800 hover:text-zinc-950"
                 >
                   {city && sport ? "All cities" : "All events"}
                 </Link>
@@ -138,19 +138,14 @@ export default async function EventsPage({
             <div className="space-y-8">
               {groups.map((group) => (
                 <div key={group.id}>
-                  <h2 className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+                  <h2 className="font-display text-2xl text-zinc-950">
                     {group.label}
                   </h2>
-                  <div className="divide-y divide-white/8 overflow-hidden rounded-2xl border border-white/8 bg-[#141814] px-4 sm:px-5">
+                  <ul className="mt-2 border-t border-zinc-200">
                     {group.fixtures.map((item) => (
-                      <FixtureRow
-                        key={item.slug}
-                        fixture={item}
-                        now={now}
-                        compact
-                      />
+                      <ComingUpRow key={item.slug} fixture={item} />
                     ))}
-                  </div>
+                  </ul>
                 </div>
               ))}
             </div>

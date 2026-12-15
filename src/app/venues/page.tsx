@@ -11,12 +11,15 @@ import {
   buildOnNowCards,
   filterHubEventTiles,
   resolveRecommendedCity,
+  venueFinderCities,
+  venueFinderSports,
   venueHubDirectoryLinks,
 } from "@/lib/venues/hub";
 import { getUpcomingFixtures } from "@/services/events";
 import { getRecommendedVenues } from "@/services/venueHub";
 import { VenueHubFavouritesSlot } from "./_components/VenueHubFavouritesSlot";
 import {
+  VenueFinderHero,
   VenueHubDirectories,
   VenueHubEventTiles,
   VenueHubOnNow,
@@ -75,26 +78,21 @@ export default async function VenuesPage({
     citySlug: filters.citySlug,
   });
 
-  const recommended = await getRecommendedVenues({ locationSlug: citySlug, limit: 12 });
+  const finderIntent = filters.intent === "watch" ? "watch" : "play";
   const directories = venueHubDirectoryLinks();
+  const recommended = await getRecommendedVenues({
+    locationSlug: citySlug,
+    limit: 12,
+  });
 
   return (
-    <div className="min-h-screen bg-[#0c0f0c] text-white">
-      <section className="border-b border-white/5 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-brand)]">
-            Find a venue
-          </p>
-          <h1 className="font-display text-4xl tracking-wide text-white sm:text-5xl">
-            What’s on, then browse
-          </h1>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Search venues, sports, and cities from the bar at the top of every
-            page. What’s on and short recommended lists stay capped — the full
-            catalog lives on Watch, Play, and city landings.
-          </p>
-        </div>
-      </section>
+    <div className="min-h-screen bg-white text-zinc-950">
+      <VenueFinderHero
+        intent={finderIntent}
+        sports={venueFinderSports(finderIntent)}
+        cities={venueFinderCities(finderIntent)}
+        activeCity={citySlug}
+      />
 
       {/* <VenueHubOnNow cards={onNow} /> */}
       {/* <VenueHubEventTiles fixtures={eventTiles} sportSlug={filters.sportSlug} /> */}

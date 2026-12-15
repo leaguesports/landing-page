@@ -34,7 +34,7 @@ function UserAvatar({
 
   return (
     <span
-      className={`flex ${dim} items-center justify-center rounded-full border border-white/10 bg-white/5 font-display text-emerald-300`}
+      className={`flex ${dim} items-center justify-center rounded-full border border-white/10 bg-zinc-950 font-display text-[var(--color-brand)]`}
       aria-hidden
     >
       {initial || <User className="h-4 w-4 text-zinc-400" />}
@@ -44,8 +44,15 @@ function UserAvatar({
 
 export default function UserMenu() {
   const pathname = usePathname();
-  const { isAuthenticated, user, displayName, handle, isLoading, signIn, signOut } =
-    useAuth();
+  const {
+    isAuthenticated,
+    user,
+    displayName,
+    handle,
+    isLoading,
+    signIn,
+    signOut,
+  } = useAuth();
   const [open, setOpen] = useState(false);
   const [menuPathname, setMenuPathname] = useState(pathname);
   const menuId = useId();
@@ -82,7 +89,7 @@ export default function UserMenu() {
   if (isLoading) {
     return (
       <div
-        className="h-9 w-9 animate-pulse rounded-full border border-white/8 bg-white/5"
+        className="h-9 w-9 animate-pulse rounded-full bg-black/10"
         aria-hidden
       />
     );
@@ -95,7 +102,7 @@ export default function UserMenu() {
       <button
         type="button"
         onClick={() => signIn(relativeAuthReturnTo())}
-        className="inline-flex min-h-9 items-center justify-center rounded-full border border-white/12 bg-white/5 px-4 text-sm font-medium text-zinc-200 transition-colors hover:bg-white hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
+        className="inline-flex min-h-9 items-center justify-center rounded-full bg-zinc-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
       >
         Sign in
       </button>
@@ -103,9 +110,7 @@ export default function UserMenu() {
   }
 
   const name = displayName || "Account";
-  const subtitle = handle
-    ? `@${handle}`
-    : user?.email?.trim() || "Signed in";
+  const subtitle = handle ? `@${handle}` : user?.email?.trim() || "Signed in";
 
   return (
     <div ref={rootRef} className="relative">
@@ -115,7 +120,7 @@ export default function UserMenu() {
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/4 p-0.5 pr-2 text-zinc-200 transition-colors hover:border-white/20 hover:bg-white/8 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
+        className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-white p-0.5 pr-2 text-zinc-950 shadow-sm transition-colors hover:bg-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
       >
         <UserAvatar name={name} avatarUrl={user?.avatarUrl} />
         <ChevronDown
@@ -136,7 +141,9 @@ export default function UserMenu() {
             <div className="flex items-center gap-3">
               <UserAvatar name={name} avatarUrl={user?.avatarUrl} size="sm" />
               <div className="min-w-0">
-                <p className="truncate text-sm font-medium text-white">{name}</p>
+                <p className="truncate text-sm font-medium text-white">
+                  {name}
+                </p>
                 <p className="truncate text-xs text-zinc-500">{subtitle}</p>
               </div>
             </div>

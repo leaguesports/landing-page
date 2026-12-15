@@ -74,6 +74,8 @@ export type UpcomingFixture = {
   hostVenue?: FixtureHostVenue | null;
   seoIntro?: string | null;
   localAngle?: string | null;
+  /** CMS match photo, else the sport photo. Sanity CDN URL. */
+  imageUrl?: string | null;
   faqs?: FixtureFaq[];
   relatedGuide?: FixtureRelatedGuide | null;
   seoTitle?: string | null;
@@ -107,6 +109,7 @@ export type EventsCmsEventRow = {
   hostVenue?: unknown;
   seoIntro?: unknown;
   localAngle?: unknown;
+  imageUrl?: unknown;
   faqs?: unknown;
   relatedGuide?: unknown;
   seoTitle?: unknown;
@@ -132,6 +135,7 @@ export const EVENT_CMS_PROJECTION = `"id": _id,
   seoDescription,
   seoIntro,
   localAngle,
+  "imageUrl": coalesce(heroImage.asset->url, *[_type == "sport" && slug.current == ^.sport][0].image.asset->url),
   "faqs": faqs[]{ question, answer },
   "teams": teams[]{ name, shortCode, primaryColour, secondaryColour },
   "hostVenue": hostVenue->{
@@ -332,6 +336,7 @@ type FixtureSeoFields = {
   hostVenue: FixtureHostVenue | null;
   seoIntro: string | null;
   localAngle: string | null;
+  imageUrl: string | null;
   faqs: FixtureFaq[];
   relatedGuide: FixtureRelatedGuide | null;
   seoTitle: string | null;
@@ -346,12 +351,19 @@ const EMPTY_SEO: FixtureSeoFields = {
   hostVenue: null,
   seoIntro: null,
   localAngle: null,
+  imageUrl: null,
   faqs: [],
   relatedGuide: null,
   seoTitle: null,
   seoDescription: null,
   updatedAt: null,
 };
+
+/** Only Sanity CDN images reach next/image; anything else is dropped. */
+export function safeCdnUrl(value: unknown): string | null {
+  const url = asString(value);
+  return url && url.startsWith("https://cdn.sanity.io/") ? url : null;
+}
 
 function seoFromCmsRow(row: EventsCmsEventRow): FixtureSeoFields {
   return {
@@ -361,6 +373,7 @@ function seoFromCmsRow(row: EventsCmsEventRow): FixtureSeoFields {
     hostVenue: parseHostVenue(row.hostVenue),
     seoIntro: asString(row.seoIntro) || null,
     localAngle: asString(row.localAngle) || null,
+    imageUrl: safeCdnUrl(row.imageUrl),
     faqs: parseFaqs(row.faqs),
     relatedGuide: parseRelatedGuide(row.relatedGuide),
     seoTitle: asString(row.seoTitle) || null,
@@ -379,6 +392,7 @@ function applySeo(
   if (seo.hostVenue) target.hostVenue = seo.hostVenue;
   if (seo.seoIntro) target.seoIntro = seo.seoIntro;
   if (seo.localAngle) target.localAngle = seo.localAngle;
+  if (seo.imageUrl) target.imageUrl = seo.imageUrl;
   if (seo.faqs.length > 0) target.faqs = seo.faqs;
   if (seo.relatedGuide) target.relatedGuide = seo.relatedGuide;
   if (seo.seoTitle) target.seoTitle = seo.seoTitle;
@@ -540,6 +554,7 @@ function toUpcoming(row: MutableFixture): UpcomingFixture {
     hostVenue: row.hostVenue,
     seoIntro: row.seoIntro,
     localAngle: row.localAngle,
+    imageUrl: row.imageUrl,
     faqs: row.faqs,
     relatedGuide: row.relatedGuide,
     seoTitle: row.seoTitle,
@@ -731,6 +746,7 @@ export function mergeUpcomingFixtures(
         hostVenue: item.hostVenue ?? null,
         seoIntro: item.seoIntro ?? null,
         localAngle: item.localAngle ?? null,
+        imageUrl: item.imageUrl ?? null,
         faqs: item.faqs ?? [],
         relatedGuide: item.relatedGuide ?? null,
         seoTitle: item.seoTitle ?? null,
@@ -771,6 +787,7 @@ export function mergeUpcomingFixtures(
       hostVenue: item.hostVenue ?? null,
       seoIntro: item.seoIntro ?? null,
       localAngle: item.localAngle ?? null,
+      imageUrl: item.imageUrl ?? null,
       faqs: item.faqs ?? [],
       relatedGuide: item.relatedGuide ?? null,
       seoTitle: item.seoTitle ?? null,

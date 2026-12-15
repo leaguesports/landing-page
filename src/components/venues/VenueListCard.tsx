@@ -67,8 +67,8 @@ export function VenueListCard({
     const cueLine = cues.filter(Boolean).slice(0, 4).join(" · ");
     return (
       <article
-        className={`rounded-2xl border bg-[#141814] p-3 sm:p-3.5 ${
-          quietSelected ? "border-emerald-400/40" : "border-white/8"
+        className={`rounded-2xl border bg-white p-4 transition-colors hover:border-zinc-400 ${
+          quietSelected ? "border-emerald-500" : "border-zinc-200"
         }`}
         data-venue-list-card="watch-hub"
         data-watch-venue-card={slug ?? ""}
@@ -78,27 +78,33 @@ export function VenueListCard({
         <div className="flex items-start gap-3">
           <VenueListMark initial={initial} src={photoSrc} />
           <div className="min-w-0 flex-1">
-            <h3 className="font-display text-lg leading-tight tracking-wide text-white sm:text-xl">
+            <h3 className="text-base leading-snug font-semibold text-zinc-950 sm:text-lg">
               {name}
             </h3>
             {line ? (
-              <p className="mt-0.5 text-xs leading-relaxed text-zinc-400">{line}</p>
+              <p className="mt-0.5 text-xs leading-relaxed text-zinc-600">
+                {line}
+              </p>
             ) : null}
             {showing ? (
               <p className="mt-1.5">
-                <span className="inline-block max-w-full truncate rounded-md bg-sky-400/10 px-2 py-0.5 text-[11px] font-medium text-sky-100">
+                <span className="inline-block max-w-full truncate rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-900">
                   {showing}
                 </span>
               </p>
             ) : null}
             {cueLine ? (
-              <p className="mt-1.5 text-xs text-zinc-400">{cueLine}</p>
+              <p className="mt-1.5 text-xs text-zinc-600">{cueLine}</p>
             ) : null}
             {hook ? (
-              <p className="mt-1.5 text-sm leading-snug text-zinc-300">{hook}</p>
+              <p className="mt-1.5 text-sm leading-snug text-zinc-700">
+                {hook}
+              </p>
             ) : null}
             {!showing && !cueLine && !hook && meta ? (
-              <p className="mt-1 truncate text-xs leading-relaxed text-zinc-400">{meta}</p>
+              <p className="mt-1 truncate text-xs leading-relaxed text-zinc-600">
+                {meta}
+              </p>
             ) : null}
             {slug ? (
               <div
@@ -120,7 +126,7 @@ export function VenueListCard({
                   sport={sport}
                   city={city}
                   slug={pageSlug}
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-emerald-400 px-5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-300"
+                  className="inline-flex min-h-10 items-center justify-center rounded-full border border-zinc-300 px-4 text-sm font-semibold text-zinc-950 transition-colors hover:border-zinc-950 hover:bg-zinc-950 hover:text-white"
                 />
               </div>
             ) : null}
@@ -135,7 +141,7 @@ export function VenueListCard({
   return (
     <article
       id={anchorId ?? undefined}
-      className="scroll-mt-28 rounded-2xl border border-white/8 bg-[#141814] p-4 sm:p-5"
+      className="scroll-mt-28 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5"
       data-venue-list-card="guide"
       data-guide-venue-card={slug ?? ""}
     >
@@ -144,25 +150,23 @@ export function VenueListCard({
         <div className="min-w-0 flex-1">
           {suburb ? (
             <p className="mb-1.5 max-w-full">
-              <span className="inline-block max-w-full truncate rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] font-medium text-zinc-300">
+              <span className="inline-block max-w-full truncate rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-700">
                 {suburb}
               </span>
             </p>
           ) : null}
-          <h2 className="font-display text-xl leading-none tracking-wide text-white sm:text-2xl">
+          <h2 className="font-display text-xl leading-none tracking-wide text-zinc-950 sm:text-2xl">
             {name}
           </h2>
         </div>
       </div>
       {hook ? (
-        <p className="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">{hook}</p>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-700 sm:text-base">
+          {hook}
+        </p>
       ) : null}
       {slug ? (
-        <div
-          className="mt-4"
-          data-cta-slot="inline"
-          data-page-type={pageType}
-        >
+        <div className="mt-4" data-cta-slot="inline" data-page-type={pageType}>
           <ConversionCtaLink
             cta={{
               id: "open_venue",
@@ -176,26 +180,26 @@ export function VenueListCard({
             sport={sport}
             city={city}
             slug={pageSlug}
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-sky-400 hover:text-white"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-zinc-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-sky-400 hover:text-zinc-950"
           />
         </div>
       ) : null}
       {hasMore ? (
-        <details className="group mt-3 border-t border-white/8 pt-2">
-          <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-zinc-300 marker:content-none [&::-webkit-details-marker]:hidden">
+        <details className="group mt-3 border-t border-zinc-200 pt-2">
+          <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-zinc-700 marker:content-none [&::-webkit-details-marker]:hidden">
             More
             <ChevronDown
               className="h-4 w-4 transition-transform group-open:rotate-180"
               aria-hidden
             />
           </summary>
-          <div className="mt-3 space-y-3 text-sm leading-relaxed text-zinc-400">
+          <div className="mt-3 space-y-3 text-sm leading-relaxed text-zinc-600">
             {blurb.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
             {bestFor ? (
               <p>
-                <span className="font-semibold text-white">Best for: </span>
+                <span className="font-semibold text-zinc-950">Best for: </span>
                 {bestFor}
               </p>
             ) : null}
@@ -206,11 +210,17 @@ export function VenueListCard({
   );
 }
 
-function VenueListMark({ initial, src }: { initial: string; src?: string | null }) {
+function VenueListMark({
+  initial,
+  src,
+}: {
+  initial: string;
+  src?: string | null;
+}) {
   const photo = src?.trim() ?? "";
   if (photo) {
     return (
-      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-white/10">
+      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-zinc-200">
         <Image src={photo} alt="" fill sizes="56px" className="object-cover" />
       </div>
     );
@@ -218,10 +228,10 @@ function VenueListMark({ initial, src }: { initial: string; src?: string | null 
 
   return (
     <div
-      className="guide-venue-mark flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/10"
+      className="guide-venue-mark flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-zinc-200"
       aria-hidden
     >
-      <span className="font-display text-lg leading-none tracking-wide text-white/75">
+      <span className="font-display text-lg leading-none tracking-wide text-zinc-700">
         {initial}
       </span>
     </div>

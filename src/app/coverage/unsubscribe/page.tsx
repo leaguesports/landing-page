@@ -43,16 +43,16 @@ function CoverageUnsubscribeForm() {
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
         Coverage notify
       </p>
-      <h1 className="mt-2 font-display text-4xl tracking-wide text-white">
+      <h1 className="mt-2 font-display text-4xl tracking-wide text-zinc-950">
         Unsubscribe
       </h1>
       {done ? (
-        <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+        <p className="mt-4 text-sm leading-relaxed text-zinc-600">
           You&apos;re unsubscribed. We won&apos;t email you about new coverage.
         </p>
       ) : (
         <>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+          <p className="mt-4 text-sm leading-relaxed text-zinc-600">
             Stop emails about new venues and coverage in your city.
           </p>
           <button
@@ -76,7 +76,7 @@ function CoverageUnsubscribeForm() {
 
 export default function CoverageUnsubscribePage() {
   return (
-    <div className="min-h-screen bg-[#0c0f0c] text-white">
+    <div className="min-h-screen bg-white text-zinc-950">
       <Suspense
         fallback={
           <div className="mx-auto max-w-md px-4 py-16 text-sm text-zinc-500">

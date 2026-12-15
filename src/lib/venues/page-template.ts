@@ -183,6 +183,8 @@ export function venueShortDisplayName(
     if (next === short) break;
     short = next;
   }
+  // "The Troyeville" in Troyeville must not shrink to a bare "The".
+  if (/^(the|a|an|die|le|la)$/i.test(short)) return original;
   return short || original;
 }
 

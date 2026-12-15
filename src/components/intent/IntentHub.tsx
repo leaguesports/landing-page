@@ -15,14 +15,14 @@ export function IntentHub({
   activitySlug,
 }: IntentHubProps) {
   const isWatch = intent === "watch";
-  const accent = isWatch ? "text-sky-400" : "text-emerald-400";
+  const accent = isWatch ? "text-sky-700" : "text-emerald-700";
   const wash = isWatch
-    ? "from-sky-950/40 via-[#0c0f0c] to-[#0c0f0c]"
-    : "from-emerald-950/40 via-[#0c0f0c] to-[#0c0f0c]";
-  const glow = isWatch ? "bg-sky-500/10" : "bg-emerald-400/10";
+    ? "from-sky-50 via-white to-white"
+    : "from-emerald-50 via-white to-white";
+  const glow = isWatch ? "bg-sky-200/40" : "bg-emerald-50";
 
   return (
-    <section className="relative overflow-hidden border-b border-white/5">
+    <section className="relative overflow-hidden border-b border-zinc-100">
       <div className={`absolute inset-0 bg-linear-to-br ${wash}`} />
       <div
         className={`pointer-events-none absolute -right-20 top-10 h-72 w-72 rounded-full ${glow} blur-3xl`}
@@ -33,17 +33,17 @@ export function IntentHub({
         >
           {isWatch ? "Bars & fan zones" : "Courts & clubs"}
         </p>
-        <h1 className="font-display max-w-4xl text-5xl tracking-wide text-white sm:text-6xl lg:text-7xl">
+        <h1 className="font-display max-w-4xl text-5xl tracking-wide text-zinc-950 sm:text-6xl lg:text-7xl">
           Find somewhere to{" "}
           <span className={accent}>{isWatch ? "watch" : "play"}</span>
           {activityName ? (
             <>
               <br />
-              <span className="text-white">{activityName}</span>
+              <span className="text-zinc-950">{activityName}</span>
             </>
           ) : null}
         </h1>
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400">
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-600">
           {activitySlug
             ? isWatch
               ? "Pick a suburb below to see venues screening this activity with live screens."
@@ -58,7 +58,7 @@ export function IntentHub({
               href="#browse"
               className={`inline-flex min-h-11 items-center justify-center rounded-full px-6 py-2.5 text-sm font-semibold text-zinc-950 transition-colors ${
                 isWatch
-                  ? "bg-white hover:bg-sky-400 hover:text-white"
+                  ? "bg-zinc-950 hover:bg-sky-400 hover:text-zinc-950"
                   : "bg-emerald-400 hover:bg-emerald-300"
               }`}
             >
@@ -67,21 +67,21 @@ export function IntentHub({
           ) : null}
           <Link
             href="/venues"
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/12 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white hover:text-zinc-950"
+            className="inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-200 px-6 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-800 hover:text-white"
           >
             Search by venue name
           </Link>
           {isWatch ? (
             <Link
               href={discoverEventsHref(activitySlug)}
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/12 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white hover:text-zinc-950"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-200 px-6 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-800 hover:text-white"
             >
               Upcoming fixtures
             </Link>
           ) : (
             <Link
               href={intentPath("play", "padel")}
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/12 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white hover:text-zinc-950"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-200 px-6 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-800 hover:text-white"
             >
               Play padel
             </Link>

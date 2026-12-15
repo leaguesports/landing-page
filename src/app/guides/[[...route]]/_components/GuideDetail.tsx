@@ -22,10 +22,7 @@ import {
 } from "@/lib/guides/venueCards";
 import type { GuideVenueMedia } from "@/lib/guides/venueMedia";
 import { getGuideVenueMedia } from "@/lib/guides/venueMediaLookup";
-import {
-  safeSanityImageUrl,
-  sanityImageAssetId,
-} from "@/lib/sanity-image";
+import { safeSanityImageUrl, sanityImageAssetId } from "@/lib/sanity-image";
 import type { PortableTextComponents } from "@portabletext/react";
 import type { CtaMatrix } from "@/lib/conversion/cta-matrix";
 import { PortableText } from "next-sanity";
@@ -46,22 +43,22 @@ function GuideFaqSection({ faqs }: { faqs: GuideFaq[] }) {
     <section
       id="faq"
       aria-labelledby="guide-faq-heading"
-      className="scroll-mt-24 border-t border-white/5 py-12 sm:py-20"
+      className="scroll-mt-24 border-t border-zinc-100 py-12 sm:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2
           id="guide-faq-heading"
-          className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-brand)]"
+          className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700"
         >
           Frequently asked questions
         </h2>
         <div>
           {faqs.map((faq) => (
             <article key={faq.question} className="mt-10 first:mt-6">
-              <h3 className="mb-3 font-display text-2xl tracking-wide text-white sm:text-3xl">
+              <h3 className="mb-3 font-display text-2xl tracking-wide text-zinc-950 sm:text-3xl">
                 {faq.question}
               </h3>
-              <p className="text-balance text-base font-medium leading-[1.75] text-zinc-300 sm:text-lg">
+              <p className="text-balance text-base font-medium leading-[1.75] text-zinc-700 sm:text-lg">
                 <FaqAnswerText text={faq.answer} />
               </p>
             </article>
@@ -173,13 +170,15 @@ export async function GuideDetail({ guide }: { guide: Guide }) {
   const venueMedia =
     venueCards?.status === "ready"
       ? await getGuideVenueMedia(
-          venueCards.venues.flatMap((venue) => (venue.slug ? [venue.slug] : [])),
+          venueCards.venues.flatMap((venue) =>
+            venue.slug ? [venue.slug] : [],
+          ),
         )
       : new Map<string, GuideVenueMedia>();
   const accentClass = headingAccentClass(intent);
 
   return (
-    <div className="min-h-screen bg-[#0c0f0c] pb-24 text-white">
+    <div className="min-h-screen bg-white pb-24 text-zinc-950">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -198,7 +197,7 @@ export async function GuideDetail({ guide }: { guide: Guide }) {
 
       <section
         id="content"
-        className="scroll-mt-24 border-t border-white/5 py-12 sm:py-20"
+        className="scroll-mt-24 border-t border-zinc-100 py-12 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <GuideToc headings={headings} />
@@ -217,12 +216,12 @@ export async function GuideDetail({ guide }: { guide: Guide }) {
           )}
           {venueCards?.status !== "ready" && after.length > 0 ? (
             <aside
-              className="my-12 rounded-3xl border border-white/8 bg-[#141814] px-5 py-6 sm:px-7 sm:py-7"
+              className="my-12 rounded-3xl border border-zinc-200 bg-white px-5 py-6 sm:px-7 sm:py-7"
               data-cta-slot={midSlot}
             >
               <p
                 className={`mb-4 text-xs font-semibold uppercase tracking-[0.2em] ${
-                  intent === "watch" ? "text-sky-400" : "text-[var(--color-brand)]"
+                  intent === "watch" ? "text-sky-700" : "text-emerald-700"
                 }`}
               >
                 {intent === "watch" ? "Find a screening" : "Play nearby"}
@@ -244,30 +243,31 @@ export async function GuideDetail({ guide }: { guide: Guide }) {
 
       <GuideFaqSection faqs={faqs} />
 
-      <section className="relative overflow-hidden border-t border-white/5 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <section className="relative overflow-hidden border-t border-zinc-100 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div
           className={`pointer-events-none absolute inset-0 bg-linear-to-br ${
             intent === "watch"
-              ? "from-sky-950/30 via-[#0c0f0c] to-[#0c0f0c]"
-              : "from-emerald-950/30 via-[#0c0f0c] to-[#0c0f0c]"
+              ? "from-sky-950/30 via-white to-white"
+              : "from-emerald-950/30 via-white to-white"
           }`}
         />
         <div
           className={`pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full blur-3xl ${
-            intent === "watch" ? "bg-sky-400/8" : "bg-[var(--color-brand)]/8"
+            intent === "watch" ? "bg-sky-50" : "bg-[var(--color-brand)]/8"
           }`}
         />
 
         <div className="relative mx-auto max-w-7xl">
-          <div className="rounded-3xl border border-white/8 bg-[#141814] p-8 sm:p-10">
+          <div className="rounded-3xl border border-zinc-200 bg-white p-8 sm:p-10">
             <p
               className={`mb-5 text-xs font-semibold uppercase tracking-[0.2em] ${
-                intent === "watch" ? "text-sky-400" : "text-[var(--color-brand)]"
+                intent === "watch" ? "text-sky-700" : "text-emerald-700"
               }`}
             >
               Next step
             </p>
             <ConversionKit
+              surface="light"
               matrix={matrix}
               tone={tone}
               sport={sport}
