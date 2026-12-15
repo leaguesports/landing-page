@@ -97,7 +97,7 @@ describe("selectCtaMatrix", () => {
     assert.equal(matrix.primary.label, "Find where to watch");
     assert.equal(matrix.primary.href, "#venues");
     assert.equal(matrix.secondary.label, "Browse fixtures");
-    assert.equal(matrix.secondary.href, "/events?sport=soccer&city=jhb");
+    assert.equal(matrix.secondary.href, "/fixtures?sport=soccer&city=jhb");
     assert.equal(matrix.fallback, "notify_roadmap");
   });
 
@@ -113,7 +113,7 @@ describe("selectCtaMatrix", () => {
       pageType: "guide",
       guideIntent: "watch",
       sport: "rugby",
-      relatedHref: "/events",
+      relatedHref: "/fixtures",
     });
     assert.equal(watch.primary.id, "find_watch");
     assert.equal(watch.secondary.id, "related");
@@ -162,7 +162,7 @@ describe("selectCtaMatrix", () => {
       whatsAppHref: "https://wa.me/27",
     });
     assert.equal(fixtures.primary.label, "Find fixtures");
-    assert.equal(fixtures.primary.href, "/events?sport=soccer");
+    assert.equal(fixtures.primary.href, "/fixtures?sport=soccer");
     assert.equal(fixtures.secondary.label, "Inquire on WhatsApp");
 
     const karting = selectCtaMatrix({

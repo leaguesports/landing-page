@@ -45,7 +45,7 @@ describe("buildEventJsonLd", () => {
     assert.equal(event?.name, "Springboks vs All Blacks");
     assert.equal(
       event?.url,
-      "https://leaguesports.co.za/events/springboks-vs-all-blacks-2026-09-06",
+      "https://leaguesports.co.za/fixtures/springboks-vs-all-blacks-2026-09-06",
     );
     assert.equal(event?.startDate, "2026-09-06T16:00:00.000Z");
     assert.equal(event?.sport, "Rugby");

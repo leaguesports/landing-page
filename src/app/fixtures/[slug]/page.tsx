@@ -67,7 +67,7 @@ export async function generateMetadata({
   ]);
   if (!fixture) {
     const target = await findEventSlugRedirect(slug);
-    if (target && target !== slug) permanentRedirect(`/events/${target}`);
+    if (target && target !== slug) permanentRedirect(`/fixtures/${target}`);
     const title = missingObjectOgTitle("event", slug);
     return { title, robots: { index: false, follow: false } };
   }
@@ -96,7 +96,7 @@ export async function generateMetadata({
     circuitLine: weekend ? openF1CircuitLine(weekend.meeting) : null,
     broadcastInfo: fixture.broadcastInfo,
   });
-  const canonical = `/events/${fixture.slug}`;
+  const canonical = `/fixtures/${fixture.slug}`;
   const circuitImage = weekend ? openF1CircuitImageUrl(weekend.meeting) : null;
 
   return {
@@ -159,7 +159,7 @@ export default async function EventFixturePage({ params }: PageProps) {
   ]);
   if (!fixture) {
     const target = await findEventSlugRedirect(slug);
-    if (target && target !== slug) permanentRedirect(`/events/${target}`);
+    if (target && target !== slug) permanentRedirect(`/fixtures/${target}`);
     return (
       <div className="min-h-screen bg-white text-zinc-950">
         <DeepLinkRecovery kind="event" objectName={slug} />

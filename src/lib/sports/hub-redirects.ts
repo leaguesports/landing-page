@@ -82,5 +82,11 @@ export const HIDDEN_FEATURE_REDIRECTS = [
   { source: "/communities/:path*", destination: "/play" },
   { source: "/roadmap", destination: "/" },
   { source: "/components", destination: "/" },
-  { source: "/events/:slug/replay", destination: "/events/:slug" },
+  { source: "/fixtures/:slug/replay", destination: "/fixtures/:slug" },
+] as const;
+
+/** Sitemap (Dec 2026): Events is now Fixtures. Old links keep working. */
+export const SITEMAP_REDIRECTS = [
+  { source: "/events", destination: "/fixtures" },
+  { source: "/events/:path*", destination: "/fixtures/:path*" },
 ] as const;

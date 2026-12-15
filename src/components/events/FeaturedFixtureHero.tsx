@@ -24,7 +24,7 @@ export function FeaturedFixtureHero({
 }) {
   const when = formatFixtureWhen(fixture.startsAt, now);
   const href = fixtureWatchHref(fixture);
-  const feedHref = `/events/${fixture.slug}`;
+  const feedHref = `/fixtures/${fixture.slug}`;
   const sport = sportLabel(fixture.sportSlug);
   const venueCount = fixture.venues.length;
   const places = venuePlacesLabel(venueCount);

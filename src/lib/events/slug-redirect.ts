@@ -29,7 +29,7 @@ function norm(value: string | null | undefined): string {
 }
 
 /**
- * Current `/events/{slug}` for an old URL, or null when the request is
+ * Current `/fixtures/{slug}` for an old URL, or null when the request is
  * already current or more than one fixture could own it.
  *
  * Matches `previousSlugs`, the pre-transliteration slug (São Paulo →

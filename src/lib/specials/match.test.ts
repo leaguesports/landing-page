@@ -207,7 +207,7 @@ describe("seven day window", () => {
       now: NOW,
     });
     assert.equal(strip.length, 1);
-    assert.equal(strip[0]?.href, "/events/abu-dhabi-grand-prix-2026-12-06#where-to-watch");
+    assert.equal(strip[0]?.href, "/fixtures/abu-dhabi-grand-prix-2026-12-06#where-to-watch");
     assert.equal(strip[0]?.timeLabel, "Sun 6 Dec, 15:00 SAST");
     assert.equal(strip[0]?.specials.length, 1);
     assert.equal(strip[0]?.specials[0]?.title, "Paddock table");

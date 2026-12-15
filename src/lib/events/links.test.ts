@@ -50,7 +50,7 @@ describe("fixtureInternalLinks", () => {
     assert.ok(hrefs.includes("/venues/ellis-park"));
     assert.ok(hrefs.includes("/venues/the-local"));
     assert.ok(hrefs.includes("/guides/best-sports-bars-joburg"));
-    assert.ok(hrefs.includes("/events/springboks-vs-wallabies-2026-09-13"));
+    assert.ok(hrefs.includes("/fixtures/springboks-vs-wallabies-2026-09-13"));
     assert.ok(hrefs.includes("/watch/rugby/johannesburg"));
     assert.ok(hrefs.includes("/play/rugby/johannesburg"));
   });

@@ -473,7 +473,7 @@ export function normalizeFixtureKey(
   return day ? `${titleKey}|${day}` : titleKey;
 }
 
-/** Split `/events/[slug]` into title slug + optional YYYY-MM-DD suffix. */
+/** Split `/fixtures/[slug]` into title slug + optional YYYY-MM-DD suffix. */
 export function parseFixtureSlug(slug: string): {
   baseSlug: string;
   day: string | null;
@@ -888,7 +888,7 @@ export function findFixtureBySlug(
 }
 
 export function fixtureWatchHref(fixture: UpcomingFixture): string {
-  if (fixture.venues.length > 0) return `/events/${fixture.slug}`;
+  if (fixture.venues.length > 0) return `/fixtures/${fixture.slug}`;
   if (fixture.eventPageHref) return fixture.eventPageHref;
   if (fixture.sportSlug) {
     return `/watch/${encodeURIComponent(fixture.sportSlug)}`;

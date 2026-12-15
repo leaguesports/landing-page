@@ -27,8 +27,8 @@ export function FixtureRow({
   const sport = sportLabel(fixture.sportSlug);
   const venueCount = fixture.venues.length;
   const places = venuePlacesLabel(venueCount);
-  const feedHref = `/events/${fixture.slug}`;
-  const board = href.startsWith("/events/")
+  const feedHref = `/fixtures/${fixture.slug}`;
+  const board = href.startsWith("/fixtures/")
     ? ensureFixtureFeed({
         slug: fixture.slug,
         title: fixture.title,

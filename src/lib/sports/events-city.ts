@@ -8,7 +8,7 @@ export type EventsCityFilter = {
   directorySlug: string;
 };
 
-/** Shareable `/events?city=` values — Joburg → CT → Durban / Pretoria. */
+/** Shareable `/fixtures?city=` values — Joburg → CT → Durban / Pretoria. */
 export const EVENTS_CITY_FILTERS: EventsCityFilter[] = [
   { code: "jhb", label: "Johannesburg", directorySlug: "johannesburg" },
   { code: "cpt", label: "Cape Town", directorySlug: "cape-town" },

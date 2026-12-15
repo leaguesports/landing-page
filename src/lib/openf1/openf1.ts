@@ -4,7 +4,7 @@ import { FIXTURE_TIMEZONE, fixtureCalendarDay } from "../sports/events-feed.ts";
 /** Public historical meetings and sessions. No Railway proxy. */
 export const OPENF1_PUBLIC_ORIGIN = "https://api.openf1.org/v1";
 
-/** Align with `/events/[slug]` ISR (`revalidate = 300`). */
+/** Align with `/fixtures/[slug]` ISR (`revalidate = 300`). */
 export const OPENF1_REVALIDATE_SECONDS = 300;
 
 const OPENF1_TIMEOUT_MS = 12_000;
@@ -198,7 +198,7 @@ export function isOpenF1EnrichableFixture(fixture: {
  * same shape (`springboks-vs-all-blacks-2026-09-13`), so slug-shape alone
  * must not mount a race replay. Known fixtures need an F1 series (or an
  * `/motorsport/f1/` event page). Slug-only GPs without a CMS fixture stay
- * eligible so `/events/:gp/replay` still works.
+ * eligible so `/fixtures/:gp/replay` still works.
  */
 export function eventRaceReplaySlug(input: {
   slug: string;

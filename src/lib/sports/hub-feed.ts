@@ -240,7 +240,7 @@ function fixtureMatchesPreferredSports(
 
 /**
  * Map a public UpcomingFixture onto a hub feed row.
- * Always links to `/events/[slug]` so follow/unfollow stays one hop away.
+ * Always links to `/fixtures/[slug]` so follow/unfollow stays one hop away.
  * Followed rows get a distinct id + flag for the calendar strip; preference
  * matches use a plain fixture id so they land in the general For you feed.
  */
@@ -266,7 +266,7 @@ export function fixtureToFeedItem(
     sportSlug: fixture.sportSlug,
     title,
     subtitle,
-    href: `/events/${encodeURIComponent(slug)}`,
+    href: `/fixtures/${encodeURIComponent(slug)}`,
     startsAt: fixture.startsAt,
     ...(followed ? { followedFixture: true as const } : {}),
   };

@@ -2,7 +2,7 @@ import type { FixtureFaq } from "@/lib/sports/events-feed";
 
 /**
  * Canonical Soweto Derby slug (31 Oct 2026, 15:30 SAST).
- * `/events/kaizer-chiefs-vs-orlando-pirates-2026` canonicalizes to this slug.
+ * `/fixtures/kaizer-chiefs-vs-orlando-pirates-2026` canonicalizes to this slug.
  */
 export const SOWETO_DERBY_EVENT_SLUG =
   "orlando-pirates-vs-kaizer-chiefs-2026-10-31";

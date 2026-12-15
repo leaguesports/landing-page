@@ -82,7 +82,7 @@ const STATIC_PATHS: Array<{
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/events", changeFrequency: "daily", priority: 0.95 },
+  { path: "/fixtures", changeFrequency: "daily", priority: 0.95 },
   { path: "/venues", changeFrequency: "daily", priority: 1 },
   { path: "/watch", changeFrequency: "daily", priority: 0.95 },
   { path: "/play", changeFrequency: "daily", priority: 0.95 },
@@ -296,7 +296,7 @@ export function fixtureSitemapRoutes(
           : null,
       now,
     );
-    const entry = sitemapEntry(sitemapAbsoluteUrl(origin, `/events/${row.slug}`), {
+    const entry = sitemapEntry(sitemapAbsoluteUrl(origin, `/fixtures/${row.slug}`), {
       lastModified,
       changeFrequency: "daily",
       priority: 0.9,

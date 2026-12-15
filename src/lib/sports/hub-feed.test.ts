@@ -89,7 +89,7 @@ describe("fixtureToFeedItem + fixturesToFollowedFeedItems", () => {
     assert.equal(item.id, "followed-fixture-springboks-vs-all-blacks-2026-09-06");
     assert.equal(item.kind, "event");
     assert.equal(item.sportSlug, "rugby");
-    assert.equal(item.href, "/events/springboks-vs-all-blacks-2026-09-06");
+    assert.equal(item.href, "/fixtures/springboks-vs-all-blacks-2026-09-06");
     assert.equal(item.subtitle, "2 venues screening");
     assert.equal(item.followedFixture, true);
   });
@@ -237,7 +237,7 @@ describe("normalizePreferredSportSlugs + sortHubFeedPreferringSports", () => {
         sportSlug: "motorsport",
         title: "Soon F1",
         subtitle: "",
-        href: "/events/f1",
+        href: "/fixtures/f1",
         startsAt: "2026-09-05T12:00:00.000Z",
       },
       {
@@ -246,7 +246,7 @@ describe("normalizePreferredSportSlugs + sortHubFeedPreferringSports", () => {
         sportSlug: "rugby",
         title: "Later Rugby",
         subtitle: "",
-        href: "/events/rugby",
+        href: "/fixtures/rugby",
         startsAt: "2026-09-06T12:00:00.000Z",
       },
       {
@@ -255,7 +255,7 @@ describe("normalizePreferredSportSlugs + sortHubFeedPreferringSports", () => {
         sportSlug: "soccer",
         title: "Mid Soccer",
         subtitle: "",
-        href: "/events/soccer",
+        href: "/fixtures/soccer",
         startsAt: "2026-09-05T18:00:00.000Z",
       },
     ];

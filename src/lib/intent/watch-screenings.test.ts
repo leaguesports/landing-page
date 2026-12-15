@@ -188,7 +188,7 @@ describe("watch city calendar sport scope", () => {
       watchScreeningEmptyBody("Rugby", "Johannesburg", 12),
       /coming soon|soccer|pirates/i,
     );
-    assert.equal(watchEventsHref("rugby"), "/events?sport=rugby");
+    assert.equal(watchEventsHref("rugby"), "/fixtures?sport=rugby");
     assert.equal(WATCH_CITY_CALENDAR_LIMIT >= 5 && WATCH_CITY_CALENDAR_LIMIT <= 8, true);
 
     assert.deepEqual(watchRelatedGuideLink("rugby", "johannesburg"), {
@@ -321,7 +321,7 @@ describe("watch city calendar sport scope", () => {
     const rows = watchCalendarScreenings(venues, upcoming, "soccer", now);
     assert.ok(rows.length > 0);
     assert.ok(rows.length <= WATCH_CITY_CALENDAR_LIMIT);
-    assert.ok(rows.every((row) => row.href?.startsWith("/events/")));
+    assert.ok(rows.every((row) => row.href?.startsWith("/fixtures/")));
     const cricket = watchCalendarScreenings(venues, upcoming, "cricket", now);
     assert.equal(cricket.length, 0);
   });

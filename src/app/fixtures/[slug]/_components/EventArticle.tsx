@@ -246,7 +246,7 @@ export function EventArticle({
   const crumbs = [
     { name: "Home", path: "/" },
     { name: sport ? `${sport} fixtures` : "Events", path: listHref },
-    { name: profile.shortName, path: `/events/${fixture.slug}` },
+    { name: profile.shortName, path: `/fixtures/${fixture.slug}` },
   ];
   const sides = watchFixtureSides({
     title: fixture.title,
@@ -410,7 +410,7 @@ export function EventArticle({
                 surface="dark"
                 sport={fixture.sportSlug}
                 slug={fixture.slug}
-                sourcePage={`/events/${fixture.slug}`}
+                sourcePage={`/fixtures/${fixture.slug}`}
                 pageKey={`event:${fixture.slug}`}
                 pageType="event"
                 showSticky
@@ -551,7 +551,7 @@ export function EventArticle({
                     <CoverageNotify
                       sport={fixture.sportSlug}
                       sportName={sport}
-                      sourcePage={`/events/${fixture.slug}`}
+                      sourcePage={`/fixtures/${fixture.slug}`}
                       pageType="event"
                       showRoadmap={false}
                       trackFallbackOnView

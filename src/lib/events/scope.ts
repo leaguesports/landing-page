@@ -1,6 +1,6 @@
 /**
  * Events list IA — sport scope, date groups, and inbound hrefs (#223).
- * List lives at `/events` with `?sport=` (fixture detail owns `/events/[slug]`).
+ * List lives at `/fixtures` with `?sport=` (fixture detail owns `/fixtures/[slug]`).
  */
 
 import {
@@ -16,7 +16,7 @@ import {
 } from "../sports/events-city.ts";
 import { fixtureCalendarDay } from "../sports/events-feed.ts";
 
-export const EVENTS_LIST_HREF = "/events" as const;
+export const EVENTS_LIST_HREF = "/fixtures" as const;
 
 export const EVENTS_DATE_GROUP_IDS = ["today", "this-week", "later"] as const;
 export type EventsDateGroupId = (typeof EVENTS_DATE_GROUP_IDS)[number];
@@ -102,7 +102,7 @@ export function eventsListHref(input: EventsListParams = {}): string {
 
 /**
  * Hub / Play dashboard / Discover → Events.
- * Sport context always re-scopes; All sports stays naked `/events`.
+ * Sport context always re-scopes; All sports stays naked `/fixtures`.
  */
 export function hubEventsHref(active: string | null | undefined): string {
   const sport = parseEventsSportParam(active);

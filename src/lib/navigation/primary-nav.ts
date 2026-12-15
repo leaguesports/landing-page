@@ -58,7 +58,7 @@ export function activeMobileTab(
   search = "",
 ): MobileTab["id"] | null {
   const path = pathname.replace(/\/+$/, "") || "/";
-  if (path === "/watch" || path.startsWith("/watch/") || path.startsWith("/events")) {
+  if (path === "/watch" || path.startsWith("/watch/") || path.startsWith("/fixtures")) {
     return "watch";
   }
   if (path === "/guides" || path.startsWith("/guides/")) return "guides";

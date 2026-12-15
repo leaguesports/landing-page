@@ -77,7 +77,7 @@ export function VenueHubOnNow({ cards }: { cards: VenueHubOnNowCard[] }) {
       description="Screenings in the next couple of days — venue plus what’s playing."
       action={
         <Link
-          href="/events"
+          href="/fixtures"
           className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-sky-800 hover:text-sky-900"
         >
           See all fixtures
@@ -114,7 +114,7 @@ export function VenueHubOnNow({ cards }: { cards: VenueHubOnNowCard[] }) {
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <VenueHubTrackedLink
-                  href={`/events/${card.fixtureSlug}`}
+                  href={`/fixtures/${card.fixtureSlug}`}
                   ctaId="find_screening"
                   sport={card.sportSlug}
                   city={card.city}

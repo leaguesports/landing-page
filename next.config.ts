@@ -5,6 +5,7 @@ import {
   HUB_PLAY_DEEP_LINK_REDIRECTS,
   HIDDEN_FEATURE_REDIRECTS,
   REMOVED_SPORT_REDIRECTS,
+  SITEMAP_REDIRECTS,
 } from "./src/lib/sports/hub-redirects";
 
 const nextConfig: NextConfig = {
@@ -67,12 +68,12 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/events/las-vegas-grand-prix-2026-11-21",
-        destination: "/events/las-vegas-grand-prix-2026-11-22",
+        destination: "/fixtures/las-vegas-grand-prix-2026-11-22",
         statusCode: 301,
       },
       {
         source: "/events/s-o-paulo-grand-prix-2026-11-08",
-        destination: "/events/sao-paulo-grand-prix-2026-11-08",
+        destination: "/fixtures/sao-paulo-grand-prix-2026-11-08",
         statusCode: 301,
       },
       ...HUB_PLAY_DEEP_LINK_REDIRECTS.map((row) => ({
@@ -86,6 +87,11 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       })),
       ...HIDDEN_FEATURE_REDIRECTS.map((row) => ({
+        source: row.source,
+        destination: row.destination,
+        statusCode: 301,
+      })),
+      ...SITEMAP_REDIRECTS.map((row) => ({
         source: row.source,
         destination: row.destination,
         statusCode: 301,

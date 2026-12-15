@@ -74,7 +74,7 @@ export function deepLinkRecovery(input: {
       body: name
         ? `${name} is no longer listed. Browse upcoming fixtures instead.`
         : "This fixture is no longer listed. Browse upcoming fixtures instead.",
-      primary: { href: "/events", label: "Browse fixtures" },
+      primary: { href: "/fixtures", label: "Browse fixtures" },
       secondary: { href: "/watch", label: "Find where to watch" },
     };
   }

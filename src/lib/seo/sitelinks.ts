@@ -107,7 +107,7 @@ export function sitemapSections(): SitemapSection[] {
       links: [
         VENUES_LINK,
         {
-          href: "/events",
+          href: "/fixtures",
           title: "Events",
           description: eventsListCopy({}).description,
         },

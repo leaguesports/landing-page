@@ -37,7 +37,7 @@ export function relatedFixtureLinks(
     )
     .slice(0, limit)
     .map((item) => ({
-      href: `/events/${item.slug}`,
+      href: `/fixtures/${item.slug}`,
       label: item.title,
       kind: "fixture" as const,
     }));

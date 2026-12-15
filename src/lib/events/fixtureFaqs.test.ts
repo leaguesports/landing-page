@@ -73,7 +73,7 @@ describe("resolveFixturePageFaqs", () => {
     const faqPage = findEventJsonLdNode(jsonLd, "FAQPage");
     assert.equal(
       faqPage?.["@id"],
-      `https://leaguesports.co.za/events/${SOWETO_DERBY_EVENT_SLUG}#faq`,
+      `https://leaguesports.co.za/fixtures/${SOWETO_DERBY_EVENT_SLUG}#faq`,
     );
     assert.equal(faqPage?.mainEntity[0]?.name, "Where to watch the Soweto Derby?");
     const text = faqPage?.mainEntity[0]?.acceptedAnswer.text ?? "";

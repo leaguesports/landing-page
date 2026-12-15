@@ -193,7 +193,7 @@ describe("signed-in hub IA (#145 / #150 / #153 / #155 / #157 / #192 / #212)", ()
       HUB_FOR_YOU_EMPTY_CTAS.map((cta) => cta.href),
       [HUB_BROWSE_FIXTURES_HREF, HUB_FIND_VENUES_HREF],
     );
-    assert.equal(HUB_BROWSE_FIXTURES_HREF, "/events");
+    assert.equal(HUB_BROWSE_FIXTURES_HREF, "/fixtures");
     assert.equal(HUB_FIND_VENUES_HREF, "/venues");
     assert.equal(
       HUB_FOR_YOU_EMPTY_CTAS.every((cta) => !("tab" in cta)),
@@ -203,11 +203,11 @@ describe("signed-in hub IA (#145 / #150 / #153 / #155 / #157 / #192 / #212)", ()
       HUB_FOR_YOU_EMPTY_CTAS.map((cta) => cta.label).join(" "),
       /tools|discover/i,
     );
-    assert.equal(hubEventsHref("rugby"), "/events?sport=rugby");
-    assert.equal(hubEventsHref("padel"), "/events?sport=padel");
-    assert.equal(hubEventsHref("all"), "/events");
-    assert.equal(hubForYouEmptyCtas("rugby")[0]?.href, "/events?sport=rugby");
-    assert.equal(hubForYouEmptyCtas("all")[0]?.href, "/events");
+    assert.equal(hubEventsHref("rugby"), "/fixtures?sport=rugby");
+    assert.equal(hubEventsHref("padel"), "/fixtures?sport=padel");
+    assert.equal(hubEventsHref("all"), "/fixtures");
+    assert.equal(hubForYouEmptyCtas("rugby")[0]?.href, "/fixtures?sport=rugby");
+    assert.equal(hubForYouEmptyCtas("all")[0]?.href, "/fixtures");
   });
 
   it("filters Play to catalog sports that support play and have a start or capture href", () => {

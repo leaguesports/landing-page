@@ -57,7 +57,7 @@ export function FixtureFollowButton({
 
   function handleClick() {
     if (!isAuthenticated) {
-      const returnTo = pathname || `/events/${slug}`;
+      const returnTo = pathname || `/fixtures/${slug}`;
       signIn(returnTo);
       return;
     }

@@ -89,7 +89,7 @@ describe("toIndexableSitemapFixtures", () => {
     );
     assert.deepEqual(
       routes.map((row) => row.url),
-      [`${origin}/events/springboks-vs-all-blacks-2026-09-06`],
+      [`${origin}/fixtures/springboks-vs-all-blacks-2026-09-06`],
     );
     assert.equal(
       routes.some((row) => row.url.includes("?") || row.url.includes("&")),

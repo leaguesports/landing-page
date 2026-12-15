@@ -50,7 +50,7 @@ describe("events path slug resolution", () => {
     assert.equal(italian?.slug, "italian-grand-prix-2026-09-06");
     assert.equal(
       fixtureWatchHref(italian!),
-      "/events/italian-grand-prix-2026-09-06",
+      "/fixtures/italian-grand-prix-2026-09-06",
     );
     assert.ok(fixturePublicSlugs(italian!).includes("italian-grand-prix"));
 
@@ -58,7 +58,7 @@ describe("events path slug resolution", () => {
     assert.equal(boks?.slug, "springboks-vs-all-blacks-2026-09-13");
     assert.equal(
       fixtureWatchHref(boks!),
-      "/events/springboks-vs-all-blacks-2026-09-13",
+      "/fixtures/springboks-vs-all-blacks-2026-09-13",
     );
   });
 
@@ -92,7 +92,7 @@ describe("events path slug resolution", () => {
     assert.equal(saturday.items[0]?.title, "Italian Grand Prix");
     assert.equal(
       saturday.items[0] ? fixtureWatchHref(saturday.items[0]) : null,
-      "/events/italian-grand-prix-2026-09-06",
+      "/fixtures/italian-grand-prix-2026-09-06",
     );
 
     const monday = tonightFixtureTeasers(
@@ -120,7 +120,7 @@ describe("events path slug resolution", () => {
     assert.equal(fixtures[0]?.venues.length, 0);
     assert.equal(
       fixtureWatchHref(fixtures[0]!),
-      "/events/italian-grand-prix-2026-09-06",
+      "/fixtures/italian-grand-prix-2026-09-06",
     );
   });
 });
@@ -161,7 +161,7 @@ describe("mergeVenueUpcomingScreenings", () => {
     );
 
     assert.equal(merged.length, 1);
-    assert.equal(merged[0]?.href, "/events/springboks-vs-all-blacks-2026-09-06");
+    assert.equal(merged[0]?.href, "/fixtures/springboks-vs-all-blacks-2026-09-06");
   });
 
   it("surfaces fixtures that already list the venue when CMS screenings are empty", () => {
@@ -192,7 +192,7 @@ describe("mergeVenueUpcomingScreenings", () => {
 
     assert.equal(merged.length, 1);
     assert.equal(merged[0]?.title, "Springboks vs All Blacks");
-    assert.equal(merged[0]?.href, "/events/springboks-vs-all-blacks-2026-09-06");
+    assert.equal(merged[0]?.href, "/fixtures/springboks-vs-all-blacks-2026-09-06");
   });
 
   it("hides another sport on a sport-scoped page", () => {

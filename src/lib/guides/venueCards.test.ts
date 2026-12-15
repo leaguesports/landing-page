@@ -75,7 +75,7 @@ function pilotBody(): TypedObject[] {
     linkedLine(
       "Stormers vs Bulls (URC)",
       "fx1",
-      "/events/stormers-vs-bulls-urc-2026",
+      "/fixtures/stormers-vs-bulls-urc-2026",
       "bullet",
     ),
     linkedLine(
@@ -84,7 +84,7 @@ function pilotBody(): TypedObject[] {
       "https://leaguesports.co.za/events/proteas-vs-india-odi-2026",
       "bullet",
     ),
-    linkedLine("Find where to watch → Browse all events", "see-all", "/events"),
+    linkedLine("Find where to watch → Browse all events", "see-all", "/fixtures"),
     heading("h2", "Rosebank", "rosebank"),
     heading(
       "h3",
@@ -182,9 +182,9 @@ describe("parseWatchGuideVenueCards", () => {
     );
     assert.deepEqual(
       parsed.upcoming?.fixtures.map((item) => item.href),
-      ["/events/stormers-vs-bulls-urc-2026", "/events/proteas-vs-india-odi-2026"],
+      ["/fixtures/stormers-vs-bulls-urc-2026", "/fixtures/proteas-vs-india-odi-2026"],
     );
-    assert.equal(parsed.upcoming?.seeAllHref, "/events");
+    assert.equal(parsed.upcoming?.seeAllHref, "/fixtures");
 
     assert.equal(parsed.venues.length, 3);
     assert.equal(parsed.venues[0]?.name, "Bench Warmers");
@@ -259,7 +259,7 @@ describe("parseWatchGuideVenueCards", () => {
         "bullet",
       ),
       heading("h2", "Upcoming on LeagueSports", "upcoming"),
-      linkedLine("Stormers vs Bulls (URC)", "fx", "/events/stormers-vs-bulls-urc-2026", "bullet"),
+      linkedLine("Stormers vs Bulls (URC)", "fx", "/fixtures/stormers-vs-bulls-urc-2026", "bullet"),
       heading("h2", "FAQs", "faqs"),
       textBlock("Book ahead.", "faq"),
     ];
