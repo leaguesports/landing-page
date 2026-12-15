@@ -10,7 +10,7 @@ import {
 import { NAV_CITIES, PRIMARY_NAV } from "@/lib/navigation/primary-nav";
 
 const NAV_LINK_CLASS =
-  "inline-flex min-h-10 items-center rounded-full px-3 text-[15px] font-semibold text-zinc-950 transition-colors hover:bg-black/10";
+  "inline-flex min-h-10 items-center rounded-full px-3 text-[15px] font-semibold text-white transition-colors hover:bg-black/10";
 
 function CitiesMenu() {
   return (
@@ -74,9 +74,9 @@ export default function Navigation() {
           <Link
             href="/"
             aria-label="LeagueSports home"
-            className="inline-flex shrink-0 items-center text-lg text-zinc-950 sm:text-[22px]"
+            className="inline-flex shrink-0 items-center text-lg text-white sm:text-[22px]"
           >
-            <Wordmark dot="white" />
+            <Wordmark dot="black" />
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {PRIMARY_NAV.map((item) =>
