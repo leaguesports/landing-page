@@ -24,7 +24,7 @@ const TAIL_HEADINGS = new Set([
 ]);
 
 const VENUE_PATH = /^\/venues\/([a-z0-9]+(?:-[a-z0-9]+)*)$/i;
-const EVENT_FIXTURE_PATH = /^\/(?:events|fixtures)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/i;
+const EVENT_FIXTURE_PATH = /^\/events\/([a-z0-9]+(?:-[a-z0-9]+)*)$/i;
 
 export type GuideVenueCardEntry = {
   key: string;
@@ -174,7 +174,7 @@ export function parseWatchGuideVenueCards(
   let upcoming: GuideUpcomingSection | null = null;
   let upcomingIntro: string[] = [];
   let upcomingFixtures: GuideUpcomingFixtureLink[] = [];
-  let seeAllHref = "/fixtures";
+  let seeAllHref = "/events";
   let suburb: SuburbGroup | null = null;
   let open: OpenVenue | null = null;
 
@@ -397,13 +397,12 @@ function absorbUpcoming(
     if (EVENT_FIXTURE_PATH.test(path)) {
       sawFixture = true;
       const title = text || "Fixture";
-      const href = path.replace(/^\/events\//, "/fixtures/");
-      if (!fixtures.some((item) => item.href === href)) {
-        fixtures.push({ title, href });
+      if (!fixtures.some((item) => item.href === path)) {
+        fixtures.push({ title, href: path });
       }
-    } else if (path === "/fixtures" || path === "/events") {
+    } else if (path === "/events") {
       sawIndex = true;
-      setSeeAll("/fixtures");
+      setSeeAll(path);
     }
   }
   if (!sawFixture && !sawIndex && text && !listItemKind(block)) {

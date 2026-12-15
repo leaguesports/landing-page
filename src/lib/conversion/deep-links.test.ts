@@ -30,7 +30,7 @@ describe("deepLinkRecovery", () => {
       assert.ok(recovery.primary.href.startsWith("/"));
     }
     assert.equal(deepLinkRecovery({ kind: "organise" }).primary.href, "/play");
-    assert.equal(deepLinkRecovery({ kind: "event" }).primary.href, "/fixtures");
+    assert.equal(deepLinkRecovery({ kind: "event" }).primary.href, "/events");
     assert.equal(deepLinkRecovery({ kind: "venue" }).primary.href, "/venues");
     assert.equal(deepLinkRecovery({ kind: "team" }).primary.href, "/?tab=people");
   });

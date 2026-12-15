@@ -390,7 +390,7 @@ export function HomeLanding({
             <div className="flex min-w-0 flex-[2_1_20rem] flex-col">
               <SectionHeading
                 title="Coming up"
-                href="/fixtures"
+                href="/events"
                 linkLabel="All matches"
               />
               {comingUp.length > 0 ? (

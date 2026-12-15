@@ -92,7 +92,7 @@ export function fixturePublicSlugs(fixture: UpcomingFixture): string[] {
 
 /** List / hero / Tonight always open the Events detail path. */
 export function fixtureWatchHref(fixture: UpcomingFixture): string {
-  return `/fixtures/${fixture.slug}`;
+  return `/events/${fixture.slug}`;
 }
 
 function fixtureSaDay(fixture: UpcomingFixture): string | null {
@@ -252,7 +252,7 @@ export function mergeVenueUpcomingScreenings(
       title,
       startsAt,
       setupTags: screening.setupTags,
-      href: match ? `/fixtures/${match.slug}` : null,
+      href: match ? `/events/${match.slug}` : null,
     });
   }
 
@@ -264,7 +264,7 @@ export function mergeVenueUpcomingScreenings(
       upsert({
         title: fixture.title,
         startsAt: fixture.startsAt,
-        href: `/fixtures/${fixture.slug}`,
+        href: `/events/${fixture.slug}`,
       });
     }
   }

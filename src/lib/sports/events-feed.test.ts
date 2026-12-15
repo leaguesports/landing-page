@@ -632,7 +632,7 @@ describe("findFixtureBySlug + fixtureWatchHref", () => {
     assert.ok(found);
     assert.equal(
       fixtureWatchHref(found!),
-      "/fixtures/springboks-vs-all-blacks-2026-09-06",
+      "/events/springboks-vs-all-blacks-2026-09-06",
     );
   });
 });

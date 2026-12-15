@@ -71,7 +71,7 @@ describe("buildWatchVenueWeek", () => {
       watchFixtureDetailLine(card.clock, card.cues),
       "15:30 · Big screen · Sound on",
     );
-    assert.equal(card.href, "/fixtures/pirates-vs-chiefs-2026-10-31");
+    assert.equal(card.href, "/events/pirates-vs-chiefs-2026-10-31");
     assert.equal(card.href?.includes("/venues/"), false);
     assert.equal(card.home?.code, "PIR");
     assert.equal(card.away?.code, "CHI");
@@ -124,7 +124,7 @@ describe("buildWatchVenueWeek", () => {
     });
     const card = week.cards[0]!;
     assert.equal(card.clock, "15:30");
-    assert.equal(card.href, "/fixtures/orlando-pirates-vs-kaizer-chiefs-2026-10-31");
+    assert.equal(card.href, "/events/orlando-pirates-vs-kaizer-chiefs-2026-10-31");
     assert.equal(card.home?.code, "ORL");
     assert.equal(card.home?.colour, "#000000");
     assert.equal(card.away?.code, "KAI");

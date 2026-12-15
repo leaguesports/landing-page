@@ -117,7 +117,7 @@ describe("replay catalog", () => {
     assert.equal(races[0]?.meetingName, "Italian Grand Prix");
     assert.equal(races[0]?.round, 1);
     assert.equal(races[0]?.status, "replay");
-    assert.equal(races[0]?.replayHref, "/fixtures/italian-grand-prix-2026-09-04/replay");
+    assert.equal(races[0]?.replayHref, "/events/italian-grand-prix-2026-09-04/replay");
     assert.equal(races[1]?.meetingName, "Spanish Grand Prix");
     assert.equal(races[1]?.round, 2);
     assert.equal(races[1]?.status, "upcoming");
@@ -206,7 +206,7 @@ describe("replay catalog", () => {
     assert.equal(isOpenF1TestingMeeting("Italian Grand Prix"), false);
     assert.equal(
       replayHrefForEventSlug("italian-grand-prix-2026-09-06"),
-      "/fixtures/italian-grand-prix-2026-09-06/replay",
+      "/events/italian-grand-prix-2026-09-06/replay",
     );
     assert.equal(f1ReplayMeetingsUrl(2026), "/api/f1-replay/meetings?year=2026");
     assert.equal(

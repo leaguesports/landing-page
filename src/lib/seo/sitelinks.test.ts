@@ -20,7 +20,7 @@ describe("brand sitelinks", () => {
     assert.equal(
       sitemapSections()
         .flatMap((section) => section.links)
-        .find((link) => link.href === "/fixtures")?.description,
+        .find((link) => link.href === "/events")?.description,
       eventsListCopy({}).description,
     );
   });

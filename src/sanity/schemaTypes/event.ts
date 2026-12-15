@@ -2,7 +2,7 @@ import { defineArrayMember, defineField, defineType } from "../define.ts";
 
 /**
  * Watch sports Content can attach to a fixture. Not a hard page limit —
- * rugby, PSL, cricket, F1, and PL/Six Nations all share `/fixtures/{slug}`.
+ * rugby, PSL, cricket, F1, and PL/Six Nations all share `/events/{slug}`.
  */
 export const EVENT_SPORT_OPTIONS = [
   { title: "Rugby", value: "rugby" },
@@ -109,7 +109,7 @@ export const f1DetailsType = defineType({
 });
 
 /**
- * Sanity `event` document used by `/fixtures/{slug}`.
+ * Sanity `event` document used by `/events/{slug}`.
  * Content Manager fills seoIntro / localAngle / faqs after these fields ship.
  * Thin stubs stay on the hub but are noindex until that bar is met.
  */

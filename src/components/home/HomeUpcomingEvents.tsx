@@ -35,7 +35,7 @@ export function HomeUpcomingEvents({
             </p>
           </div>
           <Link
-            href="/fixtures"
+            href="/events"
             className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-zinc-300 transition-colors hover:text-white"
           >
             All events

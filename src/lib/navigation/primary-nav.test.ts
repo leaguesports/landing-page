@@ -22,7 +22,7 @@ test("city links go to watch hubs and the play venue finder", () => {
 
 test("active mobile tab follows the path", () => {
   assert.equal(activeMobileTab("/watch/rugby"), "watch");
-  assert.equal(activeMobileTab("/fixtures/ireland-vs-england-2027-02-07"), "watch");
+  assert.equal(activeMobileTab("/events/ireland-vs-england-2027-02-07"), "watch");
   assert.equal(activeMobileTab("/guides/best-sports-bars-johannesburg"), "guides");
   assert.equal(activeMobileTab("/venues", "?intent=play"), "play");
   assert.equal(activeMobileTab("/venues/benchwarmers-sports-bar"), "venues");

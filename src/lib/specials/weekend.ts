@@ -117,7 +117,7 @@ export function buildWeekendStrip(input: {
       slug: fixture.slug,
       startsAt: fixture.startsAt,
       timeLabel,
-      href: `/fixtures/${fixture.slug}#where-to-watch`,
+      href: `/events/${fixture.slug}#where-to-watch`,
       specials: matched,
     });
   }

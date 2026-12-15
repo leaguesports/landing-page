@@ -413,7 +413,7 @@ export function buildEventBreadcrumbListJsonLd(
         "@type": "ListItem",
         position: 2,
         name: "Events",
-        item: absoluteUrl(siteUrl, "/fixtures"),
+        item: absoluteUrl(siteUrl, "/events"),
       },
       {
         "@type": "ListItem",
@@ -445,7 +445,7 @@ export function buildEventFaqPageJsonLd(
 
 export function buildEventJsonLd(input: EventJsonLdInput): EventJsonLdGraph {
   const siteUrl = (input.siteUrl ?? EVENT_JSON_LD_SITE_URL).replace(/\/$/, "");
-  const pageUrl = absoluteUrl(siteUrl, `/fixtures/${input.slug}`);
+  const pageUrl = absoluteUrl(siteUrl, `/events/${input.slug}`);
   const faqs = completeFixtureFaqs(input.faqs).slice(0, INDEX_FAQ_MAX);
 
   const graph: EventJsonLdGraph["@graph"] = [

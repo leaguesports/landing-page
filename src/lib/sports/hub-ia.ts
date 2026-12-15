@@ -28,7 +28,7 @@ export const HUB_CAPTURE_GOLF_HREF = "/play/golf" as const;
 export const HUB_CAPTURE_DARTS_HREF = "/play/darts" as const;
 export const HUB_ORGANISE_PADEL_HREF = "/play/padel" as const;
 export const HUB_ORGANISE_GOLF_HREF = "/play/golf" as const;
-export const HUB_BROWSE_FIXTURES_HREF = "/fixtures" as const;
+export const HUB_BROWSE_FIXTURES_HREF = "/events" as const;
 export const HUB_FIND_VENUES_HREF = "/venues" as const;
 export const HUB_PLAY_HREF = "/play" as const;
 /** Play tab and Change sport always land on the sport grid. */

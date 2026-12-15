@@ -9,7 +9,7 @@ export type IndexableSitemapFixture = {
 
 /**
  * Sitemap rows for fixtures that meet the index bar.
- * Thin stubs stay off the sitemap even if they appear on `/fixtures`.
+ * Thin stubs stay off the sitemap even if they appear on `/events`.
  */
 export function toIndexableSitemapFixtures(
   fixtures: readonly UpcomingFixture[],

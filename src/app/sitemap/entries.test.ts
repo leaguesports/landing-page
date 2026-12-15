@@ -120,7 +120,7 @@ describe("static and CMS row mappers", () => {
     assert.ok(urls.includes(`${ORIGIN}/watch`));
     assert.ok(urls.includes(`${ORIGIN}/play`));
     assert.ok(urls.includes(`${ORIGIN}/guides`));
-    assert.ok(urls.includes(`${ORIGIN}/fixtures`));
+    assert.ok(urls.includes(`${ORIGIN}/events`));
     assert.ok(urls.includes(`${ORIGIN}/athletes`));
     assert.equal(urls.includes(`${ORIGIN}/integrations`), false);
     assert.ok(urls.includes(`${ORIGIN}/roadmap`));
@@ -173,7 +173,7 @@ describe("static and CMS row mappers", () => {
       ).map((row) => ({ url: row.url, lastModified: row.lastModified.toISOString() })),
       [
         {
-          url: `${ORIGIN}/fixtures/springboks-vs-all-blacks-2026-09-06`,
+          url: `${ORIGIN}/events/springboks-vs-all-blacks-2026-09-06`,
           lastModified: "2026-09-01T12:00:00.000Z",
         },
       ],
@@ -234,7 +234,7 @@ describe("buildSitemapEntries", () => {
     assert.ok(urls.includes(`${ORIGIN}/watch/f1/midrand`));
     assert.ok(urls.includes(`${ORIGIN}/play/padel/fourways`));
     assert.ok(
-      urls.includes(`${ORIGIN}/fixtures/springboks-vs-all-blacks-2026-09-06`),
+      urls.includes(`${ORIGIN}/events/springboks-vs-all-blacks-2026-09-06`),
     );
     assert.equal(urls.includes(`${ORIGIN}/venues/broken slug`), false);
 
@@ -395,11 +395,11 @@ describe("modular sitemap buckets", () => {
     assert.ok(staticUrls.includes(`${ORIGIN}/athletes`));
     assert.ok(staticUrls.includes(`${ORIGIN}/roadmap`));
     assert.ok(staticUrls.includes(`${ORIGIN}/venues`));
-    assert.ok(staticUrls.includes(`${ORIGIN}/fixtures`));
+    assert.ok(staticUrls.includes(`${ORIGIN}/events`));
     assert.ok(staticUrls.includes(`${ORIGIN}/play`));
     assert.ok(staticUrls.includes(`${ORIGIN}/watch`));
     assert.equal(staticUrls.some((url) => url.includes("/venues/")), false);
-    assert.equal(staticUrls.some((url) => /\/fixtures\/.+/.test(url)), false);
+    assert.equal(staticUrls.some((url) => /\/events\/.+/.test(url)), false);
     assert.equal(staticUrls.some((url) => /\/guides\/.+/.test(url)), false);
     assert.equal(staticUrls.some((url) => /\/play\/.+\/.+/.test(url)), false);
     assert.equal(staticUrls.some((url) => /\/watch\/.+\/.+/.test(url)), false);
@@ -426,7 +426,7 @@ describe("modular sitemap buckets", () => {
       })),
       [
         {
-          url: `${ORIGIN}/fixtures/springboks-vs-all-blacks-2026-09-06`,
+          url: `${ORIGIN}/events/springboks-vs-all-blacks-2026-09-06`,
           lastModified: "2026-09-01T12:00:00.000Z",
         },
       ],

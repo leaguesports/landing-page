@@ -48,13 +48,13 @@ describe("parseEventsSportParam", () => {
 
 describe("eventsListHref + sport chips", () => {
   it("builds scoped list URLs and keeps city when switching sport", () => {
-    assert.equal(eventsListHref(), "/fixtures");
-    assert.equal(eventsListHref({ sport: "rugby" }), "/fixtures?sport=rugby");
+    assert.equal(eventsListHref(), "/events");
+    assert.equal(eventsListHref({ sport: "rugby" }), "/events?sport=rugby");
     assert.equal(
       eventsListHref({ sport: "rugby", city: "cpt" }),
-      "/fixtures?sport=rugby&city=cpt",
+      "/events?sport=rugby&city=cpt",
     );
-    assert.equal(eventsListHref({ city: "jhb" }), "/fixtures?city=jhb");
+    assert.equal(eventsListHref({ city: "jhb" }), "/events?city=jhb");
   });
 
   it("updates chip hrefs to fully re-scope the list", () => {
@@ -63,10 +63,10 @@ describe("eventsListHref + sport chips", () => {
     const rugby = chips.find((chip) => chip.slug === "rugby");
     const soccer = chips.find((chip) => chip.slug === "soccer");
 
-    assert.equal(all?.href, "/fixtures?city=jhb");
+    assert.equal(all?.href, "/events?city=jhb");
     assert.equal(all?.active, true);
-    assert.equal(rugby?.href, "/fixtures?sport=rugby&city=jhb");
-    assert.equal(soccer?.href, "/fixtures?sport=soccer&city=jhb");
+    assert.equal(rugby?.href, "/events?sport=rugby&city=jhb");
+    assert.equal(soccer?.href, "/events?sport=soccer&city=jhb");
 
     const rugbyActive = eventsSportChips({ sport: "rugby", city: "jhb" });
     assert.equal(
@@ -75,7 +75,7 @@ describe("eventsListHref + sport chips", () => {
     );
     assert.equal(
       rugbyActive.find((chip) => chip.slug === null)?.href,
-      "/fixtures?city=jhb",
+      "/events?city=jhb",
     );
   });
 });
@@ -168,15 +168,15 @@ describe("groupFixturesByDate", () => {
 
 describe("inbound scoped events links from play / discover", () => {
   it("never sends sport dashboard or Discover context to naked /events", () => {
-    assert.equal(hubEventsHref("rugby"), "/fixtures?sport=rugby");
-    assert.equal(hubEventsHref("padel"), "/fixtures?sport=padel");
-    assert.equal(hubEventsHref("all"), "/fixtures");
-    assert.equal(hubEventsHref(null), "/fixtures");
-    assert.equal(discoverEventsHref("rugby"), "/fixtures?sport=rugby");
-    assert.equal(discoverEventsHref("football"), "/fixtures?sport=soccer");
-    assert.equal(discoverEventsHref(null), "/fixtures");
-    assert.notEqual(hubEventsHref("rugby"), "/fixtures");
-    assert.notEqual(discoverEventsHref("rugby"), "/fixtures");
+    assert.equal(hubEventsHref("rugby"), "/events?sport=rugby");
+    assert.equal(hubEventsHref("padel"), "/events?sport=padel");
+    assert.equal(hubEventsHref("all"), "/events");
+    assert.equal(hubEventsHref(null), "/events");
+    assert.equal(discoverEventsHref("rugby"), "/events?sport=rugby");
+    assert.equal(discoverEventsHref("football"), "/events?sport=soccer");
+    assert.equal(discoverEventsHref(null), "/events");
+    assert.notEqual(hubEventsHref("rugby"), "/events");
+    assert.notEqual(discoverEventsHref("rugby"), "/events");
   });
 });
 
@@ -202,15 +202,15 @@ describe("detail stays in-sport", () => {
 
     assert.deepEqual(
       related.map((item) => item.href),
-      ["/fixtures/boks-wallabies"],
+      ["/events/boks-wallabies"],
     );
     assert.equal(
       related.some((item) => item.href.includes("soweto")),
       false,
     );
-    assert.equal(eventDetailListHref("rugby"), "/fixtures?sport=rugby");
+    assert.equal(eventDetailListHref("rugby"), "/events?sport=rugby");
     assert.equal(eventMoreSportLabel("rugby"), "More Rugby");
-    assert.equal(eventDetailListHref(null), "/fixtures");
+    assert.equal(eventDetailListHref(null), "/events");
     assert.equal(eventMoreSportLabel(null), "All events");
   });
 });

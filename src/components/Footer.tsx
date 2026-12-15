@@ -53,7 +53,7 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/fixtures"
+                    href="/events"
                     className="text-sm text-zinc-300 transition-colors hover:text-white"
                   >
                     Events

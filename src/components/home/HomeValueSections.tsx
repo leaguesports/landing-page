@@ -93,7 +93,7 @@ export function HomeValueSections({
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link
-                href="/fixtures"
+                href="/events"
                 className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-zinc-300 transition-colors hover:text-white"
               >
                 All events
@@ -194,7 +194,7 @@ export function HomeValueSections({
                 calendar.
               </p>
               <Link
-                href="/fixtures"
+                href="/events"
                 className="mt-4 inline-flex min-h-10 items-center text-sm font-medium text-sky-300 hover:text-white"
               >
                 See events

@@ -515,6 +515,6 @@ describe("watch hub page copy and links", () => {
     );
     assert.equal(isWatchCityHubLocation({ type: null, parentSlug: null }), true);
     assert.equal(isWatchCityHubLocation({ type: "province", parentSlug: null }), false);
-    assert.equal(watchCityEventsHref("johannesburg"), "/fixtures?city=jhb");
+    assert.equal(watchCityEventsHref("johannesburg"), "/events?city=jhb");
   });
 });

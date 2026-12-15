@@ -133,7 +133,7 @@ export function f1ReplayMeetingsUrl(year: number): string {
 }
 
 export function replayHrefForEventSlug(eventSlug: string): string {
-  return `/fixtures/${eventSlug}/replay`;
+  return `/events/${eventSlug}/replay`;
 }
 
 export function replayConfigFromWeekend(

@@ -1,5 +1,5 @@
 /**
- * Publish / index bar for `/fixtures/{slug}`.
+ * Publish / index bar for `/events/{slug}`.
  * A fixture is indexable only with unique intro, local angle, and 3–5 FAQs.
  * Word targets are ~80–120 (intro) and ~60–100 (local angle); we enforce
  * meaningful non-empty copy, not a character-perfect count.

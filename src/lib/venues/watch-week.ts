@@ -60,7 +60,7 @@ export type WatchVenueFixtureCard = {
   /** `15:30` in Africa/Johannesburg, or empty when the kickoff is not a time. */
   clock: string;
   cues: string[];
-  /** `/fixtures/…` only. Never another venue. */
+  /** `/events/…` only. Never another venue. */
   href: string | null;
   home: WatchVenueSide | null;
   away: WatchVenueSide | null;
@@ -88,7 +88,7 @@ function asIso(value: string | null | undefined): string | null {
 function eventHref(slug: string | null | undefined): string | null {
   const clean = (slug ?? "").trim().replace(/^\/events\//, "");
   if (!clean || clean.includes("/") || clean.includes("venues")) return null;
-  return `/fixtures/${clean}`;
+  return `/events/${clean}`;
 }
 
 function sameTitle(a: string, b: string): boolean {
