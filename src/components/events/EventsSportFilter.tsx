@@ -1,13 +1,11 @@
-import {
-  type EventsSportChip,
-} from "@/lib/events/scope";
+import { type EventsSportChip } from "@/lib/events/scope";
 import Link from "next/link";
 
 function chipClass(active: boolean): string {
   return `inline-flex min-h-9 shrink-0 items-center rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
     active
-      ? "bg-sky-500 text-white"
-      : "border border-white/12 text-zinc-300 hover:border-white/20 hover:text-white"
+      ? "bg-zinc-950 text-white"
+      : "border border-zinc-200 bg-white text-zinc-800 hover:border-zinc-950"
   }`;
 }
 

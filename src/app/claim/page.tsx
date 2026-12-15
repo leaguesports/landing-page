@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { BadgeCheck, MapPin, Tag, Tv } from "lucide-react";
 import { venuePhotoUrl } from "@/lib/venues/photo";
 import { getVenueBySlug } from "@/services/venues";
 import { ClaimForm } from "./_components/ClaimForm";
@@ -28,108 +28,142 @@ export default async function ClaimVenuePage({ searchParams }: Props) {
   const venue = slug ? await getVenueBySlug(slug) : null;
   const thumbnail = venue ? resolveThumbnail(venue) : null;
 
-  return (
-    <div className="min-h-screen bg-white text-zinc-950">
-      <section className="relative overflow-hidden border-b border-zinc-100">
-        <div className="absolute inset-0 bg-linear-to-br from-emerald-950/35 via-white to-white" />
-        <div className="relative mx-auto max-w-xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
-            Venue owners
-          </p>
-          <h1 className="font-display text-5xl tracking-wide text-zinc-950 sm:text-6xl">
-            Claim your profile
-          </h1>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base">
-            Free listing control for match schedules, amenities, and WhatsApp
-            bookings.
-          </p>
+  const place = venue
+    ? [venue.address.suburb, venue.address.city].filter(Boolean).join(", ")
+    : "";
 
+  return (
+    <div className="bg-white text-zinc-950">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_28rem] lg:gap-16 lg:px-8">
+        <section>
+          <p className="text-xs font-semibold tracking-[0.12em] text-emerald-800 uppercase">
+            For venues
+          </p>
+          <h1 className="mt-3 font-display text-4xl leading-[1.05] text-zinc-950 sm:text-6xl">
+            Get found by fans on match day
+          </h1>
+          <p className="mt-4 max-w-lg text-lg leading-relaxed text-zinc-600">
+            Claim your free listing to keep your screenings, specials and
+            details up to date.
+          </p>
+          <ul className="mt-10 space-y-6">
+            {CLAIM_PERKS.map((perk) => (
+              <li key={perk.title} className="flex gap-4">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--color-brand)] text-zinc-950">
+                  <perk.icon className="h-5 w-5" aria-hidden />
+                </span>
+                <span>
+                  <span className="block font-semibold text-zinc-950">
+                    {perk.title}
+                  </span>
+                  <span className="mt-1 block text-zinc-600">{perk.body}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="lg:pt-2">
           {venue ? (
-            <>
-              <div className="mt-8 overflow-hidden rounded-3xl border border-zinc-200 bg-white">
-                {thumbnail ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={thumbnail}
-                    alt=""
-                    className="h-36 w-full object-cover sm:h-40"
-                  />
-                ) : (
-                  <div className="h-24 bg-linear-to-br from-emerald-100 to-zinc-50 sm:h-28" />
-                )}
-                <div className="p-5">
-                  <h2 className="font-display text-3xl tracking-wide text-zinc-950">
+            <div className="space-y-5">
+              <div className="flex items-center gap-4 rounded-2xl border border-zinc-200 p-3">
+                <div className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-zinc-100">
+                  {thumbnail ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={thumbnail}
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  ) : null}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-zinc-500">Claiming</p>
+                  <h2 className="truncate font-semibold text-zinc-950">
                     {venue.name}
                   </h2>
-                  {[venue.address.suburb, venue.address.city].filter(Boolean)
-                    .length > 0 ? (
-                    <p className="mt-2 inline-flex items-center gap-1.5 text-sm text-zinc-600">
-                      <MapPin className="h-4 w-4 shrink-0 text-emerald-700" />
-                      {[venue.address.suburb, venue.address.city]
-                        .filter(Boolean)
-                        .join(", ")}
+                  {place ? (
+                    <p className="mt-0.5 inline-flex items-center gap-1 text-sm text-zinc-600">
+                      <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                      {place}
                     </p>
                   ) : null}
                 </div>
               </div>
-
-              <div className="mt-6">
-                <ClaimForm
-                  venue={{
-                    slug: venue.slug,
-                    name: venue.name,
-                    suburb: venue.address.suburb,
-                    city: venue.address.city,
-                    thumbnail,
-                  }}
-                />
-              </div>
-
-              <div className="mt-6">
-                <Link
-                  href={`/venues/${encodeURIComponent(venue.slug)}`}
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-200 px-5 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-950 hover:text-zinc-950"
-                >
-                  Back to venue
-                </Link>
-              </div>
-            </>
+              <ClaimForm
+                venue={{
+                  slug: venue.slug,
+                  name: venue.name,
+                  suburb: venue.address.suburb,
+                  city: venue.address.city,
+                  thumbnail,
+                }}
+              />
+              <Link
+                href={`/venues/${encodeURIComponent(venue.slug)}`}
+                className="inline-flex text-sm font-medium text-zinc-600 underline underline-offset-2 hover:text-zinc-950"
+              >
+                Back to {venue.name}
+              </Link>
+            </div>
           ) : (
-            <div className="mt-8 rounded-3xl border border-zinc-200 bg-white p-6">
-              <p className="text-sm leading-relaxed text-zinc-600">
+            <div className="rounded-3xl border border-zinc-200 p-6 sm:p-8">
+              <h2 className="font-display text-2xl text-zinc-950">
+                Find your venue
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-600">
                 {slug ? (
                   <>
-                    We couldn&apos;t find a venue for{" "}
+                    We couldn&apos;t find{" "}
                     <span className="font-medium text-zinc-950">{slug}</span>.
-                    Open your venue page and tap{" "}
-                    <span className="font-medium text-zinc-950">
-                      Claim Profile
-                    </span>
-                    , or browse the directory.
+                    Search for your venue by name, then tap Claim on its page.
                   </>
                 ) : (
                   <>
-                    Open a venue page and tap{" "}
-                    <span className="font-medium text-zinc-950">
-                      Claim Profile
-                    </span>{" "}
-                    to pre-fill this form, or browse venues to find your
-                    listing.
+                    Search for your venue by name, then tap Claim on its page.
                   </>
                 )}
               </p>
-              <div className="mt-6">
-                <Link
-                  href="/venues"
-                  className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--color-brand)] px-5 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-[var(--color-brand-dim)]"
+              <form action="/venues" method="get" className="mt-5 flex gap-2">
+                <label htmlFor="claim-venue-search" className="sr-only">
+                  Venue name
+                </label>
+                <input
+                  id="claim-venue-search"
+                  name="q"
+                  type="search"
+                  placeholder="Venue name"
+                  className="min-h-12 min-w-0 flex-1 rounded-full border border-zinc-300 px-4 text-[15px] text-zinc-950 outline-none placeholder:text-zinc-400 focus:border-zinc-950 focus:ring-2 focus:ring-zinc-950/10"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex min-h-12 items-center rounded-full bg-zinc-950 px-5 text-sm font-semibold text-white hover:bg-zinc-800"
                 >
-                  Browse venues
-                </Link>
-              </div>
+                  Search
+                </button>
+              </form>
             </div>
           )}
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }
+
+const CLAIM_PERKS = [
+  {
+    icon: Tv,
+    title: "Show fans what you're screening",
+    body: "Your fixtures appear on every match page fans search for.",
+  },
+  {
+    icon: Tag,
+    title: "Promote your specials",
+    body: "Add match-day deals and a Reserve button that goes straight to WhatsApp.",
+  },
+  {
+    icon: BadgeCheck,
+    title: "Free, and verified",
+    body: "Claimed venues get a Verified badge. No fees, no contracts.",
+  },
+];

@@ -7,7 +7,10 @@ import {
 } from "@/lib/intent/watch-fixture-card";
 import { NAV_CITIES } from "@/lib/navigation/primary-nav";
 import { fixtureWatchHref } from "@/lib/sports/events-path";
-import { sortUpcomingFixtures, type UpcomingFixture } from "@/lib/sports/events-feed";
+import {
+  sortUpcomingFixtures,
+  type UpcomingFixture,
+} from "@/lib/sports/events-feed";
 import type { FeaturedHomeVenue } from "@/lib/venues/featured-home";
 import { Search } from "lucide-react";
 import Image from "next/image";
@@ -37,7 +40,11 @@ const PLAY_TILES = [
   { label: "Padel", sport: "padel", className: "bg-sky-50 text-sky-950" },
   { label: "Golf", sport: "golf", className: "bg-emerald-50 text-emerald-950" },
   { label: "Tennis", sport: "tennis", className: "bg-amber-50 text-amber-950" },
-  { label: "Squash", sport: "squash", className: "bg-violet-50 text-violet-950" },
+  {
+    label: "Squash",
+    sport: "squash",
+    className: "bg-violet-50 text-violet-950",
+  },
 ] as const;
 
 export type HomeGuideCard = {
@@ -70,7 +77,15 @@ function fixtureFace(fixture: UpcomingFixture) {
   });
 }
 
-function TeamDot({ side, role, size }: { side: WatchFixtureSide; role: "home" | "away"; size: string }) {
+function TeamDot({
+  side,
+  role,
+  size,
+}: {
+  side: WatchFixtureSide;
+  role: "home" | "away";
+  size: string;
+}) {
   return (
     <span
       aria-hidden
@@ -96,8 +111,13 @@ function SectionHeading({
 }) {
   return (
     <div className="flex items-baseline justify-between gap-4">
-      <h2 className="font-display text-2xl text-zinc-950 sm:text-3xl">{title}</h2>
-      <Link href={href} className="shrink-0 text-sm font-semibold text-emerald-800 hover:text-emerald-950">
+      <h2 className="font-display text-2xl text-zinc-950 sm:text-3xl">
+        {title}
+      </h2>
+      <Link
+        href={href}
+        className="shrink-0 text-sm font-semibold text-emerald-800 hover:text-emerald-950"
+      >
         {linkLabel}
       </Link>
     </div>
@@ -117,7 +137,13 @@ function Chip({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-function BrowseRow({ label, children }: { label: string; children: ReactNode }) {
+function BrowseRow({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) {
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
       <p className="w-32 shrink-0 text-xs font-semibold tracking-[0.06em] text-zinc-500 uppercase">
@@ -192,12 +218,14 @@ function HomeHero() {
   );
 }
 
-function FeaturedMatch({ fixture }: { fixture: UpcomingFixture }) {
+export function FeaturedMatch({ fixture }: { fixture: UpcomingFixture }) {
   const face = fixtureFace(fixture);
   const when = dateLabel(fixture.startsAt);
   const time = face.centre.kind === "kickoff" ? face.centre.label : null;
   const count = fixture.venues.length;
-  const meta = [fixture.competition, fixture.broadcastInfo].filter(Boolean).join(" · ");
+  const meta = [fixture.competition, fixture.broadcastInfo]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <Link
       href={fixtureWatchHref(fixture)}
@@ -223,39 +251,61 @@ function FeaturedMatch({ fixture }: { fixture: UpcomingFixture }) {
       {face.home && face.away ? (
         <span className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 text-center">
           <span className="flex flex-col items-center gap-3">
-            <TeamDot side={face.home} role="home" size="h-14 w-14 sm:h-20 sm:w-20" />
-            <span className="text-base font-bold sm:text-xl">{face.home.name}</span>
+            <TeamDot
+              side={face.home}
+              role="home"
+              size="h-14 w-14 sm:h-20 sm:w-20"
+            />
+            <span className="text-base font-bold sm:text-xl">
+              {face.home.name}
+            </span>
           </span>
           <span className="flex flex-col gap-1">
             <span className="font-display text-3xl font-extrabold tabular-nums sm:text-5xl">
               {time ?? "TBC"}
             </span>
-            {when ? <span className="text-sm text-zinc-300">{when}</span> : null}
+            {when ? (
+              <span className="text-sm text-zinc-300">{when}</span>
+            ) : null}
           </span>
           <span className="flex flex-col items-center gap-3">
-            <TeamDot side={face.away} role="away" size="h-14 w-14 sm:h-20 sm:w-20" />
-            <span className="text-base font-bold sm:text-xl">{face.away.name}</span>
+            <TeamDot
+              side={face.away}
+              role="away"
+              size="h-14 w-14 sm:h-20 sm:w-20"
+            />
+            <span className="text-base font-bold sm:text-xl">
+              {face.away.name}
+            </span>
           </span>
         </span>
       ) : (
         <span className="flex flex-col gap-2">
-          <span className="font-display text-3xl font-extrabold sm:text-4xl">{fixture.title}</span>
-          <span className="text-zinc-300">{[when, time].filter(Boolean).join(" · ")}</span>
+          <span className="font-display text-3xl font-extrabold sm:text-4xl">
+            {fixture.title}
+          </span>
+          <span className="text-zinc-300">
+            {[when, time].filter(Boolean).join(" · ")}
+          </span>
         </span>
       )}
       <span className="inline-flex min-h-12 items-center self-center rounded-xl bg-[var(--color-brand)] px-6 font-bold text-[#0b0f0c]">
-        {count > 0 ? `See ${count} bar${count === 1 ? "" : "s"} showing it` : "Find where to watch"}
+        {count > 0
+          ? `See ${count} bar${count === 1 ? "" : "s"} showing it`
+          : "Find where to watch"}
       </span>
     </Link>
   );
 }
 
-function ComingUpRow({ fixture }: { fixture: UpcomingFixture }) {
+export function ComingUpRow({ fixture }: { fixture: UpcomingFixture }) {
   const face = fixtureFace(fixture);
   const when = dateLabel(fixture.startsAt);
   const time = face.centre.kind === "kickoff" ? face.centre.label : null;
   const count = fixture.venues.length;
-  const meta = [fixture.competition, fixture.broadcastInfo].filter(Boolean).join(" · ");
+  const meta = [fixture.competition, fixture.broadcastInfo]
+    .filter(Boolean)
+    .join(" · ");
   return (
     <li className="border-b border-zinc-100">
       <Link
@@ -268,13 +318,19 @@ function ComingUpRow({ fixture }: { fixture: UpcomingFixture }) {
         </span>
         <span className="flex min-w-0 flex-col">
           <span className="truncate font-semibold">
-            {face.home && face.away ? `${face.home.name} vs ${face.away.name}` : fixture.title}
+            {face.home && face.away
+              ? `${face.home.name} vs ${face.away.name}`
+              : fixture.title}
           </span>
-          {meta ? <span className="truncate text-sm text-zinc-500">{meta}</span> : null}
+          {meta ? (
+            <span className="truncate text-sm text-zinc-500">{meta}</span>
+          ) : null}
         </span>
         <span
           className={`rounded-full px-3 py-1 text-xs font-semibold ${
-            count > 0 ? "bg-emerald-50 text-emerald-800" : "bg-zinc-100 text-zinc-700"
+            count > 0
+              ? "bg-emerald-50 text-emerald-800"
+              : "bg-zinc-100 text-zinc-700"
           }`}
         >
           {venueCountLabel(count)}
@@ -295,7 +351,9 @@ export function HomeLanding({
 }) {
   const sorted = sortUpcomingFixtures(fixtures);
   const featured = sorted.find((item) => item.featured) ?? sorted[0] ?? null;
-  const comingUp = sorted.filter((item) => item !== featured).slice(0, COMING_UP_LIMIT);
+  const comingUp = sorted
+    .filter((item) => item !== featured)
+    .slice(0, COMING_UP_LIMIT);
 
   return (
     <div className="min-h-screen bg-white text-zinc-950">
@@ -330,7 +388,11 @@ export function HomeLanding({
           <section className="flex flex-wrap gap-6">
             <FeaturedMatch fixture={featured} />
             <div className="flex min-w-0 flex-[2_1_20rem] flex-col">
-              <SectionHeading title="Coming up" href="/events" linkLabel="All matches" />
+              <SectionHeading
+                title="Coming up"
+                href="/events"
+                linkLabel="All matches"
+              />
               {comingUp.length > 0 ? (
                 <ul className="mt-2 border-t border-zinc-200">
                   {comingUp.map((fixture) => (
@@ -340,7 +402,10 @@ export function HomeLanding({
               ) : (
                 <p className="mt-4 text-sm text-zinc-600">
                   More fixtures are added every week.{" "}
-                  <Link href="/watch" className="font-semibold text-emerald-800">
+                  <Link
+                    href="/watch"
+                    className="font-semibold text-emerald-800"
+                  >
                     Browse watch venues
                   </Link>
                 </p>
@@ -351,7 +416,11 @@ export function HomeLanding({
 
         {venues.length > 0 ? (
           <section className="flex flex-col gap-5">
-            <SectionHeading title="Featured venues" href="/venues" linkLabel="All venues" />
+            <SectionHeading
+              title="Featured venues"
+              href="/venues"
+              linkLabel="All venues"
+            />
             <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               {venues.slice(0, 8).map((venue) => (
                 <li key={venue.slug} className="flex min-w-0">
@@ -363,7 +432,11 @@ export function HomeLanding({
         ) : null}
 
         <section className="flex flex-col gap-5">
-          <SectionHeading title="Places to play" href="/venues?intent=play" linkLabel="Find a venue" />
+          <SectionHeading
+            title="Places to play"
+            href="/venues?intent=play"
+            linkLabel="Find a venue"
+          />
           <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {PLAY_TILES.map((tile) => (
               <li key={tile.sport}>
@@ -371,7 +444,9 @@ export function HomeLanding({
                   href={`/venues?sport=${tile.sport}`}
                   className={`flex min-h-32 flex-col justify-between rounded-2xl p-5 transition-transform hover:-translate-y-0.5 ${tile.className}`}
                 >
-                  <span className="font-display text-2xl font-extrabold">{tile.label}</span>
+                  <span className="font-display text-2xl font-extrabold">
+                    {tile.label}
+                  </span>
                   <span className="text-sm font-semibold">Find a venue</span>
                 </Link>
               </li>
@@ -381,11 +456,18 @@ export function HomeLanding({
 
         {guides.length > 0 ? (
           <section className="flex flex-col gap-5">
-            <SectionHeading title="Local guides" href="/guides" linkLabel="All guides" />
+            <SectionHeading
+              title="Local guides"
+              href="/guides"
+              linkLabel="All guides"
+            />
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {guides.slice(0, 6).map((guide) => (
                 <li key={guide.id}>
-                  <Link href={guide.href} className="group flex flex-col gap-3 text-zinc-950">
+                  <Link
+                    href={guide.href}
+                    className="group flex flex-col gap-3 text-zinc-950"
+                  >
                     <span className="relative block aspect-[16/9] overflow-hidden rounded-2xl bg-zinc-100">
                       {guide.imageUrl ? (
                         <Image
@@ -398,9 +480,13 @@ export function HomeLanding({
                       ) : null}
                     </span>
                     {guide.label ? (
-                      <span className="text-sm font-semibold text-emerald-800">{guide.label}</span>
+                      <span className="text-sm font-semibold text-emerald-800">
+                        {guide.label}
+                      </span>
                     ) : null}
-                    <span className="text-lg leading-snug font-bold">{guide.title}</span>
+                    <span className="text-lg leading-snug font-bold">
+                      {guide.title}
+                    </span>
                   </Link>
                 </li>
               ))}

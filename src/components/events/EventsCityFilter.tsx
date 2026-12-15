@@ -8,8 +8,8 @@ import Link from "next/link";
 function chipClass(active: boolean): string {
   return `inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
     active
-      ? "bg-white/12 text-white"
-      : "border border-white/10 text-zinc-400 hover:border-white/16 hover:text-white"
+      ? "bg-zinc-950 text-white"
+      : "border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-950 hover:text-zinc-950"
   }`;
 }
 

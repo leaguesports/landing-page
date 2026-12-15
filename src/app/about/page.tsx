@@ -1,3 +1,5 @@
+import { ChevronRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -10,17 +12,28 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white text-zinc-950">
-      <section className="relative overflow-hidden border-b border-zinc-100">
-        <div className="absolute inset-0 bg-linear-to-br from-emerald-50 via-white to-white" />
-
-        <div className="relative mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
+      <section className="relative isolate overflow-hidden bg-[#0c0f0c] text-white">
+        <Image
+          src="/images/home-hero.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="-z-20 object-cover"
+        />
+        <span
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,12,9,0.5)_0%,rgba(8,12,9,0.85)_100%)]"
+        />
+        <div className="mx-auto max-w-3xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-brand)]">
             Our story
           </p>
-          <h1 className="font-display text-5xl tracking-wide text-zinc-950 sm:text-6xl">
-            Built by a fan, <span className="text-emerald-700">for fans</span>
+          <h1 className="font-display text-5xl leading-[1.05] text-white sm:text-7xl">
+            Built by a fan,{" "}
+            <span className="text-[var(--color-brand)]">for fans</span>
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-zinc-600">
+          <p className="mt-6 text-lg leading-relaxed text-zinc-200 sm:text-xl">
             LeagueSports started from a simple frustration I kept running into
             as someone who just wanted to watch and play sport in the right
             place, at the right time.
@@ -31,7 +44,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="space-y-12 text-base leading-relaxed text-zinc-700 sm:text-lg">
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
+            <h2 className="mb-3 font-display text-2xl text-zinc-950 sm:text-3xl">
               Germany
             </h2>
             <p>
@@ -45,7 +58,7 @@ export default function AboutPage() {
           </div>
 
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
+            <h2 className="mb-3 font-display text-2xl text-zinc-950 sm:text-3xl">
               The idea
             </h2>
             <p>
@@ -59,7 +72,7 @@ export default function AboutPage() {
           </div>
 
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
+            <h2 className="mb-3 font-display text-2xl text-zinc-950 sm:text-3xl">
               South Africa
             </h2>
             <p>
@@ -75,32 +88,38 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="mt-14 rounded-3xl border border-zinc-200 bg-white p-8 sm:p-10">
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
-            Explore the platform
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/watch"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-sky-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-sky-400"
-            >
-              Watch
-            </Link>
-            <Link
-              href="/play"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-300"
-            >
-              Play
-            </Link>
-            <Link
-              href="/venues"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-200 px-5 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-800 hover:text-white"
-            >
-              Venues
-            </Link>
-          </div>
+        <div className="mt-16 border-t border-zinc-200 pt-10">
+          <h2 className="font-display text-3xl text-zinc-950">
+            Start exploring
+          </h2>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+            {ABOUT_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="group flex h-full flex-col justify-between gap-6 rounded-2xl bg-[#0c0f0c] p-5 text-white transition-colors hover:bg-[#17201a]"
+                >
+                  <span className="font-display text-2xl">{item.title}</span>
+                  <span className="inline-flex items-center gap-1 text-sm text-zinc-300 group-hover:text-[var(--color-brand)]">
+                    {item.body}
+                    <ChevronRight className="h-4 w-4" aria-hidden />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </div>
   );
 }
+
+const ABOUT_LINKS = [
+  { href: "/watch", title: "Watch", body: "Bars showing the game" },
+  {
+    href: "/venues?intent=play",
+    title: "Play",
+    body: "Courts, clubs and tracks",
+  },
+  { href: "/guides", title: "Guides", body: "Local tips by city" },
+];

@@ -1,6 +1,8 @@
 "use client";
 
-import { BrandMark } from "@/components/BrandMark";
+import { Wordmark } from "@/components/Wordmark";
+import { Check } from "lucide-react";
+import Image from "next/image";
 import { getGoogleSignInUrl } from "@/lib/api-client";
 import { isApiConfigured } from "@/lib/api-origin";
 import { stashAuthReturnTo } from "@/lib/auth-return-to";
@@ -75,103 +77,124 @@ function LoginForm() {
   }
 
   return (
-    <div className="relative w-full max-w-md">
-      <div className="pointer-events-none absolute -inset-px rounded-[1.75rem] bg-linear-to-br from-emerald-300/40 via-white to-sky-300/30 opacity-80 blur-[1px]" />
-      <div className="relative overflow-hidden rounded-3xl border border-zinc-200 bg-white/95 p-8 shadow-[0_24px_80px_rgba(9,9,11,0.12)] backdrop-blur-md sm:p-10">
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-emerald-300/50 to-transparent" />
+    <div className="w-full max-w-sm">
+      <Link
+        href="/"
+        aria-label="LeagueSports home"
+        className="text-2xl text-zinc-950 lg:hidden"
+      >
+        <Wordmark />
+      </Link>
+      <h1 className="mt-8 font-display text-4xl text-zinc-950 lg:mt-0">
+        Log in
+      </h1>
+      <p className="mt-2 text-base leading-relaxed text-zinc-600">
+        Follow venues and fixtures and get a heads-up when your match is on
+        nearby.
+      </p>
 
-        <div className="animate-rise text-center">
-          <BrandMark
-            className="mx-auto h-16 w-16 sm:h-20 sm:w-20"
-            size={80}
-            priority
-          />
-          <p className="mt-4 font-display text-[clamp(2.5rem,10vw,3.25rem)] leading-none tracking-wide text-zinc-950">
-            LEAGUE
-            <span className="text-emerald-700">SPORTS</span>
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-600">
-            Watch, play, and track sport in South Africa.
-          </p>
-        </div>
+      <button
+        type="button"
+        onClick={handleGoogleLogin}
+        disabled={!signInUrl || busy}
+        className="mt-8 flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-zinc-300 bg-white px-4 text-[15px] font-semibold text-zinc-950 shadow-sm transition-colors hover:border-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950/20 disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <GoogleMark className="h-5 w-5 shrink-0" />
+        {busy ? "Redirecting…" : "Continue with Google"}
+      </button>
 
-        <div className="animate-rise-delay mt-10 space-y-4">
-          <h1 className="text-center text-xl font-semibold tracking-tight text-zinc-950">
-            Log in to continue
-          </h1>
-          <p className="text-center text-sm leading-relaxed text-zinc-500">
-            Follow venues and fixtures, lock scorecards, and keep your athlete
-            hub in sync.
-          </p>
-        </div>
+      {!apiReady && (
+        <p className="mt-4 text-xs leading-relaxed text-zinc-500">
+          Sign in is unavailable. Set{" "}
+          <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-zinc-700">
+            API_ORIGIN
+          </code>{" "}
+          or{" "}
+          <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-zinc-700">
+            NEXT_PUBLIC_API_URL
+          </code>{" "}
+          to the Railway API origin.
+        </p>
+      )}
 
-        <div className="animate-rise-delay-2 mt-8 space-y-4">
-          <button
-            type="button"
-            onClick={handleGoogleLogin}
-            disabled={!signInUrl || busy}
-            className="group flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-zinc-200 bg-zinc-950 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
-          >
-            <GoogleMark className="h-5 w-5 shrink-0 transition-transform group-hover:scale-105" />
-            {busy ? "Redirecting…" : "Continue with Google"}
-          </button>
-
-          {!apiReady && (
-            <p className="text-center text-xs leading-relaxed text-zinc-500">
-              Sign in is unavailable. Set{" "}
-              <code className="rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 text-zinc-600">
-                API_ORIGIN
-              </code>{" "}
-              or{" "}
-              <code className="rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 text-zinc-600">
-                NEXT_PUBLIC_API_URL
-              </code>{" "}
-              to the Railway API origin.
-            </p>
-          )}
-
-          <p className="text-center text-xs leading-relaxed text-zinc-500">
-            By continuing you agree to our{" "}
-            <Link
-              href="/terms"
-              className="text-zinc-600 underline-offset-2 hover:text-zinc-950 hover:underline"
-            >
-              Terms
-            </Link>{" "}
-            and{" "}
-            <Link
-              href="/privacy"
-              className="text-zinc-600 underline-offset-2 hover:text-zinc-950 hover:underline"
-            >
-              Privacy Policy
-            </Link>
-            .
-          </p>
-        </div>
-      </div>
+      <p className="mt-6 text-xs leading-relaxed text-zinc-500">
+        By continuing you agree to our{" "}
+        <Link
+          href="/terms"
+          className="font-medium text-zinc-700 underline underline-offset-2 hover:text-zinc-950"
+        >
+          Terms
+        </Link>{" "}
+        and{" "}
+        <Link
+          href="/privacy"
+          className="font-medium text-zinc-700 underline underline-offset-2 hover:text-zinc-950"
+        >
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </div>
   );
 }
 
+const LOGIN_PERKS = [
+  "Know which bars are showing your match",
+  "Save the venues you go to",
+  "Get a heads-up before kick-off",
+];
+
 function LoginFallback() {
   return (
-    <div className="h-80 w-full max-w-md animate-pulse rounded-3xl border border-zinc-200 bg-zinc-100" />
+    <div className="h-72 w-full max-w-sm animate-pulse rounded-2xl bg-zinc-100" />
   );
 }
 
 export default function LoginPage() {
   return (
-    <div className="relative isolate flex min-h-[calc(100vh-8rem)] items-center justify-center overflow-hidden bg-white px-4 py-14 sm:px-6 lg:px-8">
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-[8%] top-10 h-72 w-72 rounded-full bg-emerald-300/30 blur-3xl animate-pulse-glow" />
-        <div className="absolute bottom-8 right-[10%] h-80 w-80 rounded-full bg-sky-300/25 blur-3xl animate-float" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#09090b0a_1px,transparent_1px),linear-gradient(to_bottom,#09090b0a_1px,transparent_1px)] bg-size-[4rem_4rem] animate-mesh opacity-70" />
-        <div className="absolute inset-0 bg-linear-to-b from-white/30 via-white/60 to-white" />
+    <div className="grid min-h-[calc(100vh-4rem)] bg-white lg:grid-cols-2">
+      <aside className="relative isolate hidden overflow-hidden bg-[#0c0f0c] p-12 text-white lg:flex lg:flex-col lg:justify-between">
+        <Image
+          src="/images/home-hero.jpg"
+          alt=""
+          fill
+          priority
+          sizes="50vw"
+          className="-z-20 object-cover"
+        />
+        <span
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,12,9,0.45)_0%,rgba(8,12,9,0.85)_100%)]"
+        />
+        <Link
+          href="/"
+          aria-label="LeagueSports home"
+          className="text-3xl text-white"
+        >
+          <Wordmark />
+        </Link>
+        <div>
+          <p className="max-w-md font-display text-5xl leading-[1.05]">
+            Your matchday, sorted.
+          </p>
+          <ul className="mt-8 space-y-3 text-lg text-zinc-200">
+            {LOGIN_PERKS.map((perk) => (
+              <li key={perk} className="flex items-center gap-3">
+                <Check
+                  className="h-5 w-5 shrink-0 text-[var(--color-brand)]"
+                  aria-hidden
+                />
+                {perk}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+      <div className="flex items-center justify-center px-6 py-14 sm:px-10">
+        <Suspense fallback={<LoginFallback />}>
+          <LoginForm />
+        </Suspense>
       </div>
-
-      <Suspense fallback={<LoginFallback />}>
-        <LoginForm />
-      </Suspense>
     </div>
   );
 }
