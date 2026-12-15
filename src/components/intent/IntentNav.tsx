@@ -13,10 +13,7 @@ export function IntentNav({
   activityName,
   locationTitle,
 }: IntentNavProps) {
-  const accent =
-    intent === "watch"
-      ? "bg-sky-500 hover:bg-sky-400"
-      : "bg-emerald-500 hover:bg-emerald-400";
+  const accent = "bg-zinc-950 hover:bg-zinc-800";
 
   return (
     <nav className="sticky top-16 z-40 border-b border-zinc-200 bg-white/80 backdrop-blur-xl">

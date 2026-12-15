@@ -1,8 +1,9 @@
 import { selectCtaMatrix, type CtaMatrix } from "@/lib/conversion/cta-matrix";
 import { IntentBrowseGrid } from "@/components/intent/IntentBrowseGrid";
 import { IntentFaqSection } from "@/components/intent/IntentFaqSection";
+import { venuePhotoUrl } from "@/lib/venues/photo";
+import { FinderLanding } from "@/app/venues/_components/FinderLanding";
 import { IntentHero } from "@/components/intent/IntentHero";
-import { IntentHighlights } from "@/components/intent/IntentHighlights";
 import { IntentHub } from "@/components/intent/IntentHub";
 import { IntentNav } from "@/components/intent/IntentNav";
 import { IntentVenuesSection } from "@/components/intent/IntentVenuesSection";
@@ -26,8 +27,6 @@ import {
   getVenuesByLocationAndActivityWithFallback,
   getWatchVenuesInLocation,
   listLocationsForActivity,
-  listPlaySports,
-  listWatchActivities,
   listWatchSportsInLocation,
   resolveActivityFromCms,
   type IntentLocation,
@@ -156,11 +155,8 @@ function watchWeekendCards(input: {
   });
 }
 
-function watchHubPhoto(venue: VenueDetail): string | null {
-  const image = venue.hero_image;
-  if (!image || typeof image !== "object") return null;
-  if (!(image as { asset?: unknown }).asset) return null;
-  return sanityImageUrl(image, { width: 112, height: 112 }) ?? null;
+function watchHubPhoto(venue: VenueDetail): string {
+  return venuePhotoUrl(venue, { width: 800, height: 600 });
 }
 
 function toWatchHubVenue(venue: VenueDetail): WatchHubVenueInput {
@@ -594,10 +590,6 @@ export async function IntentSeoPage({
   if (resolved.kind === "not-found") notFound();
 
   if (resolved.kind === "landing") {
-    const choices =
-      intent === "watch" ? await listWatchActivities() : await listPlaySports();
-    const sports = choices.filter((item) => item.kind === "sport");
-    const series = choices.filter((item) => item.kind === "series");
     const title = intentLandingTitle(intent);
     const description = intentLandingDescription(intent);
     const jsonLd = buildIntentJsonLd({
@@ -613,41 +605,7 @@ export async function IntentSeoPage({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <IntentNav intent={intent} />
-        <IntentHub intent={intent} />
-        <IntentBrowseGrid
-          intent={intent}
-          eyebrow={intent === "watch" ? "Sports" : "Sports"}
-          title="Choose a sport"
-          description={
-            intent === "watch"
-              ? "Open a sport to see suburbs with screening venues."
-              : "Open a sport to see suburbs with courts and clubs."
-          }
-          items={sports.map((item) => ({
-            id: item.id,
-            slug: item.slug,
-            name: item.name,
-            subtitle:
-              intent === "watch" ? `Watch ${item.name}` : `Play ${item.name}`,
-          }))}
-          emptyMessage={`No ${intent} sports listed yet.`}
-        />
-        {intent === "watch" && series.length > 0 ? (
-          <IntentBrowseGrid
-            intent={intent}
-            eyebrow="Series"
-            title="Series & championships"
-            description="Select a series to see venues showing those broadcasts."
-            items={series.map((item) => ({
-              id: item.id,
-              slug: item.slug,
-              name: item.name,
-              subtitle: `Watch ${item.name}`,
-            }))}
-            emptyMessage="No series listed yet."
-          />
-        ) : null}
+        <FinderLanding intent={intent} />
       </div>
     );
   }
@@ -872,11 +830,6 @@ export async function IntentSeoPage({
             amenityStats={enrichment.amenityStats}
             matrix={matrix}
             sourcePage={intentPath(intent, activity.slug, location.slug)}
-          />
-          <IntentHighlights
-            intent={intent}
-            amenityStats={enrichment.amenityStats}
-            verifiedCount={enrichment.verifiedCount}
           />
           <IntentVenuesSection
             intent={intent}

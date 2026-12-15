@@ -29,12 +29,9 @@ export function IntentHero({
   locationSlug,
   sourcePage,
 }: IntentHeroProps) {
-  const accent = intent === "watch" ? "text-sky-700" : "text-emerald-700";
-  const wash =
-    intent === "watch"
-      ? "from-sky-50 via-white to-white"
-      : "from-emerald-50 via-white to-white";
-  const glow = intent === "watch" ? "bg-sky-200/40" : "bg-emerald-50";
+  const accent = "text-emerald-800";
+  const wash = "from-zinc-50 via-zinc-50 to-white";
+  const glow = "bg-transparent";
   const verb = intent === "watch" ? "Watch" : "Play";
 
   return (
@@ -76,11 +73,7 @@ export function IntentHero({
             ).map((stat) => (
               <li
                 key={stat.key}
-                className={`inline-flex rounded-full border px-3 py-1.5 text-xs font-medium ${
-                  intent === "watch"
-                    ? "border-sky-200 bg-sky-50 text-sky-900"
-                    : "border-emerald-200 bg-emerald-50 text-emerald-900"
-                }`}
+                className={`inline-flex rounded-full border px-3 py-1.5 text-xs font-medium ${"border-zinc-200 bg-white text-zinc-800"}`}
               >
                 {intent === "watch"
                   ? stat.key === "screens"

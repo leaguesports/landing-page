@@ -61,7 +61,7 @@ export function IntentVenuesSection({
   locationSlug,
   sourcePage,
 }: IntentVenuesSectionProps) {
-  const accent = intent === "watch" ? "text-sky-700" : "text-emerald-700";
+  const accent = "text-emerald-800";
   const fallbackSuburb = suburbTitle ?? locationTitle;
   const fallbackCity = cityTitle ?? "this city";
   const verb = intent === "watch" ? "Watch" : "Play";
@@ -94,11 +94,7 @@ export function IntentVenuesSection({
 
         {usedCityFallback && venues.length > 0 ? (
           <div
-            className={`mb-6 rounded-2xl border px-4 py-3.5 sm:px-5 ${
-              intent === "watch"
-                ? "border-sky-200 bg-sky-50"
-                : "border-emerald-200 bg-emerald-50"
-            }`}
+            className={`mb-6 rounded-2xl border px-4 py-3.5 sm:px-5 ${"border-zinc-200 bg-zinc-50"}`}
           >
             <p className="text-sm leading-relaxed text-zinc-800">
               No venues found directly in{" "}
@@ -217,7 +213,7 @@ export function IntentVenuesSection({
                 <li key={guide.href}>
                   <Link
                     href={guide.href}
-                    className="text-sm font-medium text-sky-800 hover:text-zinc-950"
+                    className="text-sm font-medium text-emerald-800 hover:text-zinc-950"
                   >
                     {guide.label}
                   </Link>

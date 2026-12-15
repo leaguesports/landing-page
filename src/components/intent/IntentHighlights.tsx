@@ -21,7 +21,7 @@ export function IntentHighlights({
     return null;
   }
 
-  const accent = intent === "watch" ? "text-sky-700" : "text-emerald-700";
+  const accent = "text-emerald-800";
 
   return (
     <section className="border-t border-zinc-100 px-4 py-10 sm:px-6 sm:py-12 lg:px-8">

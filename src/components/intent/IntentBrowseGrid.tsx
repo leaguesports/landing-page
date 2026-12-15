@@ -28,9 +28,8 @@ export function IntentBrowseGrid({
   items,
   emptyMessage,
 }: IntentBrowseGridProps) {
-  const accent = intent === "watch" ? "text-sky-700" : "text-emerald-700";
-  const hoverBorder =
-    intent === "watch" ? "hover:border-sky-400" : "hover:border-emerald-400";
+  const accent = "text-emerald-800";
+  const hoverBorder = "hover:border-zinc-950";
 
   return (
     <section

@@ -25,7 +25,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 
-const chipOn = "border-transparent bg-emerald-400 font-semibold text-zinc-950";
+const chipOn = "border-zinc-950 bg-zinc-950 font-semibold text-white";
 const chipOff =
   "border-zinc-200 bg-zinc-50 text-zinc-800 hover:border-zinc-400 hover:text-zinc-950";
 
@@ -184,12 +184,15 @@ export function WatchCityExperience({
 
   return (
     <div data-watch-hub={mode}>
-      <header className="border-b border-zinc-100 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <header className="border-b border-zinc-100 bg-linear-to-br from-zinc-50 via-zinc-50 to-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
-          <h1 className="font-display max-w-4xl text-4xl tracking-wide text-zinc-950 sm:text-5xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">
+            Watch · {cityTitle}
+          </p>
+          <h1 className="font-display max-w-4xl text-4xl tracking-wide text-zinc-950 sm:text-5xl lg:text-6xl">
             {heading}
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-600">
             {promise}
           </p>
           <p
@@ -519,7 +522,7 @@ export function WatchCityExperience({
           ) : null}
 
           {visible.length > 0 ? (
-            <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
               {visible.map(({ card, distanceKm: km }) => (
                 <VenueListCard
                   key={card.slug}

@@ -1,7 +1,7 @@
 import { ConversionCtaLink } from "@/components/conversion/CtaPair";
 import type { PageType } from "@/lib/analytics/track";
 import type { CtaMatrix } from "@/lib/conversion/cta-matrix";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, MapPin } from "lucide-react";
 import Image from "next/image";
 
 /**
@@ -65,73 +65,93 @@ export function VenueListCard({
   if (variant === "watch-hub") {
     const line = placeLine?.trim() || suburb.trim();
     const cueLine = cues.filter(Boolean).slice(0, 4).join(" · ");
+    const photo = photoSrc?.trim() ?? "";
     return (
       <article
-        className={`rounded-2xl border bg-white p-4 transition-colors hover:border-zinc-400 ${
-          quietSelected ? "border-emerald-500" : "border-zinc-200"
-        }`}
+        className="group relative flex flex-col"
         data-venue-list-card="watch-hub"
         data-watch-venue-card={slug ?? ""}
         data-watch-venue-selected={quietSelected ? "" : undefined}
         data-suburb={suburb}
       >
-        <div className="flex items-start gap-3">
-          <VenueListMark initial={initial} src={photoSrc} />
-          <div className="min-w-0 flex-1">
-            <h3 className="text-base leading-snug font-semibold text-zinc-950 sm:text-lg">
-              {name}
-            </h3>
-            {line ? (
-              <p className="mt-0.5 text-xs leading-relaxed text-zinc-600">
-                {line}
-              </p>
-            ) : null}
-            {showing ? (
-              <p className="mt-1.5">
-                <span className="inline-block max-w-full truncate rounded-md bg-sky-50 px-2 py-0.5 text-[11px] font-medium text-sky-900">
-                  {showing}
-                </span>
-              </p>
-            ) : null}
-            {cueLine ? (
-              <p className="mt-1.5 text-xs text-zinc-600">{cueLine}</p>
-            ) : null}
-            {hook ? (
-              <p className="mt-1.5 text-sm leading-snug text-zinc-700">
-                {hook}
-              </p>
-            ) : null}
-            {!showing && !cueLine && !hook && meta ? (
-              <p className="mt-1 truncate text-xs leading-relaxed text-zinc-600">
-                {meta}
-              </p>
-            ) : null}
-            {slug ? (
-              <div
-                className="mt-3"
-                data-cta-slot="inline"
-                data-cta-id="open_venue"
-                data-page-type={pageType}
-              >
-                <ConversionCtaLink
-                  cta={{
-                    id: "open_venue",
-                    label: "Open venue →",
-                    href: `/venues/${slug}`,
-                  }}
-                  matrix={matrix}
-                  slot="inline"
-                  tone="watch"
-                  variant="primary"
-                  sport={sport}
-                  city={city}
-                  slug={pageSlug}
-                  className="inline-flex min-h-10 items-center justify-center rounded-full border border-zinc-300 px-4 text-sm font-semibold text-zinc-950 transition-colors hover:border-zinc-950 hover:bg-zinc-950 hover:text-white"
-                />
-              </div>
-            ) : null}
-          </div>
+        <div
+          className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-100 ${
+            quietSelected ? "ring-2 ring-emerald-500 ring-offset-2" : ""
+          }`}
+        >
+          {photo.startsWith("https://") ? (
+            <Image
+              src={photo}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          ) : photo ? (
+            // Same-origin SVG placeholder; next/image does not optimise SVG.
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={photo}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : (
+            <span
+              aria-hidden
+              className="absolute inset-0 flex items-center justify-center font-display text-5xl text-zinc-300"
+            >
+              {initial}
+            </span>
+          )}
+          {showing ? (
+            <span className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-zinc-950 shadow-sm">
+              {showing}
+            </span>
+          ) : null}
         </div>
+        <div className="pt-3">
+          <h3 className="text-base leading-snug font-semibold text-zinc-950 group-hover:underline sm:text-lg">
+            {name}
+          </h3>
+          {line ? (
+            <p className="mt-1 flex items-center gap-1 text-sm text-zinc-500">
+              <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              <span className="truncate">{line}</span>
+            </p>
+          ) : null}
+          {hook ? (
+            <p className="mt-1 line-clamp-2 text-sm text-zinc-700">{hook}</p>
+          ) : null}
+          {cueLine ? (
+            <p className="mt-1 truncate text-xs text-zinc-500">{cueLine}</p>
+          ) : null}
+          {!cueLine && !hook && meta ? (
+            <p className="mt-1 truncate text-xs text-zinc-500">{meta}</p>
+          ) : null}
+        </div>
+        {slug ? (
+          <div
+            data-cta-slot="inline"
+            data-cta-id="open_venue"
+            data-page-type={pageType}
+          >
+            <ConversionCtaLink
+              cta={{
+                id: "open_venue",
+                label: `Open ${name}`,
+                href: `/venues/${slug}`,
+              }}
+              matrix={matrix}
+              slot="inline"
+              tone="watch"
+              variant="primary"
+              sport={sport}
+              city={city}
+              slug={pageSlug}
+              className="absolute inset-0 z-10 overflow-hidden rounded-2xl text-[0px] text-transparent focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950 focus-visible:ring-offset-2"
+            />
+          </div>
+        ) : null}
       </article>
     );
   }
