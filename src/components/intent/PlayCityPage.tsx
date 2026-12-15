@@ -2,7 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { VenueDirectoryCard } from "@/app/venues/_components/VenueDirectoryCard";
 import { IntentNav } from "@/components/intent/IntentNav";
-import { getPlayVenuesInLocation, type IntentLocation } from "@/lib/intent/data";
+import {
+  getPlayVenuesInLocation,
+  type IntentLocation,
+} from "@/lib/intent/data";
 import { intentPath } from "@/lib/intent/paths";
 import { dedupeVenuesBySlug } from "@/lib/venues/hub";
 import type { VenueDetail } from "@/services/venues";
@@ -10,26 +13,41 @@ import type { VenueDetail } from "@/services/venues";
 /** Show this many before asking people to pick a sport. */
 const PLAY_CITY_LIMIT = 48;
 
-function playCitySports(venues: VenueDetail[]): { slug: string; name: string; count: number }[] {
-  const counts = new Map<string, { slug: string; name: string; count: number }>();
+function playCitySports(
+  venues: VenueDetail[],
+): { slug: string; name: string; count: number }[] {
+  const counts = new Map<
+    string,
+    { slug: string; name: string; count: number }
+  >();
   for (const venue of venues) {
     for (const sport of venue.sports) {
       const slug = sport.slug?.trim();
       if (!slug) continue;
-      const row = counts.get(slug) ?? { slug, name: sport.name || slug, count: 0 };
+      const row = counts.get(slug) ?? {
+        slug,
+        name: sport.name || slug,
+        count: 0,
+      };
       row.count += 1;
       counts.set(slug, row);
     }
   }
-  return [...counts.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  return [...counts.values()].sort(
+    (a, b) => b.count - a.count || a.name.localeCompare(b.name),
+  );
 }
 
 export function playCityHeading(cityTitle: string): string {
   return `Places to play in ${cityTitle}`;
 }
 
-export async function playCityMetadata(location: IntentLocation): Promise<Metadata> {
-  const venues = dedupeVenuesBySlug(await getPlayVenuesInLocation(location.slug));
+export async function playCityMetadata(
+  location: IntentLocation,
+): Promise<Metadata> {
+  const venues = dedupeVenuesBySlug(
+    await getPlayVenuesInLocation(location.slug),
+  );
   const title = playCityHeading(location.title);
   const description = `${venues.length} courts, clubs, ranges and tracks in ${location.title}. Pick a sport to see every venue.`;
   const canonical = intentPath("play", location.slug);
@@ -37,14 +55,22 @@ export async function playCityMetadata(location: IntentLocation): Promise<Metada
     title,
     description,
     alternates: { canonical },
-    openGraph: { title, description, url: canonical, type: "website", locale: "en_ZA" },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      type: "website",
+      locale: "en_ZA",
+    },
     robots: { index: venues.length > 0, follow: true },
   };
 }
 
 /** `/play/{city}`: every place to play in a city, mirroring `/watch/{city}`. */
 export async function PlayCityPage({ location }: { location: IntentLocation }) {
-  const venues = dedupeVenuesBySlug(await getPlayVenuesInLocation(location.slug));
+  const venues = dedupeVenuesBySlug(
+    await getPlayVenuesInLocation(location.slug),
+  );
   const sports = playCitySports(venues);
   const shown = venues.slice(0, PLAY_CITY_LIMIT);
 
@@ -64,7 +90,10 @@ export async function PlayCityPage({ location }: { location: IntentLocation }) {
             Pick a sport to see courts, clubs and tracks for it.
           </p>
           {sports.length > 0 ? (
-            <ul className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" aria-label="Sports">
+            <ul
+              className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
+              aria-label="Sports"
+            >
               {sports.map((sport) => (
                 <li key={sport.slug} className="shrink-0">
                   <Link
@@ -89,20 +118,28 @@ export async function PlayCityPage({ location }: { location: IntentLocation }) {
             </h2>
             {venues.length > shown.length ? (
               <p className="text-sm text-zinc-600">
-                Showing {shown.length} of {venues.length}. Pick a sport above to see the rest.
+                Showing {shown.length} of {venues.length}. Pick a sport above to
+                see the rest.
               </p>
             ) : null}
           </div>
           {shown.length > 0 ? (
-            <div className="grid grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-x-5 gap-y-5 md:gap-y-8 md:grid-cols-2 lg:grid-cols-3">
               {shown.map((venue) => (
-                <VenueDirectoryCard key={venue._id} venue={venue} intent="play" />
+                <VenueDirectoryCard
+                  key={venue._id}
+                  venue={venue}
+                  intent="play"
+                />
               ))}
             </div>
           ) : (
             <div className="rounded-3xl border border-zinc-200 bg-white px-6 py-12 text-center text-sm text-zinc-600">
               No places to play listed in {location.title} yet.{" "}
-              <Link href={intentPath("play")} className="font-medium text-emerald-800 hover:text-zinc-950">
+              <Link
+                href={intentPath("play")}
+                className="font-medium text-emerald-800 hover:text-zinc-950"
+              >
                 Try another city
               </Link>
             </div>

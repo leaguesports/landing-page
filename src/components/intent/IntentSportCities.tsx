@@ -9,7 +9,9 @@ type CityGroup = {
 };
 
 /** Suburbs grouped under their city, biggest city first. */
-export function groupSuburbsByCity(locations: readonly IntentLocation[]): CityGroup[] {
+export function groupSuburbsByCity(
+  locations: readonly IntentLocation[],
+): CityGroup[] {
   const groups = new Map<string, CityGroup>();
   for (const location of locations) {
     const slug = location.parentSlug?.trim() || location.slug;
@@ -19,7 +21,8 @@ export function groupSuburbsByCity(locations: readonly IntentLocation[]): CityGr
     groups.set(slug, group);
   }
   return [...groups.values()].sort(
-    (a, b) => b.suburbs.length - a.suburbs.length || a.title.localeCompare(b.title),
+    (a, b) =>
+      b.suburbs.length - a.suburbs.length || a.title.localeCompare(b.title),
   );
 }
 
@@ -44,7 +47,10 @@ export function IntentSportCities({
   const verb = intent === "watch" ? "Watch" : "Play";
 
   return (
-    <section id="browse" className="scroll-mt-28 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <section
+      id="browse"
+      className="scroll-mt-28 px-4 py-10 sm:px-6 sm:py-14 lg:px-8"
+    >
       <div className="mx-auto max-w-7xl">
         <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-emerald-800 uppercase">
           Cities
@@ -79,7 +85,8 @@ export function IntentSportCities({
                 {city.suburbs.length > 0 ? (
                   <>
                     <p className="mt-1 text-sm text-zinc-500">
-                      {city.suburbs.length} {city.suburbs.length === 1 ? "area" : "areas"}
+                      {city.suburbs.length}{" "}
+                      {city.suburbs.length === 1 ? "area" : "areas"}
                     </p>
                     <ul className="mt-3 flex flex-wrap gap-1.5">
                       {city.suburbs.slice(0, SUBURB_PREVIEW).map((suburb) => (
@@ -111,7 +118,10 @@ export function IntentSportCities({
         ) : (
           <div className="mt-6 rounded-3xl border border-zinc-200 bg-white px-6 py-12 text-center text-sm text-zinc-600">
             No {intent} venues for {activityName} listed yet.{" "}
-            <Link href={intentPath(intent)} className="font-medium text-emerald-800">
+            <Link
+              href={intentPath(intent)}
+              className="font-medium text-emerald-800"
+            >
               Back to {verb}
             </Link>
           </div>

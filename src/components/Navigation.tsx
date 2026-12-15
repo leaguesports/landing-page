@@ -6,6 +6,7 @@ import {
   NavbarSearch,
   NavbarSearchFallback,
 } from "@/components/search/NavbarSearch";
+import { MobileSearchToggle } from "@/components/search/MobileSearchToggle";
 import { PRIMARY_NAV } from "@/lib/navigation/primary-nav";
 
 const NAV_LINK_CLASS =
@@ -14,7 +15,7 @@ const NAV_LINK_CLASS =
 export default function Navigation() {
   return (
     <header className="sticky top-0 z-50 w-full">
-      <div className="border-b border-black/10 bg-[var(--color-brand)]">
+      <div className="relative border-b border-black/10 bg-[var(--color-brand)]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
           <Link
             href="/"
@@ -30,12 +31,15 @@ export default function Navigation() {
               </Link>
             ))}
           </nav>
-          <div className="min-w-0 flex-1 lg:max-w-sm xl:max-w-md">
+          <div className="hidden min-w-0 flex-1 sm:block lg:max-w-sm xl:max-w-md">
             <Suspense fallback={<NavbarSearchFallback />}>
               <NavbarSearch />
             </Suspense>
           </div>
-          <HeaderSessionControls />
+          <div className="flex items-center gap-2 sm:contents">
+            <MobileSearchToggle />
+            <HeaderSessionControls />
+          </div>
         </div>
       </div>
     </header>

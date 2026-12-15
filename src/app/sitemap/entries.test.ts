@@ -116,7 +116,8 @@ describe("static and CMS row mappers", () => {
     const routes = staticSitemapRoutes(ORIGIN, NOW);
     const urls = routes.map((route) => route.url);
     assert.ok(urls.includes(ORIGIN));
-    assert.ok(urls.includes(`${ORIGIN}/venues`));
+    assert.ok(!urls.includes(`${ORIGIN}/venues`));
+    assert.ok(urls.includes(`${ORIGIN}/play/padel`));
     assert.ok(urls.includes(`${ORIGIN}/watch`));
     assert.ok(urls.includes(`${ORIGIN}/play`));
     assert.ok(urls.includes(`${ORIGIN}/guides`));
@@ -126,7 +127,6 @@ describe("static and CMS row mappers", () => {
     assert.ok(urls.includes(`${ORIGIN}/roadmap`));
     assert.ok(urls.includes(`${ORIGIN}/site-map`));
     assert.ok(urls.includes(`${ORIGIN}/watch/soccer`));
-    assert.equal(urls.includes(`${ORIGIN}/play/padel`), false);
     assert.equal(urls.some((url) => url.includes("?")), false);
   });
 
@@ -394,7 +394,7 @@ describe("modular sitemap buckets", () => {
     assert.ok(staticUrls.includes(ORIGIN));
     assert.ok(staticUrls.includes(`${ORIGIN}/athletes`));
     assert.ok(staticUrls.includes(`${ORIGIN}/roadmap`));
-    assert.ok(staticUrls.includes(`${ORIGIN}/venues`));
+    assert.ok(staticUrls.includes(`${ORIGIN}/play`));
     assert.ok(staticUrls.includes(`${ORIGIN}/events`));
     assert.ok(staticUrls.includes(`${ORIGIN}/play`));
     assert.ok(staticUrls.includes(`${ORIGIN}/watch`));

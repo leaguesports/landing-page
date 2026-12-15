@@ -223,7 +223,7 @@ export function VenueHubRecommended({
           : `Well-rated ${noun} across South Africa. Pick a city above to narrow it down.`
       }
     >
-      <div className="grid grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-x-5 gap-y-5 md:gap-y-8 md:grid-cols-2 lg:grid-cols-3">
         {venues.map((venue) => (
           <VenueDirectoryCard key={venue._id} venue={venue} intent={intent} />
         ))}

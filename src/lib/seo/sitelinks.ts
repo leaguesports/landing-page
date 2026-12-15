@@ -1,5 +1,8 @@
 import { eventsListCopy } from "../events/scope.ts";
-import { intentBrowseDescription, intentLandingDescription } from "../intent/copy.ts";
+import {
+  intentBrowseDescription,
+  intentLandingDescription,
+} from "../intent/copy.ts";
 import { intentPath, type IntentKind } from "../intent/paths.ts";
 
 export type Sitelink = {
@@ -18,11 +21,10 @@ function sportHub(intent: IntentKind, slug: string, title: string): Sitelink {
   };
 }
 
-const VENUES_LINK: Sitelink = {
-  href: "/venues",
-  title: "Venues",
-  description:
-    "Search venues by name, see what’s on, and browse Watch, Play, cities, and sports.",
+const PLAY_LINK: Sitelink = {
+  href: "/play",
+  title: "Play",
+  description: intentLandingDescription("play"),
 };
 
 const ABOUT_LINK: Sitelink = {
@@ -31,6 +33,13 @@ const ABOUT_LINK: Sitelink = {
   description:
     "Why LeagueSports exists: from finding venues as a sports fan in Germany to building something for South Africa.",
 };
+
+const PLAY_SPORT_LINKS: readonly Sitelink[] = [
+  sportHub("play", "padel", "Padel"),
+  sportHub("play", "golf", "Golf"),
+  sportHub("play", "tennis", "Tennis"),
+  sportHub("play", "squash", "Squash"),
+];
 
 const WATCH_SPORT_LINKS: readonly Sitelink[] = [
   sportHub("watch", "soccer", "Soccer"),
@@ -45,7 +54,7 @@ const WATCH_SPORT_LINKS: readonly Sitelink[] = [
  */
 export const HEADER_SITELINKS: readonly Sitelink[] = [
   ...WATCH_SPORT_LINKS,
-  VENUES_LINK,
+  PLAY_LINK,
   ABOUT_LINK,
 ];
 
@@ -66,46 +75,21 @@ export function sitemapSections(): SitemapSection[] {
     {
       heading: "Watch",
       links: [
-        ...WATCH_SPORT_LINKS,
         {
           href: "/watch",
           title: "Watch",
           description: intentLandingDescription("watch"),
         },
+        ...WATCH_SPORT_LINKS,
       ],
     },
     {
       heading: "Play",
-      links: [
-        // /play/padel, /play/golf, and /play/darts are noindex scorecards.
-        // The public finder is the city page.
-        {
-          href: intentPath("play", "padel", "johannesburg"),
-          title: "Padel",
-          description: "Find courts and clubs for padel in Johannesburg.",
-        },
-        {
-          href: intentPath("play", "golf", "johannesburg"),
-          title: "Golf",
-          description: "Find courses and clubs for golf in Johannesburg.",
-        },
-        {
-          href: intentPath("play", "darts", "johannesburg"),
-          title: "Darts",
-          description: "Find boards and clubs for darts in Johannesburg.",
-        },
-        {
-          href: "/play",
-          title: "Play",
-          description:
-            "Pick padel, golf, or darts to start a live scorecard, capture a result, or play with others.",
-        },
-      ],
+      links: [PLAY_LINK, ...PLAY_SPORT_LINKS],
     },
     {
       heading: "Explore",
       links: [
-        VENUES_LINK,
         {
           href: "/events",
           title: "Events",
@@ -116,13 +100,13 @@ export function sitemapSections(): SitemapSection[] {
           title: "Guides",
           description: "Local tips for fans and players across South Africa.",
         },
-        ABOUT_LINK,
         {
-          href: "/communities",
-          title: "Communities",
+          href: "/claim",
+          title: "For venues",
           description:
-            "Discover and create communities of athletes in your city — join a Sunday group or start your own.",
+            "Claim your free listing to keep screenings, specials and details up to date.",
         },
+        ABOUT_LINK,
       ],
     },
   ];

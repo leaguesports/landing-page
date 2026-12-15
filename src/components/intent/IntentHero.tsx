@@ -41,7 +41,7 @@ export function IntentHero({
         className={`pointer-events-none absolute right-0 top-1/4 h-80 w-80 rounded-full ${glow} blur-3xl`}
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <p
           className={`mb-3 text-xs font-semibold uppercase tracking-[0.2em] ${accent}`}
         >
@@ -52,8 +52,13 @@ export function IntentHero({
         </h1>
 
         <div className="mt-5 max-w-2xl space-y-3 text-base leading-relaxed text-zinc-600">
-          {introParagraphs.map((paragraph) => (
-            <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+          {introParagraphs.map((paragraph, index) => (
+            <p
+              key={paragraph.slice(0, 48)}
+              className={index > 0 ? "hidden sm:block" : undefined}
+            >
+              {paragraph}
+            </p>
           ))}
         </div>
 

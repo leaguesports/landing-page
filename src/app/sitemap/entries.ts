@@ -83,7 +83,6 @@ const STATIC_PATHS: Array<{
   { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
   { path: "/events", changeFrequency: "daily", priority: 0.95 },
-  { path: "/venues", changeFrequency: "daily", priority: 1 },
   { path: "/watch", changeFrequency: "daily", priority: 0.95 },
   { path: "/play", changeFrequency: "daily", priority: 0.95 },
   { path: "/communities", changeFrequency: "weekly", priority: 0.8 },
@@ -95,6 +94,10 @@ const STATIC_PATHS: Array<{
   { path: "/watch/rugby", changeFrequency: "daily", priority: 0.9 },
   { path: "/watch/cricket", changeFrequency: "daily", priority: 0.9 },
   { path: "/watch/motorsport", changeFrequency: "daily", priority: 0.9 },
+  { path: "/play/padel", changeFrequency: "daily", priority: 0.9 },
+  { path: "/play/golf", changeFrequency: "daily", priority: 0.9 },
+  { path: "/play/tennis", changeFrequency: "daily", priority: 0.9 },
+  { path: "/play/squash", changeFrequency: "daily", priority: 0.9 },
 ];
 
 export function resolveSitemapOrigin(raw?: string | null): string {

@@ -184,7 +184,7 @@ export function WatchCityExperience({
 
   return (
     <div data-watch-hub={mode}>
-      <header className="border-b border-zinc-100 bg-linear-to-br from-zinc-50 via-zinc-50 to-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <header className="border-b border-zinc-100 bg-linear-to-br from-zinc-50 via-zinc-50 to-white px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-7xl">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">
             Watch · {cityTitle}
@@ -522,7 +522,7 @@ export function WatchCityExperience({
           ) : null}
 
           {visible.length > 0 ? (
-            <div className="grid grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-x-5 gap-y-5 md:gap-y-8 md:grid-cols-2 lg:grid-cols-3">
               {visible.map(({ card, distanceKm: km }) => (
                 <VenueListCard
                   key={card.slug}
