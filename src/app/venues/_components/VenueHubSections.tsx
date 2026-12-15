@@ -1,10 +1,8 @@
-import { ConversionCtaLink } from "@/components/conversion/CtaPair";
 import {
   formatFixtureWhen,
   type UpcomingFixture,
 } from "@/lib/sports/events-feed";
 import { fixtureWatchHref } from "@/lib/sports/events-path";
-import { isScorecardSport, selectCtaMatrix } from "@/lib/conversion/cta-matrix";
 import type { FollowedVenue } from "@/lib/venues/follow";
 import {
   VENUE_HUB_FAVOURITES_EMPTY,
@@ -197,47 +195,22 @@ export function VenueHubEventTiles({
   );
 }
 
-function RecommendedCardCta({ venue }: { venue: VenueDetail }) {
-  const playSport = venue.sports.find((sport) => sport.slug)?.slug ?? null;
-  const watchSport = venue.broadcasts.find((sport) => sport.slug)?.slug ?? null;
-  const city = venue.address.city || venue.address.suburb || null;
-  const sport = playSport ?? watchSport;
-  if (!sport && !watchSport) return null;
-
-  const playIntent = Boolean(playSport && isScorecardSport(playSport));
-  const matrix = selectCtaMatrix({
-    pageType: "venue",
-    sport,
-    city,
-    venueSlug: venue.slug,
-    hasScorecard: playIntent,
-  });
-
-  return (
-    <div className="px-5 pb-5">
-      <ConversionCtaLink
-        cta={matrix.primary}
-        matrix={matrix}
-        slot="inline"
-        tone={playIntent ? "play" : "watch"}
-        variant="secondary"
-        sport={sport}
-        city={city}
-        slug={venue.slug}
-        className="inline-flex min-h-10 items-center justify-center rounded-full border border-zinc-200 px-4 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-800 hover:text-white"
-      />
-    </div>
-  );
-}
-
 export function VenueHubRecommended({
   venues,
   cityLabel,
+  intent = null,
 }: {
   venues: VenueDetail[];
   cityLabel: string | null;
+  intent?: "watch" | "play" | null;
 }) {
   if (venues.length === 0) return null;
+  const noun =
+    intent === "watch"
+      ? "places to watch"
+      : intent === "play"
+        ? "places to play"
+        : "places";
 
   return (
     <SectionFrame
@@ -246,19 +219,13 @@ export function VenueHubRecommended({
       title={cityLabel ? `Popular in ${cityLabel}` : "Popular nationwide"}
       description={
         cityLabel
-          ? `Well-rated places in ${cityLabel}. Pick a sport above to see every venue.`
-          : "Well-rated places across South Africa. Pick a city above to narrow it down."
+          ? `Well-rated ${noun} in ${cityLabel}. Pick a sport above to see every venue.`
+          : `Well-rated ${noun} across South Africa. Pick a city above to narrow it down.`
       }
     >
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-x-5 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
         {venues.map((venue) => (
-          <div
-            key={venue._id}
-            className="group flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white transition-colors hover:border-zinc-400"
-          >
-            <VenueDirectoryCard venue={venue} intent={null} embedded />
-            <RecommendedCardCta venue={venue} />
-          </div>
+          <VenueDirectoryCard key={venue._id} venue={venue} intent={intent} />
         ))}
       </div>
     </SectionFrame>
@@ -400,17 +367,26 @@ const FINDER_COPY = {
   },
 } as const;
 
+/** Where the Play / Watch switch lands. Both render FinderLanding. */
+export const FINDER_HOME = {
+  play: "/venues?intent=play",
+  watch: "/watch",
+} as const;
+
 /** Finder hero for /venues: Watch/Play switch, sport tiles and city chips. */
 export function VenueFinderHero({
   intent,
   sports,
   cities,
   activeCity,
+  series = [],
 }: {
   intent: "watch" | "play";
   sports: VenueFinderLink[];
   cities: VenueFinderLink[];
   activeCity: string | null;
+  /** Watch only: series and championships, shown as chips. */
+  series?: VenueFinderLink[];
 }) {
   const copy = FINDER_COPY[intent];
   return (
@@ -420,7 +396,7 @@ export function VenueFinderHero({
           {(["play", "watch"] as const).map((option) => (
             <Link
               key={option}
-              href={`/venues?intent=${option}`}
+              href={FINDER_HOME[option]}
               aria-current={option === intent ? "page" : undefined}
               className={`inline-flex min-h-10 items-center rounded-full px-5 text-sm font-semibold transition-colors ${
                 option === intent
@@ -458,6 +434,26 @@ export function VenueFinderHero({
             </li>
           ))}
         </ul>
+
+        {series.length > 0 ? (
+          <>
+            <h2 className="mt-8 text-xs font-semibold tracking-[0.14em] text-zinc-500 uppercase">
+              Series
+            </h2>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {series.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex min-h-10 items-center rounded-full border border-zinc-200 bg-white px-4 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-950"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
 
         <h2 className="mt-8 text-xs font-semibold tracking-[0.14em] text-zinc-500 uppercase">
           Cities

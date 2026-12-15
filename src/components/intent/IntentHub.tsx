@@ -15,11 +15,9 @@ export function IntentHub({
   activitySlug,
 }: IntentHubProps) {
   const isWatch = intent === "watch";
-  const accent = isWatch ? "text-sky-700" : "text-emerald-700";
-  const wash = isWatch
-    ? "from-sky-50 via-white to-white"
-    : "from-emerald-50 via-white to-white";
-  const glow = isWatch ? "bg-sky-200/40" : "bg-emerald-50";
+  const accent = "text-emerald-800";
+  const wash = "from-zinc-50 via-zinc-50 to-white";
+  const glow = "bg-transparent";
 
   return (
     <section className="relative overflow-hidden border-b border-zinc-100">
@@ -56,13 +54,9 @@ export function IntentHub({
           {!activitySlug ? (
             <a
               href="#browse"
-              className={`inline-flex min-h-11 items-center justify-center rounded-full px-6 py-2.5 text-sm font-semibold text-zinc-950 transition-colors ${
-                isWatch
-                  ? "bg-zinc-950 hover:bg-sky-400 hover:text-zinc-950"
-                  : "bg-emerald-400 hover:bg-emerald-300"
-              }`}
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-zinc-950 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
             >
-              {isWatch ? "Choose a sport" : "Choose a sport"}
+              Choose a sport
             </a>
           ) : null}
           <Link

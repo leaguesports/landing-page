@@ -29,10 +29,12 @@ import {
 import { isHubPlayDashboardSport } from "../sports/hub-ia.ts";
 import type { UpcomingFixture } from "../sports/events-feed.ts";
 
-const hubPageSource = readFileSync(
-  new URL("../../app/venues/page.tsx", import.meta.url),
-  "utf8",
-);
+const hubPageSource = [
+  "../../app/venues/page.tsx",
+  "../../app/venues/_components/FinderLanding.tsx",
+]
+  .map((path) => readFileSync(new URL(path, import.meta.url), "utf8"))
+  .join("\n");
 
 const hubServiceSource = readFileSync(
   new URL("../../services/venueHub.ts", import.meta.url),
@@ -109,7 +111,6 @@ describe("venues hub does not fetch the full catalog", () => {
     assert.doesNotMatch(hubPageSource, /cookies\(/);
     assert.doesNotMatch(hubPageSource, /getServerAuthState/);
     assert.doesNotMatch(hubPageSource, /listFollowedVenues/);
-    assert.match(hubPageSource, /VENUE_HUB_FIXTURE_FETCH_LIMIT/);
     assert.match(hubPageSource, /Suspense/);
     assert.equal(VENUE_HUB_FIXTURE_FETCH_LIMIT, 48);
   });

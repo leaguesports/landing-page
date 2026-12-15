@@ -1,30 +1,12 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { permanentRedirect } from "next/navigation";
 import { CITY_DIRECTORY } from "@/data/cities";
 import {
   resolveVenuesLanding,
   venuesLandingMetadata,
 } from "@/lib/search/venueSearch";
-import {
-  VENUE_HUB_FIXTURE_FETCH_LIMIT,
-  buildOnNowCards,
-  filterHubEventTiles,
-  resolveRecommendedCity,
-  venueFinderCities,
-  venueFinderSports,
-  venueHubDirectoryLinks,
-} from "@/lib/venues/hub";
-import { getUpcomingFixtures } from "@/services/events";
-import { getRecommendedVenues } from "@/services/venueHub";
-import { VenueHubFavouritesSlot } from "./_components/VenueHubFavouritesSlot";
-import {
-  VenueFinderHero,
-  VenueHubDirectories,
-  VenueHubEventTiles,
-  VenueHubOnNow,
-  VenueHubRecommended,
-} from "./_components/VenueHubSections";
+import { resolveRecommendedCity } from "@/lib/venues/hub";
+import { FinderLanding } from "./_components/FinderLanding";
 
 type VenuesSearchParams = {
   intent?: string | string[];
@@ -79,31 +61,14 @@ export default async function VenuesPage({
   });
 
   const finderIntent = filters.intent === "watch" ? "watch" : "play";
-  const directories = venueHubDirectoryLinks();
-  const recommended = await getRecommendedVenues({
-    locationSlug: citySlug,
-    limit: 12,
-  });
 
   return (
     <div className="min-h-screen bg-white text-zinc-950">
-      <VenueFinderHero
+      <FinderLanding
         intent={finderIntent}
-        sports={venueFinderSports(finderIntent)}
-        cities={venueFinderCities(finderIntent)}
-        activeCity={citySlug}
-      />
-
-      {/* <VenueHubOnNow cards={onNow} /> */}
-      {/* <VenueHubEventTiles fixtures={eventTiles} sportSlug={filters.sportSlug} /> */}
-      <VenueHubRecommended
-        venues={recommended}
+        citySlug={citySlug}
         cityLabel={filters.locationLabel ?? cityDisplayName(citySlug)}
       />
-      <Suspense fallback={null}>
-        <VenueHubFavouritesSlot />
-      </Suspense>
-      <VenueHubDirectories links={directories} />
     </div>
   );
 }
