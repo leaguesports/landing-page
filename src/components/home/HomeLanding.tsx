@@ -201,8 +201,19 @@ function FeaturedMatch({ fixture }: { fixture: UpcomingFixture }) {
   return (
     <Link
       href={fixtureWatchHref(fixture)}
-      className="flex min-w-0 flex-[3_1_30rem] flex-col gap-6 rounded-3xl bg-[#0f1a14] p-6 text-white transition-colors hover:bg-[#13231a] sm:p-8"
+      className="group relative isolate flex min-w-0 flex-[3_1_30rem] flex-col gap-6 overflow-hidden rounded-3xl bg-[#0f1a14] p-6 text-white sm:p-8"
     >
+      <Image
+        src={fixture.imageUrl ?? "/images/home-hero.jpg"}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 40rem, 100vw"
+        className="-z-20 object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+      />
+      <span
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,12,9,0.55)_0%,rgba(8,12,9,0.78)_55%,rgba(8,12,9,0.92)_100%)]"
+      />
       <span className="flex flex-wrap items-center justify-between gap-2 text-sm text-zinc-300">
         <span className="text-xs font-semibold tracking-[0.06em] text-[var(--color-brand)] uppercase">
           Featured match

@@ -10,7 +10,7 @@ import {
 import { NAV_CITIES, PRIMARY_NAV } from "@/lib/navigation/primary-nav";
 
 const NAV_LINK_CLASS =
-  "inline-flex min-h-10 items-center rounded-full px-3 text-[15px] font-medium text-zinc-300 transition-colors hover:bg-white/8 hover:text-white";
+  "inline-flex min-h-10 items-center rounded-full px-3 text-[15px] font-semibold text-zinc-950 transition-colors hover:bg-black/10";
 
 function CitiesMenu() {
   return (
@@ -69,14 +69,14 @@ function CitiesMenu() {
 export default function Navigation() {
   return (
     <header className="sticky top-0 z-50 w-full">
-      <div className="border-b border-white/8 bg-[#0c0f0c]/95 backdrop-blur-xl">
+      <div className="border-b border-black/10 bg-[var(--color-brand)]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
           <Link
             href="/"
             aria-label="LeagueSports home"
-            className="inline-flex shrink-0 items-center text-lg text-white sm:text-[22px]"
+            className="inline-flex shrink-0 items-center text-lg text-zinc-950 sm:text-[22px]"
           >
-            <Wordmark />
+            <Wordmark dot="white" />
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {PRIMARY_NAV.map((item) =>

@@ -2,7 +2,10 @@ import { EventsCityFilter } from "@/components/events/EventsCityFilter";
 import { EventsSportFilter } from "@/components/events/EventsSportFilter";
 import { FeaturedFixtureHero } from "@/components/events/FeaturedFixtureHero";
 import { FixtureRow } from "@/components/events/FixtureList";
-import { buildEventsItemListJsonLd, eventsHubKeywords } from "@/lib/events/hub-seo";
+import {
+  buildEventsItemListJsonLd,
+  eventsHubKeywords,
+} from "@/lib/events/hub-seo";
 import {
   eventsListCopy,
   eventsListHref,
@@ -78,20 +81,20 @@ export default async function EventsPage({
   });
 
   return (
-    <div className="min-h-screen bg-[#0c0f0c] text-white">
+    <div className="min-h-screen bg-white text-zinc-950">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="border-b border-white/5 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <section className="border-b border-zinc-100 px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <div className="mx-auto max-w-7xl">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-brand)]">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
             What&apos;s on
           </p>
-          <h1 className="font-display text-4xl tracking-wide text-white sm:text-5xl">
+          <h1 className="font-display text-4xl tracking-wide text-zinc-950 sm:text-5xl">
             {copy.heading}
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
             {copy.sub}
           </p>
 
@@ -111,8 +114,8 @@ export default async function EventsPage({
           ) : null}
 
           {fixtures.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-white/12 bg-[#141814] px-5 py-10 text-center">
-              <p className="text-sm leading-relaxed text-zinc-400">
+            <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-5 py-10 text-center">
+              <p className="text-sm leading-relaxed text-zinc-600">
                 {sport && cityName
                   ? `No upcoming ${copy.heading.toLowerCase()} listed for ${cityName} yet.`
                   : sport
@@ -123,12 +126,8 @@ export default async function EventsPage({
               </p>
               {sport || city ? (
                 <Link
-                  href={
-                    sport
-                      ? eventsListHref({ sport })
-                      : eventsListHref()
-                  }
-                  className="mt-5 inline-flex min-h-10 items-center justify-center text-sm font-medium text-sky-300 hover:text-white"
+                  href={sport ? eventsListHref({ sport }) : eventsListHref()}
+                  className="mt-5 inline-flex min-h-10 items-center justify-center text-sm font-medium text-sky-800 hover:text-zinc-950"
                 >
                   {city && sport ? "All cities" : "All events"}
                 </Link>
@@ -141,7 +140,7 @@ export default async function EventsPage({
                   <h2 className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
                     {group.label}
                   </h2>
-                  <div className="divide-y divide-white/8 overflow-hidden rounded-2xl border border-white/8 bg-[#141814] px-4 sm:px-5">
+                  <div className="divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 bg-white px-4 sm:px-5">
                     {group.fixtures.map((item) => (
                       <FixtureRow
                         key={item.slug}

@@ -210,9 +210,7 @@ export default function NotificationCenter() {
   const friendsLoaded = status === "ready" || status === "error";
   const inboxLoaded = inboxStatus === "ready" || inboxStatus === "error";
   const error =
-    actionError ??
-    inboxError ??
-    (status === "error" ? loadError : null);
+    actionError ?? inboxError ?? (status === "error" ? loadError : null);
 
   function publishSnapshot(next: FriendsSnapshot) {
     applySnapshot(next);
@@ -303,7 +301,7 @@ export default function NotificationCenter() {
   if (isLoading) {
     return (
       <div
-        className="h-9 w-9 animate-pulse rounded-full border border-white/8 bg-white/5"
+        className="h-9 w-9 animate-pulse rounded-full bg-black/10"
         aria-hidden
       />
     );
@@ -335,15 +333,13 @@ export default function NotificationCenter() {
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={
-          count > 0
-            ? `Notifications, ${count} unread`
-            : "Notifications"
+          count > 0 ? `Notifications, ${count} unread` : "Notifications"
         }
         onClick={() => {
           setNowMs(Date.now());
           setOpen((value) => !value);
         }}
-        className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/4 text-zinc-300 transition-colors hover:border-white/20 hover:bg-white/8 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
+        className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-zinc-950 shadow-sm transition-colors hover:bg-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
       >
         <Bell className="h-4 w-4" aria-hidden />
         {badgeLabel ? (

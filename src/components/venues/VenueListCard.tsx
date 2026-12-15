@@ -67,7 +67,7 @@ export function VenueListCard({
     const cueLine = cues.filter(Boolean).slice(0, 4).join(" · ");
     return (
       <article
-        className={`rounded-2xl border bg-white p-3 sm:p-3.5 ${
+        className={`rounded-2xl border bg-white p-4 transition-colors hover:border-zinc-400 ${
           quietSelected ? "border-emerald-500" : "border-zinc-200"
         }`}
         data-venue-list-card="watch-hub"
@@ -78,7 +78,7 @@ export function VenueListCard({
         <div className="flex items-start gap-3">
           <VenueListMark initial={initial} src={photoSrc} />
           <div className="min-w-0 flex-1">
-            <h3 className="font-display text-lg leading-tight tracking-wide text-zinc-950 sm:text-xl">
+            <h3 className="text-base leading-snug font-semibold text-zinc-950 sm:text-lg">
               {name}
             </h3>
             {line ? (
@@ -126,7 +126,7 @@ export function VenueListCard({
                   sport={sport}
                   city={city}
                   slug={pageSlug}
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-emerald-400 px-5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-emerald-300"
+                  className="inline-flex min-h-10 items-center justify-center rounded-full border border-zinc-300 px-4 text-sm font-semibold text-zinc-950 transition-colors hover:border-zinc-950 hover:bg-zinc-950 hover:text-white"
                 />
               </div>
             ) : null}

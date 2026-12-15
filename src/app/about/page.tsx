@@ -9,19 +9,18 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-[#0c0f0c] text-white">
-      <section className="relative overflow-hidden border-b border-white/5">
-        <div className="absolute inset-0 bg-linear-to-br from-emerald-950/40 via-[#0c0f0c] to-[#0c0f0c]" />
+    <div className="min-h-screen bg-white text-zinc-950">
+      <section className="relative overflow-hidden border-b border-zinc-100">
+        <div className="absolute inset-0 bg-linear-to-br from-emerald-50 via-white to-white" />
 
         <div className="relative mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-brand)]">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
             Our story
           </p>
-          <h1 className="font-display text-5xl tracking-wide text-white sm:text-6xl">
-            Built by a fan,{" "}
-            <span className="text-[var(--color-brand)]">for fans</span>
+          <h1 className="font-display text-5xl tracking-wide text-zinc-950 sm:text-6xl">
+            Built by a fan, <span className="text-emerald-700">for fans</span>
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-zinc-400">
+          <p className="mt-6 text-lg leading-relaxed text-zinc-600">
             LeagueSports started from a simple frustration I kept running into
             as someone who just wanted to watch and play sport in the right
             place, at the right time.
@@ -30,9 +29,9 @@ export default function AboutPage() {
       </section>
 
       <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div className="space-y-12 text-base leading-relaxed text-zinc-300 sm:text-lg">
+        <div className="space-y-12 text-base leading-relaxed text-zinc-700 sm:text-lg">
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-brand)]">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
               Germany
             </h2>
             <p>
@@ -46,7 +45,7 @@ export default function AboutPage() {
           </div>
 
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-brand)]">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
               The idea
             </h2>
             <p>
@@ -60,7 +59,7 @@ export default function AboutPage() {
           </div>
 
           <div>
-            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-brand)]">
+            <h2 className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
               South Africa
             </h2>
             <p>
@@ -76,14 +75,14 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="mt-14 rounded-3xl border border-white/8 bg-[#141814] p-8 sm:p-10">
+        <div className="mt-14 rounded-3xl border border-zinc-200 bg-white p-8 sm:p-10">
           <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
             Explore the platform
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/watch"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sky-400"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-sky-500 px-5 py-2.5 text-sm font-semibold text-zinc-950 transition-colors hover:bg-sky-400"
             >
               Watch
             </Link>
@@ -95,7 +94,7 @@ export default function AboutPage() {
             </Link>
             <Link
               href="/venues"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/12 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white hover:text-zinc-950"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-200 px-5 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-zinc-800 hover:text-white"
             >
               Venues
             </Link>

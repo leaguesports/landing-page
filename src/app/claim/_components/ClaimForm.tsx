@@ -78,17 +78,17 @@ export function ClaimForm({ venue }: ClaimFormProps) {
 
   if (state.status === "success") {
     return (
-      <div className="rounded-3xl border border-emerald-500/25 bg-emerald-500/10 p-6 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-brand)]">
+      <div className="rounded-3xl border border-emerald-500/25 bg-emerald-50 p-6 sm:p-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
           Request received
         </p>
-        <h2 className="mt-2 font-display text-3xl tracking-wide text-white">
+        <h2 className="mt-2 font-display text-3xl tracking-wide text-zinc-950">
           We&apos;ll verify shortly
         </h2>
-        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+        <p className="mt-3 text-sm leading-relaxed text-zinc-600">
           Thanks — your claim for{" "}
-          <span className="font-medium text-white">{venue.name}</span> is in the
-          queue. We&apos;ll contact you on the details you provided once
+          <span className="font-medium text-zinc-950">{venue.name}</span> is in
+          the queue. We&apos;ll contact you on the details you provided once
           ownership is confirmed.
         </p>
       </div>
@@ -98,7 +98,7 @@ export function ClaimForm({ venue }: ClaimFormProps) {
   return (
     <form
       onSubmit={onSubmit}
-      className="rounded-3xl border border-white/8 bg-[#141814] p-6 sm:p-8"
+      className="rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8"
       noValidate
     >
       <div className="space-y-5">
@@ -136,7 +136,7 @@ export function ClaimForm({ venue }: ClaimFormProps) {
             id="role"
             name="role"
             defaultValue=""
-            className="min-h-11 w-full rounded-xl border border-white/10 bg-[#0c0f0c] px-3.5 text-sm text-white outline-none transition-colors focus:border-[var(--color-brand)]/50"
+            className="min-h-11 w-full rounded-xl border border-zinc-200 bg-white px-3.5 text-sm text-zinc-950 outline-none transition-colors focus:border-[var(--color-brand)]/50"
           >
             <option value="" disabled>
               Select your role
@@ -154,7 +154,7 @@ export function ClaimForm({ venue }: ClaimFormProps) {
             className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500"
           >
             Verification proof / notes{" "}
-            <span className="normal-case tracking-normal text-zinc-600">
+            <span className="normal-case tracking-normal text-zinc-500">
               (optional)
             </span>
           </label>
@@ -163,7 +163,7 @@ export function ClaimForm({ venue }: ClaimFormProps) {
             name="notes"
             rows={4}
             placeholder="Website URL, company reg, social profile, or anything that helps verify ownership"
-            className="w-full resize-y rounded-xl border border-white/10 bg-[#0c0f0c] px-3.5 py-3 text-sm text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-[var(--color-brand)]/50"
+            className="w-full resize-y rounded-xl border border-zinc-200 bg-white px-3.5 py-3 text-sm text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-[var(--color-brand)]/50"
           />
         </div>
       </div>
@@ -182,9 +182,7 @@ export function ClaimForm({ venue }: ClaimFormProps) {
         disabled={state.status === "submitting"}
         className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[var(--color-brand)] px-5 py-2.5 text-sm font-medium text-zinc-950 transition-colors hover:bg-[var(--color-brand-dim)] disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {state.status === "submitting"
-          ? "Submitting…"
-          : "Submit Claim Request"}
+        {state.status === "submitting" ? "Submitting…" : "Submit Claim Request"}
       </button>
     </form>
   );
@@ -212,7 +210,7 @@ function Field({
         className="mb-2 block text-xs font-semibold uppercase tracking-[0.16em] text-zinc-500"
       >
         {label}
-        {required ? <span className="text-[var(--color-brand)]"> *</span> : null}
+        {required ? <span className="text-emerald-700"> *</span> : null}
       </label>
       <input
         id={name}
@@ -221,7 +219,7 @@ function Field({
         required={required}
         autoComplete={autoComplete}
         placeholder={placeholder}
-        className="min-h-11 w-full rounded-xl border border-white/10 bg-[#0c0f0c] px-3.5 text-sm text-white outline-none transition-colors placeholder:text-zinc-600 focus:border-[var(--color-brand)]/50"
+        className="min-h-11 w-full rounded-xl border border-zinc-200 bg-white px-3.5 text-sm text-zinc-950 outline-none transition-colors placeholder:text-zinc-400 focus:border-[var(--color-brand)]/50"
       />
     </div>
   );

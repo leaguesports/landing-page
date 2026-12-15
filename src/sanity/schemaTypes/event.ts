@@ -139,6 +139,14 @@ export const eventType = defineType({
         "Old /events slugs that should 301 to this fixture. Date-suffix moves are detected without this.",
     }),
     defineField({
+      name: "heroImage",
+      title: "Match photo",
+      type: "image",
+      description:
+        "Shown behind the featured match card and the event page header. Falls back to the sport image.",
+      options: { hotspot: true },
+    }),
+    defineField({
       name: "sport",
       title: "Sport",
       type: "string",

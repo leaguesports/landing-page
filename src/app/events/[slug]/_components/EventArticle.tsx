@@ -43,6 +43,7 @@ import {
   type FixtureFaq,
   type UpcomingFixture,
 } from "@/lib/sports/events-feed";
+import Image from "next/image";
 import Link from "next/link";
 
 const HEADER_FACTS = new Set(["Host", "Circuit", "Broadcast"]);
@@ -295,6 +296,16 @@ export function EventArticle({
           className="relative isolate overflow-hidden bg-[#0c0f0c] text-white"
           style={{ backgroundImage: heroBackground(sides.home, sides.away) }}
         >
+          {fixture.imageUrl ? (
+            <Image
+              src={fixture.imageUrl}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="-z-10 object-cover opacity-30"
+            />
+          ) : null}
           <PitchLines />
           <div className="relative mx-auto max-w-5xl px-4 pt-6 pb-10 sm:px-6 sm:pt-8 sm:pb-14 lg:px-8">
             <nav aria-label="Breadcrumb" className="text-sm text-zinc-400">

@@ -1,4 +1,7 @@
-import { deepLinkRecovery, type DeepLinkKind } from "@/lib/conversion/deep-links";
+import {
+  deepLinkRecovery,
+  type DeepLinkKind,
+} from "@/lib/conversion/deep-links";
 import Link from "next/link";
 
 export function DeepLinkRecovery({
@@ -25,10 +28,10 @@ export function DeepLinkRecovery({
                 ? "Venue"
                 : "Team"}
       </p>
-      <h1 className="font-display max-w-lg text-4xl tracking-wide text-white">
+      <h1 className="font-display max-w-lg text-4xl tracking-wide text-zinc-950">
         {recovery.title}
       </h1>
-      <p className="max-w-md text-sm leading-relaxed text-zinc-400">
+      <p className="max-w-md text-sm leading-relaxed text-zinc-600">
         {recovery.body}
       </p>
       <div className="flex flex-wrap justify-center gap-3">
@@ -40,7 +43,7 @@ export function DeepLinkRecovery({
         </Link>
         <Link
           href={recovery.secondary.href}
-          className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/12 px-5 text-sm font-medium text-white hover:bg-white hover:text-zinc-950"
+          className="inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-200 px-5 text-sm font-medium text-zinc-950 hover:bg-zinc-800 hover:text-white"
         >
           {recovery.secondary.label}
         </Link>
