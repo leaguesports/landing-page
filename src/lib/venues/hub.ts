@@ -279,9 +279,6 @@ export function shouldLoadVenueHubSession(cookieHeader: string): boolean {
 }
 
 function playSportDirectoryHref(slug: string): string {
-  if (isHubPlayDashboardSport(slug)) {
-    return intentPath("play", slug, VENUE_HUB_PLAY_SEO_CITY);
-  }
   return intentPath("play", slug);
 }
 
@@ -358,7 +355,7 @@ export function venueFinderCities(intent: "watch" | "play"): VenueFinderLink[] {
     label: city.name,
     href:
       intent === "play"
-        ? `/venues?intent=play&location=${encodeURIComponent(city.slug)}`
+        ? intentPath("play", city.slug)
         : intentPath("watch", city.slug),
   }));
 }

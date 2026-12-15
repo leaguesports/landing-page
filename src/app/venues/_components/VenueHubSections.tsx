@@ -369,7 +369,7 @@ const FINDER_COPY = {
 
 /** Where the Play / Watch switch lands. Both render FinderLanding. */
 export const FINDER_HOME = {
-  play: "/venues?intent=play",
+  play: "/play",
   watch: "/watch",
 } as const;
 

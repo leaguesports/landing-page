@@ -50,10 +50,10 @@ describe("intentOrDirectoryHref", () => {
     );
   });
 
-  it("keeps location-only filters on the venues directory", () => {
+  it("sends intent + location to the city page", () => {
     assert.equal(
       intentOrDirectoryHref({ intent: "watch", location: "fourways" }),
-      "/venues?intent=watch&location=fourways",
+      "/watch/fourways",
     );
   });
 });

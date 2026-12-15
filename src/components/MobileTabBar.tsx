@@ -5,7 +5,7 @@ import {
   MOBILE_TABS,
   type MobileTab,
 } from "@/lib/navigation/primary-nav";
-import { BookOpen, MapPin, Target, Tv } from "lucide-react";
+import { BookOpen, CalendarDays, Target, Tv } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 
@@ -13,7 +13,7 @@ function TabIcon({ id }: { id: MobileTab["id"] }) {
   const className = "h-[22px] w-[22px]";
   if (id === "watch") return <Tv className={className} aria-hidden />;
   if (id === "play") return <Target className={className} aria-hidden />;
-  if (id === "venues") return <MapPin className={className} aria-hidden />;
+  if (id === "events") return <CalendarDays className={className} aria-hidden />;
   return <BookOpen className={className} aria-hidden />;
 }
 

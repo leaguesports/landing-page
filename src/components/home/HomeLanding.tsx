@@ -434,7 +434,7 @@ export function HomeLanding({
         <section className="flex flex-col gap-5">
           <SectionHeading
             title="Places to play"
-            href="/venues?intent=play"
+            href="/play"
             linkLabel="Find a venue"
           />
           <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4">

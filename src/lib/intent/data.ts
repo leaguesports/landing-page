@@ -190,6 +190,22 @@ export async function getWatchVenuesInLocation(
   return rows.map(mapVenueRow).filter((v): v is VenueDetail => v !== null);
 }
 
+/** Every venue in a city or suburb that hosts at least one sport (Play). */
+export async function getPlayVenuesInLocation(
+  locationSlug: string,
+): Promise<VenueDetail[]> {
+  if (!locationSlug) return [];
+
+  const rows = await sanityClient.fetch<VenueRow[]>(
+    `*[_type == "venue" && count(sports) > 0 && ${VENUE_IN_LOCATION}] | order(name asc) {
+      ${VENUE_PROJECTION}
+    }`,
+    { location: locationSlug },
+  );
+
+  return rows.map(mapVenueRow).filter((v): v is VenueDetail => v !== null);
+}
+
 /**
  * Sports that have at least one broadcast venue in this city. Used for
  * sibling links on a sport hub, where the page query is already sport-scoped.
