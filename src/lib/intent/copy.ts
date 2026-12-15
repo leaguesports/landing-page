@@ -17,6 +17,26 @@ export function intentDetailTitle(
   return `Play ${activityName} in ${locationTitle}`;
 }
 
+/**
+ * Document <title> for a watch or play city page. Leads with the search
+ * phrase and the venue count, which the H1 leaves out. Searchers compare
+ * directories by how many options they list.
+ */
+export function intentDetailDocumentTitle(
+  intent: IntentKind,
+  activityName: string,
+  locationTitle: string,
+  venueCount: number,
+): string {
+  const count = Number.isFinite(venueCount) ? Math.max(0, Math.trunc(venueCount)) : 0;
+  if (count <= 0) return intentDetailTitle(intent, activityName, locationTitle);
+  if (intent === "watch") {
+    const noun = count === 1 ? "bar or venue" : "bars & venues";
+    return `Where to watch ${activityName} in ${locationTitle}: ${count} ${noun}`;
+  }
+  return `${activityName} in ${locationTitle}: ${count} ${count === 1 ? "place" : "places"} to play`;
+}
+
 /** Visible H1 — keep aligned with the title/search phrase. */
 export function intentDetailHeading(
   intent: IntentKind,

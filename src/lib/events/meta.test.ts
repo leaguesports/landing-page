@@ -51,7 +51,7 @@ describe("fixtureDocumentTitle", () => {
         teams: [{ name: "Springboks" }, { name: "All Blacks" }],
         startsAt: "2026-09-06T16:00:00.000Z",
       }),
-      "Springboks vs All Blacks: where to watch in SA · Sun 6 Sept, 18:00 SAST",
+      "Springboks vs All Blacks time in SA: Sun 6 Sept, 18:00 SAST | Where to watch",
     );
     assert.equal(
       fixtureDocumentTitle({ title: "Abu Dhabi Grand Prix" }),

@@ -190,21 +190,49 @@ export function venueProfileEyebrow(venue: VenueProfileInput): string {
   return `Venue${inPlace}`;
 }
 
+/** Suburb (or city) for the title, skipped when the venue name already says it. */
+function titlePlace(venue: VenueProfileInput, name: string): string {
+  const lower = name.toLowerCase();
+  const suburb = venue.address?.suburb?.trim() ?? "";
+  const city = venue.address?.city?.trim() ?? "";
+  for (const place of [suburb, city]) {
+    if (place && !lower.includes(place.toLowerCase())) return place;
+  }
+  return "";
+}
+
+function capitalise(text: string): string {
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+}
+
+/**
+ * Generated `<title>`. Most searches that reach a venue page are the venue's
+ * own name ("shooters fourways", "irene country club"), so the name leads and
+ * the rest says what this page answers: what's on, what you can play, and
+ * how to get in touch or get there.
+ */
 export function venueProfileTitle(venue: VenueProfileInput): string {
   const name = nameOf(venue);
-  const place = placeOf(venue);
-  const where = place ? `, ${place}` : "";
+  const place = titlePlace(venue, name);
+  const head = place ? `${name}, ${place}` : name;
+  const hasContact = Boolean(
+    venue.phone?.trim() || venue.whatsapp?.trim() || venue.website?.trim(),
+  );
+  const reach = hasContact ? "contact & directions" : "address & directions";
   const kind = venueProfileKind(venue);
   if (kind === "watch") {
     const sports = titleSports(broadcastNames(venue));
-    return sports ? `Watch ${sports} at ${name}${where}` : `Watch sport at ${name}${where}`;
+    return `${head}: ${sports ?? "live sport"} on TV · ${reach}`;
   }
   if (kind === "play") {
     const sports = titleSports(playNames(venue));
-    return sports ? `Play ${sports} at ${name}${where}` : `Play sport at ${name}${where}`;
+    return `${head}: ${capitalise(sports ?? "sport")} · ${reach}`;
   }
-  if (kind === "hybrid") return `Watch and play at ${name}${where}`;
-  return place ? `${name} in ${place}` : name;
+  if (kind === "hybrid") {
+    const sports = titleSports(playNames(venue));
+    return `${head}: sport on TV${sports ? ` plus ${sports}` : ""} · ${reach}`;
+  }
+  return `${head}: ${reach}`;
 }
 
 export function venueProfileLede(venue: VenueProfileInput): string {

@@ -11,6 +11,7 @@ import {
   intentBrowseTitle,
   intentDetailDescription,
   intentDetailFaqs,
+  intentDetailDocumentTitle,
   intentDetailHeading,
   intentDetailTitle,
   watchCityHubFaqs,
@@ -125,6 +126,21 @@ describe("buildIntentActivity", () => {
 });
 
 describe("intent copy", () => {
+  it("puts the venue count in the document title", () => {
+    assert.equal(
+      intentDetailDocumentTitle("play", "Basketball", "Johannesburg", 16),
+      "Basketball in Johannesburg: 16 places to play",
+    );
+    assert.equal(
+      intentDetailDocumentTitle("watch", "Rugby", "Cape Town", 1),
+      "Where to watch Rugby in Cape Town: 1 bar or venue",
+    );
+    assert.equal(
+      intentDetailDocumentTitle("watch", "Rugby", "Cape Town", 0),
+      "Watch Rugby in Cape Town",
+    );
+  });
+
   it("builds conversion-focused titles and descriptions", () => {
     assert.equal(
       intentDetailTitle("watch", "Formula 1", "Midrand"),
