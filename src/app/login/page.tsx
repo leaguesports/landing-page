@@ -1,8 +1,6 @@
 "use client";
 
-import { Wordmark } from "@/components/Wordmark";
 import { Check } from "lucide-react";
-import Image from "next/image";
 import { getGoogleSignInUrl } from "@/lib/api-client";
 import { isApiConfigured } from "@/lib/api-origin";
 import { stashAuthReturnTo } from "@/lib/auth-return-to";
@@ -77,47 +75,49 @@ function LoginForm() {
   }
 
   return (
-    <div className="w-full max-w-sm">
-      <Link
-        href="/"
-        aria-label="LeagueSports home"
-        className="text-2xl text-zinc-950 lg:hidden"
-      >
-        <Wordmark />
-      </Link>
-      <h1 className="mt-8 font-display text-4xl text-zinc-950 lg:mt-0">
-        Log in
+    <div className="w-full max-w-[420px] rounded-3xl border border-zinc-200 bg-white p-7 shadow-[0_24px_60px_-30px_rgba(9,9,11,0.25)] sm:p-9">
+      <h1 className="font-display text-3xl text-zinc-950 sm:text-4xl">
+        Log in or sign up
       </h1>
-      <p className="mt-2 text-base leading-relaxed text-zinc-600">
-        Follow venues and fixtures and get a heads-up when your match is on
-        nearby.
+      <p className="mt-2 text-[15px] leading-relaxed text-zinc-600">
+        One tap with Google. No passwords to remember.
       </p>
 
       <button
         type="button"
         onClick={handleGoogleLogin}
         disabled={!signInUrl || busy}
-        className="mt-8 flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-zinc-300 bg-white px-4 text-[15px] font-semibold text-zinc-950 shadow-sm transition-colors hover:border-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950/20 disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-7 flex min-h-12 w-full items-center justify-center gap-3 rounded-full border border-zinc-300 bg-white px-5 text-[15px] font-semibold text-zinc-950 transition hover:border-zinc-950 hover:bg-zinc-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950/25 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <GoogleMark className="h-5 w-5 shrink-0" />
         {busy ? "Redirecting…" : "Continue with Google"}
       </button>
 
       {!apiReady && (
-        <p className="mt-4 text-xs leading-relaxed text-zinc-500">
-          Sign in is unavailable. Set{" "}
-          <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-zinc-700">
-            API_ORIGIN
-          </code>{" "}
-          or{" "}
-          <code className="rounded bg-zinc-100 px-1.5 py-0.5 text-zinc-700">
-            NEXT_PUBLIC_API_URL
-          </code>{" "}
-          to the Railway API origin.
+        <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-center text-xs text-amber-900">
+          Sign in isn&apos;t available right now. Please try again later.
         </p>
       )}
 
-      <p className="mt-6 text-xs leading-relaxed text-zinc-500">
+      <ul className="mt-8 space-y-3 border-t border-zinc-100 pt-6">
+        {LOGIN_PERKS.map((perk) => (
+          <li
+            key={perk}
+            className="flex items-center gap-3 text-sm text-zinc-700"
+          >
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--color-brand)]">
+              <Check
+                className="h-3.5 w-3.5 text-zinc-950"
+                strokeWidth={3}
+                aria-hidden
+              />
+            </span>
+            {perk}
+          </li>
+        ))}
+      </ul>
+
+      <p className="mt-7 text-xs leading-relaxed text-zinc-500">
         By continuing you agree to our{" "}
         <Link
           href="/terms"
@@ -146,55 +146,20 @@ const LOGIN_PERKS = [
 
 function LoginFallback() {
   return (
-    <div className="h-72 w-full max-w-sm animate-pulse rounded-2xl bg-zinc-100" />
+    <div className="h-[460px] w-full max-w-[420px] animate-pulse rounded-3xl bg-white" />
   );
 }
 
 export default function LoginPage() {
   return (
-    <div className="grid min-h-[calc(100vh-4rem)] bg-white lg:grid-cols-2">
-      <aside className="relative isolate hidden overflow-hidden bg-[#0c0f0c] p-12 text-white lg:flex lg:flex-col lg:justify-between">
-        <Image
-          src="/images/home-hero.jpg"
-          alt=""
-          fill
-          priority
-          sizes="50vw"
-          className="-z-20 object-cover"
-        />
-        <span
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,12,9,0.45)_0%,rgba(8,12,9,0.85)_100%)]"
-        />
-        <Link
-          href="/"
-          aria-label="LeagueSports home"
-          className="text-3xl text-white"
-        >
-          <Wordmark />
-        </Link>
-        <div>
-          <p className="max-w-md font-display text-5xl leading-[1.05]">
-            Your matchday, sorted.
-          </p>
-          <ul className="mt-8 space-y-3 text-lg text-zinc-200">
-            {LOGIN_PERKS.map((perk) => (
-              <li key={perk} className="flex items-center gap-3">
-                <Check
-                  className="h-5 w-5 shrink-0 text-[var(--color-brand)]"
-                  aria-hidden
-                />
-                {perk}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </aside>
-      <div className="flex items-center justify-center px-6 py-14 sm:px-10">
-        <Suspense fallback={<LoginFallback />}>
-          <LoginForm />
-        </Suspense>
-      </div>
+    <div className="relative isolate flex min-h-[calc(100vh-4rem)] items-start justify-center overflow-hidden bg-zinc-50 px-4 py-12 sm:items-center sm:py-20">
+      <span
+        aria-hidden
+        className="absolute inset-x-0 top-0 -z-10 h-80 bg-[radial-gradient(60%_100%_at_50%_0%,rgba(61,255,138,0.28)_0%,rgba(61,255,138,0)_100%)]"
+      />
+      <Suspense fallback={<LoginFallback />}>
+        <LoginForm />
+      </Suspense>
     </div>
   );
 }
