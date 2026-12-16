@@ -479,3 +479,29 @@ export async function getHomeStats(): Promise<HomeStats | null> {
     return null;
   }
 }
+
+const PLAY_SPORT_COUNTS_QUERY = `*[_type == "sport" && slug.current in $slugs]{
+  "slug": slug.current,
+  "venues": count(*[_type == "venue" && !(_id in path("drafts.**")) && ^._id in sports[]._ref])
+}`;
+
+/** How many venues list each sport as somewhere to play. Empty on failure. */
+export async function getPlaySportCounts(
+  slugs: readonly string[],
+): Promise<Record<string, number>> {
+  if (!isSanityConfigured() || slugs.length === 0) return {};
+  try {
+    const rows = await sanityClient.fetch<
+      Array<{ slug?: unknown; venues?: unknown }>
+    >(PLAY_SPORT_COUNTS_QUERY, { slugs: [...slugs] });
+    const counts: Record<string, number> = {};
+    for (const row of rows ?? []) {
+      const slug = asString(row.slug);
+      if (slug && typeof row.venues === "number") counts[slug] = row.venues;
+    }
+    return counts;
+  } catch (error) {
+    console.error("[play] sport counts fetch failed", error);
+    return {};
+  }
+}
