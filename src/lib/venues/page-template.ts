@@ -30,6 +30,7 @@ import {
   venuePlaySportLabels,
   type VenuePlayChromeInput,
 } from "./play-chrome.ts";
+import { decodeHtmlEntities } from "../seo/html-entities.ts";
 import {
   buildVenueWhatsAppUrl,
   normalizePhoneForWhatsApp,
@@ -218,7 +219,9 @@ export function venueAboutPlain(description: unknown): string {
       const children = (block as PortableBlock).children;
       if (!Array.isArray(children)) return "";
       return children
-        .map((span) => (typeof span?.text === "string" ? span.text : ""))
+        .map((span) =>
+          typeof span?.text === "string" ? decodeHtmlEntities(span.text) : "",
+        )
         .join("");
     })
     .map((part) => part.trim())

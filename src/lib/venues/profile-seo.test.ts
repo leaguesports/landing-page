@@ -149,6 +149,16 @@ describe("venue profile copy", () => {
     assert.match(venueProfileFaqs(sportsBar)[0]?.answer ?? "", /Cradock Ave/);
   });
 
+  it("decodes HTML entities in CMS metadata for titles and descriptions", () => {
+    assert.equal(
+      venueDocumentTitle({
+        name: "Zac's",
+        metadata: { ogTitle: "Cracker Zac&#x27;s Menlyn" },
+      }),
+      "Cracker Zac's Menlyn",
+    );
+  });
+
   it("uses Sanity metadata for the title and description when it is set", () => {
     const karting: VenueProfileInput = {
       ...court,

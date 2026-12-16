@@ -1,6 +1,7 @@
 import type { TypedObject } from "@portabletext/types";
 import type { SanityImageSource } from "@sanity/image-url";
 import type { GolfCourseCms } from "@/types/golf-course";
+import { decodeHtmlEntities } from "../lib/seo/html-entities.ts";
 import {
   mapVenueGallery,
   type VenueGalleryImage,
@@ -299,7 +300,7 @@ export function mapVenueRow(row: VenueRow): VenueDetail | null {
 
   return {
     _id: row._id,
-    name: row.name,
+    name: cmsPlainString(row.name) ?? "",
     slug: row.slug,
     description: asPortableText(row.description),
     hero_image: row.hero_image ?? null,
@@ -339,10 +340,14 @@ export function mapVenueRow(row: VenueRow): VenueDetail | null {
   };
 }
 
-function metaString(value: unknown): string | null {
+function cmsPlainString(value: unknown): string | null {
   if (typeof value !== "string") return null;
-  const text = value.trim();
+  const text = decodeHtmlEntities(value.trim());
   return text || null;
+}
+
+function metaString(value: unknown): string | null {
+  return cmsPlainString(value);
 }
 
 function mapVenueMetadata(
