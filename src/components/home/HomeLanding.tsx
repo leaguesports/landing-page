@@ -1,3 +1,4 @@
+import { IconPattern } from "@/components/decor/SportPatterns";
 import { SportyHome } from "@/components/home/SportyHome";
 import {
   buildWatchFixtureFace,
@@ -87,7 +88,7 @@ export function FeaturedMatch({ fixture }: { fixture: UpcomingFixture }) {
   return (
     <Link
       href={fixtureWatchHref(fixture)}
-      className="group relative isolate flex min-w-0 flex-[3_1_30rem] flex-col gap-6 overflow-hidden rounded-3xl bg-[#0f1a14] p-6 text-white shadow-[8px_8px_0_var(--color-brand)] sm:p-8"
+      className="group relative isolate flex min-w-0 flex-[3_1_30rem] flex-col gap-6 overflow-hidden rounded-3xl bg-[#0f1a14] p-6 text-white sm:p-8"
     >
       <Image
         src={fixture.imageUrl ?? "/images/home-hero.jpg"}
@@ -168,19 +169,26 @@ export function ComingUpRow({ fixture }: { fixture: UpcomingFixture }) {
     ? watchFixtureFill(face.away.primaryColour, "away")
     : "#0b0f0c";
   return (
-    <li className="py-2 pr-2">
+    <li className="py-1.5">
       <Link
         href={fixtureWatchHref(fixture)}
-        className="group relative flex overflow-hidden rounded-2xl bg-zinc-100 text-zinc-950 shadow-[6px_6px_0_var(--color-brand)] transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[8px_8px_0_var(--color-brand)]"
+        className="group relative flex overflow-hidden rounded-2xl bg-zinc-100 text-zinc-950 transition-transform hover:-translate-y-0.5"
       >
+        <IconPattern
+          color="#0b0f0c"
+          opacity={0.1}
+          size={16}
+          gap={38}
+          className="[mask-image:linear-gradient(90deg,transparent_25%,black)]"
+        />
         <span
           aria-hidden
-          className="w-2.5 shrink-0"
+          className="relative w-2.5 shrink-0"
           style={{
             background: `linear-gradient(180deg, ${home} 50%, ${away} 50%)`,
           }}
         />
-        <span className="flex min-w-0 flex-1 flex-col gap-1 px-4 py-3">
+        <span className="relative flex min-w-0 flex-1 flex-col gap-1 px-4 py-3">
           <span className="truncate text-[11px] font-black tracking-widest text-zinc-500 uppercase">
             {fixture.competition ?? "Fixture"}
           </span>
@@ -199,7 +207,7 @@ export function ComingUpRow({ fixture }: { fixture: UpcomingFixture }) {
             {venueCountLabel(count)}
           </span>
         </span>
-        <span className="relative flex w-24 shrink-0 flex-col items-center justify-center border-l-2 border-dashed border-zinc-300">
+        <span className="relative flex w-24 shrink-0 flex-col items-center justify-center border-l-2 border-dashed border-zinc-300 bg-[repeating-linear-gradient(-55deg,rgba(11,15,12,0.08)_0_6px,transparent_6px_12px)]">
           <span className="font-display kit text-2xl tabular-nums">
             {time ?? "TBC"}
           </span>
