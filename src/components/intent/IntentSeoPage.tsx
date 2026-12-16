@@ -729,6 +729,7 @@ export async function IntentSeoPage({
     intent,
     activity,
     locationTitle: location.title,
+    locationSlug: location.slug,
     venueCount: venues.length,
     usedCityFallback: results.usedCityFallback,
     cityTitle: results.cityTitle,
@@ -740,6 +741,7 @@ export async function IntentSeoPage({
     locationTitle: location.title,
     locationSlug: location.slug,
     venueCount: venues.length,
+    enrichment,
   });
   const jsonLd = buildIntentJsonLd({
     intent,

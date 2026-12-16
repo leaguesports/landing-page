@@ -1,5 +1,6 @@
 import type { IntentKind } from "./paths.ts";
 import type { IntentActivity } from "./activity.ts";
+import type { IntentPageEnrichment } from "./enrichment.ts";
 
 export type IntentFaq = {
   question: string;
@@ -111,6 +112,67 @@ function isJohannesburg(title: string, slug?: string | null): boolean {
   return title.trim().toLowerCase() === "johannesburg";
 }
 
+function isBasketballJohannesburgPlay(
+  intent: IntentKind,
+  activity: IntentActivity,
+  locationTitle: string,
+  locationSlug?: string | null,
+): boolean {
+  return (
+    intent === "play" &&
+    activity.slug === "basketball" &&
+    isJohannesburg(locationTitle, locationSlug)
+  );
+}
+
+function amenityStatCount(
+  enrichment: IntentPageEnrichment | undefined,
+  key: string,
+): number {
+  const stat = enrichment?.amenityStats.find((item) => item.key === key);
+  return stat?.count ?? 0;
+}
+
+/** Visible H2 above the venue list on play detail pages (when not the default template). */
+export function intentPlayVenuesSectionHeading(
+  activity: IntentActivity,
+  locationTitle: string,
+  locationSlug?: string | null,
+): string | null {
+  if (
+    activity.slug === "basketball" &&
+    isJohannesburg(locationTitle, locationSlug)
+  ) {
+    return "Basketball courts near you in Johannesburg";
+  }
+  return null;
+}
+
+function basketballJohannesburgPlayFaqs(
+  venueCount: number,
+  outdoorCount: number,
+  parkingCount: number,
+): IntentFaq[] {
+  const outdoorAnswer =
+    outdoorCount > 0
+      ? `Yes. ${outdoorCount} of the ${venueCount} listings on this page include outdoor space (the rest are indoor or mixed). [Zoo Lake Basketball Courts](/venues/zoo-lake-basketball-courts) is a well-known outdoor option; open each venue page for photos and amenities.`
+      : `Outdoor availability varies by club. Open venue pages from this list for photos and amenities — [Zoo Lake Basketball Courts](/venues/zoo-lake-basketball-courts) is a popular outdoor pick in the park.`;
+  return [
+    {
+      question: "Where can I play basketball in Johannesburg?",
+      answer: `LeagueSports lists ${venueCount} basketball venues in and around Johannesburg on this page. Start with [Zoo Lake Basketball Courts](/venues/zoo-lake-basketball-courts) or [University Road Basketball Courts](/venues/university-road-basketball-courts), or browse [basketball in Midrand](/play/basketball/midrand) and [Illovo](/play/basketball/illovo) for courts closer to those areas.`,
+    },
+    {
+      question: "Are there outdoor basketball courts?",
+      answer: outdoorAnswer,
+    },
+    {
+      question: "Do I need to book?",
+      answer: `Booking rules differ by venue. Many public outdoor courts are walk-on, while indoor clubs often want a slot — ${parkingCount} listed venues note parking if you are driving. Open the venue page for contact details, then book with the club directly or start a LeagueSports session when scoring is available.`,
+    },
+  ];
+}
+
 function rugbyJohannesburgNearMeFaqs(venueCount: number): IntentFaq[] {
   const count = Number.isFinite(venueCount) ? Math.max(0, Math.trunc(venueCount)) : 0;
   const listed =
@@ -136,8 +198,25 @@ export function intentDetailFaqs(input: {
   locationTitle: string;
   venueCount: number;
   locationSlug?: string | null;
+  enrichment?: IntentPageEnrichment;
 }): IntentFaq[] {
   const { intent, activity, locationTitle, venueCount } = input;
+
+  if (
+    isBasketballJohannesburgPlay(
+      intent,
+      activity,
+      locationTitle,
+      input.locationSlug,
+    )
+  ) {
+    return basketballJohannesburgPlayFaqs(
+      venueCount,
+      amenityStatCount(input.enrichment, "outdoor"),
+      amenityStatCount(input.enrichment, "parking"),
+    );
+  }
+
   const verb = intent === "watch" ? "watch" : "play";
   const placeNoun = intent === "watch" ? "bars and fan zones" : "courts and clubs";
 

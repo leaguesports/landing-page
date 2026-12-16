@@ -14,6 +14,7 @@ import {
   intentDetailDocumentTitle,
   intentDetailHeading,
   intentDetailTitle,
+  intentPlayVenuesSectionHeading,
   watchCityHubFaqs,
 } from "./copy.ts";
 import {
@@ -179,6 +180,54 @@ describe("intent copy", () => {
     });
     assert.equal(faqs.length, 3);
     assert.match(faqs[0]?.answer ?? "", /2 venues/);
+  });
+
+  it("customises basketball play Johannesburg heading, intro, and FAQs", () => {
+    const activity = buildIntentActivity({ slug: "basketball", name: "Basketball" });
+    const enrichment = buildIntentEnrichment("play", [
+      { name: "A", has_outdoor_area: true, has_parking: true },
+      { name: "B", has_outdoor_area: false, has_parking: true },
+    ]);
+    assert.equal(
+      intentPlayVenuesSectionHeading(activity, "Johannesburg", "johannesburg"),
+      "Basketball courts near you in Johannesburg",
+    );
+    const intro = buildIntentIntroParagraphs({
+      intent: "play",
+      activity,
+      locationTitle: "Johannesburg",
+      locationSlug: "johannesburg",
+      venueCount: 16,
+      usedCityFallback: false,
+      enrichment,
+    });
+    assert.equal(intro.length, 1);
+    const introText = intro[0] ?? "";
+    assert.match(introText, /basketball courts in Johannesburg/i);
+    assert.match(introText, /basketball courts near me/i);
+    assert.match(introText, /zoo-lake-basketball-courts/);
+    assert.match(introText, /play\/basketball\/midrand/);
+    const wordCount = introText.split(/\s+/).filter(Boolean).length;
+    assert.ok(wordCount >= 80 && wordCount <= 120);
+
+    const faqs = intentDetailFaqs({
+      intent: "play",
+      activity,
+      locationTitle: "Johannesburg",
+      locationSlug: "johannesburg",
+      venueCount: 16,
+      enrichment: buildIntentEnrichment("play", Array.from({ length: 16 }, (_, i) => ({
+        name: `Court ${i}`,
+        has_outdoor_area: i < 10,
+        has_parking: i < 15,
+      }))),
+    });
+    assert.equal(faqs.length, 3);
+    assert.equal(faqs[0]?.question, "Where can I play basketball in Johannesburg?");
+    assert.equal(faqs[1]?.question, "Are there outdoor basketball courts?");
+    assert.equal(faqs[2]?.question, "Do I need to book?");
+    assert.match(faqs[1]?.answer ?? "", /10 of the 16/);
+    assert.match(faqs[2]?.answer ?? "", /15 listed venues note parking/);
   });
 
   it("adds rugby near-me FAQs on the Johannesburg watch hub only", () => {

@@ -1,3 +1,4 @@
+import { FaqAnswerText } from "@/components/faq/FaqAnswerText";
 import { ConversionKit } from "@/components/conversion/ConversionKit";
 import type { CtaMatrix } from "@/lib/conversion/cta-matrix";
 import type { IntentAmenityStat } from "@/lib/intent/enrichment";
@@ -53,7 +54,9 @@ export function IntentHero({
 
         <div className="mt-5 max-w-2xl space-y-3 text-base leading-relaxed text-zinc-600">
           {introParagraphs.map((paragraph) => (
-            <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+            <p key={paragraph.slice(0, 48)}>
+              <FaqAnswerText text={paragraph} />
+            </p>
           ))}
         </div>
 
