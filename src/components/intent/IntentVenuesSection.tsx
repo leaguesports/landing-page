@@ -3,8 +3,10 @@ import { CoverageNotify } from "@/components/conversion/CoverageNotify";
 import { VenueListCard } from "@/components/venues/VenueListCard";
 import type { CtaMatrix } from "@/lib/conversion/cta-matrix";
 import { guideVenueMarkInitial } from "@/lib/guides/venueMedia";
+import { intentPlayVenuesSectionHeading } from "@/lib/intent/copy";
 import type { IntentKind } from "@/lib/intent/paths";
 import { intentPath } from "@/lib/intent/paths";
+import { buildIntentActivity } from "@/lib/intent/activity";
 import {
   dedupeVenuesBySlug,
   venueBroadcastSportSlugs,
@@ -67,6 +69,18 @@ export function IntentVenuesSection({
   const verb = intent === "watch" ? "Watch" : "Play";
   const now = new Date();
   const listedVenues = intent === "watch" ? dedupeVenuesBySlug(venues) : venues;
+  const playSectionHeading =
+    intent === "play"
+      ? intentPlayVenuesSectionHeading(
+          buildIntentActivity({ slug: activitySlug, name: activityName }),
+          locationTitle,
+          locationSlug,
+        )
+      : null;
+  const venuesHeading =
+    intent === "watch"
+      ? `${activityName} venues in ${locationTitle}`
+      : (playSectionHeading ?? `${verb} ${activityName} in ${locationTitle}`);
 
   return (
     <section
@@ -81,9 +95,7 @@ export function IntentVenuesSection({
             Venues
           </p>
           <h2 className="font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl">
-            {intent === "watch"
-              ? `${activityName} venues in ${locationTitle}`
-              : `${verb} ${activityName} in ${locationTitle}`}
+            {venuesHeading}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base">
             {intent === "watch"

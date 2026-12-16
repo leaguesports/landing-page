@@ -217,10 +217,16 @@ export function resolveIntentIndexPolicy(input: {
 }
 
 /** Unique-ish intro paragraphs for the detail hero. */
+function isJohannesburgLocation(title: string, slug?: string | null): boolean {
+  if (slug?.trim().toLowerCase() === "johannesburg") return true;
+  return title.trim().toLowerCase() === "johannesburg";
+}
+
 export function buildIntentIntroParagraphs(input: {
   intent: IntentKind;
   activity: IntentActivity;
   locationTitle: string;
+  locationSlug?: string | null;
   venueCount: number;
   usedCityFallback: boolean;
   cityTitle?: string | null;
@@ -236,6 +242,27 @@ export function buildIntentIntroParagraphs(input: {
     enrichment,
   } = input;
   const paragraphs: string[] = [];
+
+  if (
+    intent === "play" &&
+    activity.slug === "basketball" &&
+    isJohannesburgLocation(locationTitle, input.locationSlug) &&
+    venueCount > 0 &&
+    !usedCityFallback
+  ) {
+    const outdoor =
+      enrichment.amenityStats.find((item) => item.key === "outdoor")?.count ?? 0;
+    const parking =
+      enrichment.amenityStats.find((item) => item.key === "parking")?.count ?? 0;
+    const outdoorLine =
+      outdoor > 0
+        ? `${outdoor} with outdoor space and ${parking} with parking`
+        : `${parking} with parking`;
+    paragraphs.push(
+      `Johannesburg mixes indoor gyms and open-air hoops, and this page lists basketball courts in Johannesburg you can compare before you travel. LeagueSports currently shows ${venueCount} venues — ${outdoorLine} — so when you search for basketball courts near me you can see what suits your squad. Open a listing for hours and contact details; popular picks include [Zoo Lake Basketball Courts](/venues/zoo-lake-basketball-courts) and [University Road Basketball Courts](/venues/university-road-basketball-courts). To start a session, message the club from the venue page or use LeagueSports scoring when it is enabled. For nearby suburbs see [basketball in Midrand](/play/basketball/midrand) and [Illovo](/play/basketball/illovo).`,
+    );
+    return paragraphs;
+  }
 
   if (venueCount <= 0) {
     paragraphs.push(
