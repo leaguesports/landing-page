@@ -317,8 +317,8 @@ export function SportyHome({
               <li key={f.slug}>
                 <Link
                   href={fixtureWatchHref(f)}
-                  className="group relative flex w-[21rem] overflow-hidden rounded-2xl border-2 shadow-[5px_5px_0_var(--color-brand)] transition-[transform,box-shadow] hover:-translate-y-1 hover:shadow-[8px_8px_0_var(--color-brand)]"
-                  style={{ background: k.bg, borderColor: k.ink }}
+                  className="group relative flex w-[21rem] overflow-hidden rounded-2xl shadow-[6px_6px_0_var(--color-brand)] transition-[transform,box-shadow] hover:-translate-y-1 hover:shadow-[9px_9px_0_var(--color-brand)]"
+                  style={{ background: k.panel }}
                 >
                   <span
                     className="w-3 shrink-0"
@@ -352,12 +352,12 @@ export function SportyHome({
                     style={{ borderColor: `${k.ink}25` }}
                   >
                     <span
-                      className="absolute -top-3.5 -left-3.5 h-6 w-6 rounded-full border-2"
-                      style={{ background: k.bg, borderColor: k.ink }}
+                      className="absolute -top-3 -left-3 h-6 w-6 rounded-full"
+                      style={{ background: k.bg }}
                     />
                     <span
-                      className="absolute -bottom-3.5 -left-3.5 h-6 w-6 rounded-full border-2"
-                      style={{ background: k.bg, borderColor: k.ink }}
+                      className="absolute -bottom-3 -left-3 h-6 w-6 rounded-full"
+                      style={{ background: k.bg }}
                     />
                     <span className={`${kitType} text-3xl`}>{time(f)}</span>
                     <span className="text-[11px] font-bold uppercase opacity-60">

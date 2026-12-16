@@ -171,7 +171,7 @@ export function ComingUpRow({ fixture }: { fixture: UpcomingFixture }) {
     <li className="py-2 pr-2">
       <Link
         href={fixtureWatchHref(fixture)}
-        className="group relative flex overflow-hidden rounded-2xl border-2 border-zinc-950 bg-white text-zinc-950 shadow-[5px_5px_0_var(--color-brand)] transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--color-brand)]"
+        className="group relative flex overflow-hidden rounded-2xl bg-zinc-100 text-zinc-950 shadow-[6px_6px_0_var(--color-brand)] transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[8px_8px_0_var(--color-brand)]"
       >
         <span
           aria-hidden
@@ -193,7 +193,7 @@ export function ComingUpRow({ fixture }: { fixture: UpcomingFixture }) {
             className={`w-fit rounded-full px-2.5 py-0.5 text-[11px] font-black uppercase italic ${
               count > 0
                 ? "bg-[var(--color-brand)] text-zinc-950"
-                : "bg-zinc-100 text-zinc-700"
+                : "bg-white text-zinc-700"
             }`}
           >
             {venueCountLabel(count)}
