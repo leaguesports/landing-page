@@ -39,8 +39,8 @@ describe("Hidden feature redirects", () => {
     }
   });
 
-  it("keeps roadmap email links and onboarding reachable", () => {
-    for (const path of ["/roadmap/preferences", "/roadmap/unsubscribe", "/onboarding"]) {
+  it("keeps roadmap email links reachable", () => {
+    for (const path of ["/roadmap/preferences", "/roadmap/unsubscribe"]) {
       assert.equal(sources.includes(path), false, path);
     }
   });

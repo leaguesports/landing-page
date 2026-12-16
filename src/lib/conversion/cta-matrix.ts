@@ -3,11 +3,8 @@ import { intentOrDirectoryHref, intentPath } from "../intent/paths.ts";
 import { parseEventsCityParam } from "../sports/events-city.ts";
 import type { CtaSlot, PageType } from "../analytics/track.ts";
 
-export const SCORECARD_SPORTS = ["padel", "golf", "darts"] as const;
-export type ScorecardSport = (typeof SCORECARD_SPORTS)[number];
-
-export const ORGANISE_SPORTS = ["padel", "golf"] as const;
-export type OrganiseSport = (typeof ORGANISE_SPORTS)[number];
+/** Sports people play at a venue rather than watch there: no "Find fixtures". */
+const PLAY_ONLY_SPORTS = new Set(["padel", "golf", "darts"]);
 
 export type ConversionPageType =
   | "play_city_sport"
@@ -32,7 +29,6 @@ export type CtaMatrixInput = {
   eventSlug?: string | null;
   guideIntent?: "play" | "watch" | null;
   venueCount?: number;
-  hasScorecard?: boolean;
   /**
    * Venue pages only. False hides the "Find fixtures" primary (climbing,
    * karting, and other non-events sports). Omitted keeps today's CTA.
@@ -53,63 +49,6 @@ export type CtaMatrix = {
   fallback: ConversionFallbackKind;
 };
 
-export function isScorecardSport(sport: string | null | undefined): boolean {
-  const slug = sport?.trim().toLowerCase();
-  return slug === "padel" || slug === "golf" || slug === "darts";
-}
-
-export function isOrganiseSport(sport: string | null | undefined): boolean {
-  const slug = sport?.trim().toLowerCase();
-  return slug === "padel" || slug === "golf";
-}
-
-export function startMatchLabel(sport: string | null | undefined): string {
-  const slug = sport?.trim().toLowerCase();
-  if (slug === "golf") return "Start a round";
-  if (slug === "darts") return "Start a game";
-  if (slug === "padel") return "Start a match";
-  return "Start a match";
-}
-
-function appendParams(
-  path: string,
-  params: Record<string, string | null | undefined>,
-): string {
-  const [base, existing] = path.split("?");
-  const qs = new URLSearchParams(existing ?? "");
-  for (const [key, value] of Object.entries(params)) {
-    const trimmed = value?.trim();
-    if (!trimmed) continue;
-    qs.set(key, trimmed);
-  }
-  const serialized = qs.toString();
-  return serialized ? `${base}?${serialized}` : base;
-}
-
-function sportPlayHref(sport: string): string {
-  if (sport === "golf") return "/play/golf";
-  if (sport === "darts") return "/play/darts";
-  if (sport === "padel") return "/play/padel";
-  return "/play";
-}
-
-/** Deep-link into the surviving sport hub, with venue, sport, and city prefills. */
-export function createFlowHref(
-  _kind: "start" | "organise",
-  input: {
-    sport?: string | null;
-    venue?: string | null;
-    city?: string | null;
-  } = {},
-): string {
-  const sport = input.sport?.trim().toLowerCase() ?? "";
-  return appendParams(sportPlayHref(sport), {
-    venue: input.venue,
-    sport: sport || undefined,
-    city: input.city,
-  });
-}
-
 export function findVenuesHref(input: {
   intent: "play" | "watch";
   sport?: string | null;
@@ -126,29 +65,6 @@ export function findVenuesHref(input: {
 
 function playPrimary(input: CtaMatrixInput): ConversionCta {
   const sport = input.sport?.trim().toLowerCase() || null;
-  const hasScorecard = input.hasScorecard ?? isScorecardSport(sport);
-  if (hasScorecard) {
-    return {
-      id: "start_match",
-      label: startMatchLabel(sport),
-      href: createFlowHref("start", {
-        sport,
-        venue: input.venueSlug,
-        city: input.city,
-      }),
-    };
-  }
-  if (isOrganiseSport(sport)) {
-    return {
-      id: "organise",
-      label: "Organise a game",
-      href: createFlowHref("organise", {
-        sport,
-        venue: input.venueSlug,
-        city: input.city,
-      }),
-    };
-  }
   return {
     id: "find_venues",
     label: "Find venues",
@@ -163,31 +79,6 @@ function playPrimary(input: CtaMatrixInput): ConversionCta {
 
 function playSecondary(input: CtaMatrixInput): ConversionCta {
   const sport = input.sport?.trim().toLowerCase() || null;
-  const hasScorecard = input.hasScorecard ?? isScorecardSport(sport);
-  if (hasScorecard) {
-    return {
-      id: "find_venues",
-      label: "Find venues",
-      href: findVenuesHref({
-        intent: "play",
-        sport,
-        city: input.city,
-        hash: input.venueCount !== undefined ? "#venues" : null,
-      }),
-    };
-  }
-  if (isOrganiseSport(sport)) {
-    return {
-      id: "find_venues",
-      label: "Find venues",
-      href: findVenuesHref({
-        intent: "play",
-        sport,
-        city: input.city,
-        hash: "#venues",
-      }),
-    };
-  }
   return {
     id: "browse_sport",
     label: sport ? `Browse ${sport}` : "Browse sports",
@@ -273,19 +164,10 @@ function eventSecondary(input: CtaMatrixInput): ConversionCta {
 
 function venuePrimary(input: CtaMatrixInput): ConversionCta {
   const sport = input.sport?.trim().toLowerCase() || null;
-  const hasScorecard = input.hasScorecard ?? isScorecardSport(sport);
-  if (hasScorecard) {
-    return {
-      id: "start_match",
-      label: startMatchLabel(sport),
-      href: createFlowHref("start", {
-        sport,
-        venue: input.venueSlug,
-        city: input.city,
-      }),
-    };
+  if (sport && PLAY_ONLY_SPORTS.has(sport) && input.hasWhatsApp && input.whatsAppHref) {
+    return { id: "whatsapp", label: "Inquire on WhatsApp", href: input.whatsAppHref };
   }
-  if (input.supportsFixtures === false) {
+  if (input.supportsFixtures === false || (sport && PLAY_ONLY_SPORTS.has(sport))) {
     return venueSecondary(input);
   }
   return {

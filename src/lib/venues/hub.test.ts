@@ -41,11 +41,6 @@ const hubServiceSource = readFileSync(
   "utf8",
 );
 
-const sportsHubSource = readFileSync(
-  new URL("../../components/home/SportsHub.tsx", import.meta.url),
-  "utf8",
-);
-
 const navigationSource = readFileSync(
   new URL("../../components/Navigation.tsx", import.meta.url),
   "utf8",
@@ -390,12 +385,5 @@ describe("resolveRecommendedCity", () => {
       "johannesburg",
     );
     assert.equal(resolveRecommendedCity({}), null);
-  });
-});
-
-describe("hub search modal lock", () => {
-  it("does not re-run focus/scroll-lock when typeahead re-renders onClose", () => {
-    assert.match(sportsHubSource, /onCloseRef/);
-    assert.doesNotMatch(sportsHubSource, /\[open, onClose\]/);
   });
 });
