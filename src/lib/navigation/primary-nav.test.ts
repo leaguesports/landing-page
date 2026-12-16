@@ -1,16 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { activeMobileTab, MOBILE_TABS, NAV_CITIES, PRIMARY_NAV } from "./primary-nav.ts";
+import { activePrimaryNav, NAV_CITIES, PRIMARY_NAV } from "./primary-nav.ts";
 
 test("primary nav is Watch, Play, Events, Guides", () => {
   assert.deepEqual(
     PRIMARY_NAV.map((item) => item.label),
     ["Watch", "Play", "Events", "Guides"],
   );
-});
-
-test("mobile tabs match the header nav", () => {
-  assert.deepEqual(MOBILE_TABS, PRIMARY_NAV);
 });
 
 test("Play links to the Play hub, not the scoring app", () => {
@@ -24,12 +20,12 @@ test("city links go to the Watch and Play city pages", () => {
   assert.equal(jhb?.playHref, "/play/johannesburg");
 });
 
-test("active mobile tab follows the path", () => {
-  assert.equal(activeMobileTab("/watch/rugby"), "watch");
-  assert.equal(activeMobileTab("/play/padel/johannesburg"), "play");
-  assert.equal(activeMobileTab("/events/ireland-vs-england-2027-02-07"), "events");
-  assert.equal(activeMobileTab("/guides/best-sports-bars-johannesburg"), "guides");
-  assert.equal(activeMobileTab("/venues", "?intent=watch"), "watch");
-  assert.equal(activeMobileTab("/venues/benchwarmers-sports-bar"), null);
-  assert.equal(activeMobileTab("/"), null);
+test("active primary nav follows the path", () => {
+  assert.equal(activePrimaryNav("/watch/rugby"), "watch");
+  assert.equal(activePrimaryNav("/play/padel/johannesburg"), "play");
+  assert.equal(activePrimaryNav("/events/ireland-vs-england-2027-02-07"), "events");
+  assert.equal(activePrimaryNav("/guides/best-sports-bars-johannesburg"), "guides");
+  assert.equal(activePrimaryNav("/venues", "?intent=watch"), "watch");
+  assert.equal(activePrimaryNav("/venues/benchwarmers-sports-bar"), null);
+  assert.equal(activePrimaryNav("/"), null);
 });

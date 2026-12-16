@@ -23,7 +23,7 @@ import {
 import { createPortal } from "react-dom";
 
 const TRIGGER_CLASS =
-  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-zinc-950 shadow-sm transition-colors hover:bg-zinc-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]";
+  "inline-flex h-10 w-10 shrink-0 items-center justify-center text-white transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]";
 
 const INPUT_CLASS =
   "h-12 w-full min-w-0 rounded-2xl border border-white/12 bg-white/5 pr-11 pl-11 text-[15px] text-white outline-none placeholder:text-zinc-500 focus:border-[var(--color-brand)]/45 focus:ring-2 focus:ring-[var(--color-brand)]/20 [&::-webkit-search-cancel-button]:hidden";
@@ -59,7 +59,7 @@ export function NavbarSearchFallback() {
       tabIndex={-1}
       className={`${TRIGGER_CLASS} opacity-70`}
     >
-      <Search className="h-4 w-4" aria-hidden />
+      <Search className="h-6 w-6" strokeWidth={2} aria-hidden />
     </button>
   );
 }
@@ -429,7 +429,7 @@ export function NavbarSearch() {
         onClick={() => updateField({ open: true, active: -1 })}
         className={TRIGGER_CLASS}
       >
-        <Search className="h-4 w-4" aria-hidden />
+        <Search className="h-6 w-6" strokeWidth={2} aria-hidden />
       </button>
       {modal}
     </>
