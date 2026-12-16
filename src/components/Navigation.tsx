@@ -7,7 +7,6 @@ import {
   NavbarSearch,
   NavbarSearchFallback,
 } from "@/components/search/NavbarSearch";
-import { MobileSearchToggle } from "@/components/search/MobileSearchToggle";
 import { PRIMARY_NAV } from "@/lib/navigation/primary-nav";
 
 const NAV_LINK_CLASS =
@@ -37,13 +36,10 @@ export default function Navigation() {
               </Link>
             ))}
           </nav>
-          <div className="hidden min-w-0 flex-1 sm:block lg:max-w-sm xl:max-w-md">
+          <div className="flex items-center gap-2 sm:gap-3">
             <Suspense fallback={<NavbarSearchFallback />}>
               <NavbarSearch />
             </Suspense>
-          </div>
-          <div className="flex items-center gap-2 sm:contents">
-            <MobileSearchToggle />
             <HeaderSessionControls />
           </div>
         </div>
