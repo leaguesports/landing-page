@@ -39,11 +39,20 @@ Structured catalog: `surfaces.ts` (kept in sync by `surfaces.test.ts`).
 | Navbar search | `search_submit`, `search_result_click` | `search_location: navbar` |
 | Auth soft wall | `auth_soft_wall` | Any page that triggers soft wall |
 
-### Home `/`
+### Home `/` (`SportyHome`)
 
-| Surface | Events | Notes |
+| Surface | Events | `cta_id` |
 | --- | --- | --- |
-| Hero search | `search_submit`, `search_result_click` | `search_location: hero` |
+| Find a bar / Find a court | `cta_click` | `find_bar`, `find_court` |
+| Next-up fixture card | `cta_click` | `next_up_fixture` |
+| All fixtures | `cta_click` | `all_fixtures` |
+| Fixture tickets | `cta_click` | `fixture_ticket` |
+| Pick your sport tiles | `cta_click` | `pick_sport` |
+| City Watch / Play | `cta_click` | `city_watch`, `city_play` |
+| Guide cards | `cta_click` | `guide_card` |
+| Claim your venue | `cta_click` | `claim_venue` |
+
+`page_type` is `other` for home marketing CTAs. Navbar search still fires `search_*` globally; the marketing home no longer mounts `HeroSearch`.
 
 ### Play landing `/play`
 

@@ -1,3 +1,4 @@
+import { TrackedCtaLink } from "@/components/conversion/TrackedCtaLink";
 import { Confetti, Dots, IconPattern } from "@/components/decor/SportPatterns";
 import { sportPagePath } from "@/lib/follow/follow-pages";
 import {
@@ -11,7 +12,6 @@ import type { UpcomingFixture } from "@/lib/sports/events-feed";
 import type { FeaturedHomeVenue } from "@/lib/venues/featured-home";
 import type { HomeStats } from "@/services/venueHub";
 import Image from "next/image";
-import Link from "next/link";
 
 export type SportyHomeGuide = {
   id: string;
@@ -172,24 +172,30 @@ export function SportyHome({
               South Africa.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
+              <TrackedCtaLink
                 href="/watch"
+                ctaId="find_bar"
+                pageType="other"
+                slot="hero"
                 className="inline-flex min-h-14 items-center rounded-full px-8 transition-transform hover:-translate-y-1"
                 style={{ background: k.main, color: k.mainInk }}
               >
                 <span className="text-lg font-black uppercase italic">
                   Find a bar →
                 </span>
-              </Link>
-              <Link
+              </TrackedCtaLink>
+              <TrackedCtaLink
                 href="/play"
+                ctaId="find_court"
+                pageType="other"
+                slot="hero"
                 className="inline-flex min-h-14 items-center rounded-full px-8 transition-transform hover:-translate-y-1"
                 style={{ background: k.alt, color: k.altInk }}
               >
                 <span className="text-lg font-black uppercase italic">
                   Find a court →
                 </span>
-              </Link>
+              </TrackedCtaLink>
             </div>
           </div>
 
@@ -220,8 +226,13 @@ export function SportyHome({
               />
             </div>
             {lead ? (
-              <Link
+              <TrackedCtaLink
                 href={fixtureWatchHref(lead)}
+                ctaId="next_up_fixture"
+                pageType="other"
+                slot="hero"
+                sport={lead.sportSlug}
+                slug={lead.slug}
                 className="absolute -bottom-8 -left-4 flex items-stretch overflow-hidden rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.25)] sm:-left-10"
                 style={{ background: k.alt, color: k.altInk }}
               >
@@ -253,7 +264,7 @@ export function SportyHome({
                     {when(lead)}
                   </span>
                 </span>
-              </Link>
+              </TrackedCtaLink>
             ) : null}
           </div>
         </div>
@@ -301,13 +312,16 @@ export function SportyHome({
             <br />
             week
           </h2>
-          <Link
+          <TrackedCtaLink
             href="/events"
+            ctaId="all_fixtures"
+            pageType="other"
+            slot="inline"
             className="text-sm font-black uppercase italic underline decoration-4 underline-offset-4"
             style={{ textDecorationColor: k.main }}
           >
             All fixtures
-          </Link>
+          </TrackedCtaLink>
         </div>
         <ul className="mt-8 flex gap-5 overflow-x-auto pt-1 pr-3 pb-5">
           {fixtures.slice(0, 8).map((f) => {
@@ -315,8 +329,13 @@ export function SportyHome({
             const fc = face(f);
             return (
               <li key={f.slug}>
-                <Link
+                <TrackedCtaLink
                   href={fixtureWatchHref(f)}
+                  ctaId="fixture_ticket"
+                  pageType="other"
+                  slot="inline"
+                  sport={f.sportSlug}
+                  slug={f.slug}
                   className="group relative flex w-[21rem] overflow-hidden rounded-2xl transition-transform hover:-translate-y-1"
                   style={{ background: k.panel }}
                 >
@@ -371,7 +390,7 @@ export function SportyHome({
                       {when(f)}
                     </span>
                   </span>
-                </Link>
+                </TrackedCtaLink>
               </li>
             );
           })}
@@ -401,8 +420,12 @@ export function SportyHome({
               const im = s.kind === "Play" ? img(s.slug) : null;
               return (
                 <li key={s.slug}>
-                  <Link
+                  <TrackedCtaLink
                     href={s.href}
+                    ctaId="pick_sport"
+                    pageType="other"
+                    slot="inline"
+                    sport={s.slug}
                     className="group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-2xl p-4 transition-transform hover:-translate-y-1.5"
                     style={{ background: k.alt, color: k.altInk }}
                   >
@@ -441,7 +464,7 @@ export function SportyHome({
                     >
                       {s.label}
                     </span>
-                  </Link>
+                  </TrackedCtaLink>
                 </li>
               );
             })}
@@ -504,20 +527,28 @@ export function SportyHome({
               </span>
               <span className={`${kitType} block text-3xl`}>{c.name}</span>
               <span className="mt-4 flex gap-2">
-                <Link
+                <TrackedCtaLink
                   href={c.watchHref}
+                  ctaId="city_watch"
+                  pageType="other"
+                  slot="inline"
+                  city={c.slug}
                   className="-skew-x-12 rounded px-3 py-1 text-sm font-black uppercase"
                   style={{ background: k.main, color: k.mainInk }}
                 >
                   <span className="inline-block">Watch</span>
-                </Link>
-                <Link
+                </TrackedCtaLink>
+                <TrackedCtaLink
                   href={c.playHref}
+                  ctaId="city_play"
+                  pageType="other"
+                  slot="inline"
+                  city={c.slug}
                   className="-skew-x-12 rounded border-2 px-3 py-0.5 text-sm font-black uppercase"
                   style={{ borderColor: "currentColor" }}
                 >
                   <span className="inline-block">Play</span>
-                </Link>
+                </TrackedCtaLink>
               </span>
             </li>
           ))}
@@ -535,8 +566,11 @@ export function SportyHome({
           <ul className="mt-8 grid gap-5 sm:grid-cols-3">
             {guides.slice(0, 3).map((g) => (
               <li key={g.id}>
-                <Link
+                <TrackedCtaLink
                   href={g.href}
+                  ctaId="guide_card"
+                  pageType="other"
+                  slot="inline"
                   className="group block overflow-hidden rounded-2xl"
                   style={{ background: k.panel }}
                 >
@@ -568,7 +602,7 @@ export function SportyHome({
                   <span className="block p-4 text-lg leading-snug font-black">
                     {g.title.replace(/ \| LeagueSports$/, "")}
                   </span>
-                </Link>
+                </TrackedCtaLink>
               </li>
             ))}
           </ul>
@@ -602,15 +636,18 @@ export function SportyHome({
             <p className="mt-3 font-semibold opacity-80">
               Claim your free listing and pack the place on matchday.
             </p>
-            <Link
+            <TrackedCtaLink
               href="/claim"
+              ctaId="claim_venue"
+              pageType="other"
+              slot="inline"
               className="mt-6 inline-flex min-h-12 items-center rounded-full px-7"
               style={{ background: k.main, color: k.mainInk }}
             >
               <span className="font-black uppercase italic">
                 Claim your venue →
               </span>
-            </Link>
+            </TrackedCtaLink>
           </div>
         </div>
       </section>

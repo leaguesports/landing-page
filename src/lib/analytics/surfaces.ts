@@ -32,10 +32,11 @@ export const TRACKING_SURFACES: readonly TrackingSurface[] = [
     notes: "Sheet open from guest intents",
   },
   {
-    surface: "Home /",
+    surface: "Home / (SportyHome)",
     pageType: "other",
-    events: ["search_submit", "search_result_click"],
-    notes: "HeroSearch — search_location=hero",
+    events: ["cta_click"],
+    notes:
+      "find_bar, find_court, next_up_fixture, all_fixtures, fixture_ticket, pick_sport, city_watch, city_play, guide_card, claim_venue",
   },
   {
     surface: "Play landing /play",
