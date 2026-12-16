@@ -1,5 +1,7 @@
 "use client";
 
+import { trackActivation } from "@/lib/analytics/activation";
+import { track } from "@/lib/analytics/track";
 import { useAuth } from "@/hooks/useAuth";
 import {
   isPadelCaptureAction,
@@ -73,6 +75,13 @@ export function PadelHome({
     setNotice(null);
     setCapturing(true);
     writeCaptureInUrl(true);
+    track("game_start", {
+      sport: "padel",
+      page_type: "scorecard",
+      cta_slot: "inline",
+      cta_id: "record_match",
+    });
+    trackActivation("padel_match_create", { sport: "padel" });
   }
 
   function closeCapture() {

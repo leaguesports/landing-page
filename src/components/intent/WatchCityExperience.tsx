@@ -1,5 +1,6 @@
 "use client";
 
+import { ConversionKit } from "@/components/conversion/ConversionKit";
 import { CoverageNotify } from "@/components/conversion/CoverageNotify";
 import { WatchFixtureCard } from "@/components/intent/WatchFixtureCard";
 import { VenueListCard } from "@/components/venues/VenueListCard";
@@ -203,6 +204,20 @@ export function WatchCityExperience({
           >
             {livingCount}
           </p>
+          <div className="mt-6">
+            <ConversionKit
+              surface="light"
+              matrix={matrix}
+              tone="watch"
+              sport={sportSlug}
+              city={citySlug}
+              sourcePage={sourcePage}
+              pageKey={`watch:${mode}:${sportSlug ?? "all"}:${citySlug}`}
+              pageType="watch_city_sport"
+              showSticky
+              showFallback={false}
+            />
+          </div>
           {mode === "sport" && cityHubHref ? (
             <p className="mt-2">
               <Link

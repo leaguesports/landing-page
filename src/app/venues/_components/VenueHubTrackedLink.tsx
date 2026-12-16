@@ -1,9 +1,9 @@
 "use client";
 
-import { track } from "@/lib/analytics/track";
-import Link from "next/link";
+import { TrackedCtaLink } from "@/components/conversion/TrackedCtaLink";
 import type { ReactNode } from "react";
 
+/** Venue hub CTAs — thin wrapper so existing call sites keep working. */
 export function VenueHubTrackedLink({
   href,
   ctaId,
@@ -22,21 +22,17 @@ export function VenueHubTrackedLink({
   slug?: string | null;
 }) {
   return (
-    <Link
+    <TrackedCtaLink
       href={href}
+      ctaId={ctaId}
+      pageType="venue"
+      slot="inline"
       className={className}
-      onClick={() => {
-        track("cta_click", {
-          page_type: "venue",
-          cta_slot: "inline",
-          cta_id: ctaId,
-          ...(sport ? { sport } : {}),
-          ...(city ? { city } : {}),
-          ...(slug ? { slug } : {}),
-        });
-      }}
+      sport={sport}
+      city={city}
+      slug={slug}
     >
       {children}
-    </Link>
+    </TrackedCtaLink>
   );
 }

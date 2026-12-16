@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { TrackedCtaLink } from "@/components/conversion/TrackedCtaLink";
 import { Confetti, Dots, IconPattern } from "@/components/decor/SportPatterns";
 import {
   GuideCards,
@@ -147,8 +148,12 @@ export async function PlayLanding() {
               <ul className="mt-3 flex flex-wrap gap-2">
                 {NAV_CITIES.map((c, i) => (
                   <li key={c.slug}>
-                    <Link
+                    <TrackedCtaLink
                       href={c.playHref}
+                      ctaId="pick_city"
+                      pageType="other"
+                      slot="hero"
+                      city={c.slug}
                       className="inline-flex min-h-11 -skew-x-12 items-center rounded-md px-4 transition-transform hover:-translate-y-0.5"
                       style={{
                         background: i === 0 ? k.main : k.alt,
@@ -158,7 +163,7 @@ export async function PlayLanding() {
                       <span className="inline-block skew-x-12 font-black uppercase italic">
                         {c.name}
                       </span>
-                    </Link>
+                    </TrackedCtaLink>
                   </li>
                 ))}
               </ul>
@@ -194,8 +199,12 @@ export async function PlayLanding() {
               )}
             </div>
             {lead ? (
-              <Link
+              <TrackedCtaLink
                 href={lead.href}
+                ctaId="most_played_sport"
+                pageType="other"
+                slot="hero"
+                sport={lead.slug}
                 className="absolute -bottom-8 -left-4 flex items-stretch overflow-hidden rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.25)] sm:-left-10"
                 style={{ background: k.alt, color: k.altInk }}
               >
@@ -221,7 +230,7 @@ export async function PlayLanding() {
                     venues
                   </span>
                 </span>
-              </Link>
+              </TrackedCtaLink>
             ) : null}
           </div>
         </div>

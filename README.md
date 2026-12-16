@@ -34,16 +34,18 @@ Google Cloud Console authorized redirect URI must be that same callback URL. Loc
 
 Client helper: `track(event, params)` in `src/lib/analytics/track.ts`. Fires via existing `gtag` from `@next/third-parties/google` when `NEXT_PUBLIC_GA_MEASUREMENT_ID` is set. Events are client-only (no SSR double-fire). No emails or names in event params.
 
+**Full page → event map:** [`src/lib/analytics/TRACKING.md`](src/lib/analytics/TRACKING.md) (machine catalog: `surfaces.ts`).
+
 **Mark these as GA4 conversions (Brandon):**
 
 | Event | When |
 | --- | --- |
-| `game_start` | Live padel / golf / darts start |
+| `game_start` | Padel record/capture opens (live start when sessions ship) |
 | `game_lock` | Scorecard lock or capture result |
-| `generate_lead` | Coverage notify submit (`POST /api/intents/coverage`) |
-| `share_click` | WhatsApp or copy-link after start / lock / organise |
+| `generate_lead` | Coverage notify submit (`POST /api/intents/coverage`) or follow email |
+| `share_click` | WhatsApp or copy-link after start / lock / organise / event share |
 
-Other funnel events (not conversions): `cta_click`, `deep_link_land`, `auth_soft_wall`, `roadmap_vote`, `conversion_fallback`.
+Other funnel events (not conversions): `cta_click`, `deep_link_land`, `auth_soft_wall`, `roadmap_vote`, `conversion_fallback`, `search_submit`, `search_result_click`.
 
 Params include `page_type`, `cta_slot` (`hero` \| `sticky` \| `inline` \| `empty`), and sport/city/slug enums — never PII.
 
