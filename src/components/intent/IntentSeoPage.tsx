@@ -2,6 +2,7 @@ import { selectCtaMatrix, type CtaMatrix } from "@/lib/conversion/cta-matrix";
 import { IntentFaqSection } from "@/components/intent/IntentFaqSection";
 import { venuePhotoUrl } from "@/lib/venues/photo";
 import { FinderLanding } from "@/app/venues/_components/FinderLanding";
+import { WatchLanding } from "@/components/watch/WatchLanding";
 import { IntentHero } from "@/components/intent/IntentHero";
 import { IntentSportCities } from "@/components/intent/IntentSportCities";
 import { SportComingUp } from "@/components/intent/SportComingUp";
@@ -614,7 +615,11 @@ export async function IntentSeoPage({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <FinderLanding intent={intent} />
+        {intent === "watch" ? (
+          <WatchLanding />
+        ) : (
+          <FinderLanding intent={intent} />
+        )}
       </div>
     );
   }
