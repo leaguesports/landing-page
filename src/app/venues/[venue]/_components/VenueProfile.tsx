@@ -344,6 +344,11 @@ export async function VenueProfile({
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-2">
+                {venue.slug === "irene-country-club" && showBook ? (
+                  <a href="#book" className={OUTLINE}>
+                    Book tee times
+                  </a>
+                ) : null}
                 <a
                   href={mapsUrl}
                   target="_blank"

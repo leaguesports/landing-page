@@ -17,6 +17,7 @@ import {
   type VenueTemplateInput,
 } from "./page-template.ts";
 import { venueSupportsWatch } from "./watch-chrome.ts";
+import { venueSeoOverride } from "./venue-seo-overrides.ts";
 
 export type VenueProfileKind = "watch" | "play" | "hybrid" | "listing";
 
@@ -293,8 +294,10 @@ function metaText(value: string | null | undefined): string {
   return value?.replace(/\s+/g, " ").trim() ?? "";
 }
 
-/** `<title>`: metadata.title, then ogTitle, then the generated title. */
+/** `<title>`: slug override, then metadata.title, ogTitle, then generated. */
 export function venueDocumentTitle(venue: VenueProfileInput): string {
+  const override = venueSeoOverride(venue.slug);
+  if (override?.title) return override.title;
   const meta = venue.metadata;
   return metaText(meta?.title) || metaText(meta?.ogTitle) || venueProfileTitle(venue);
 }
@@ -304,6 +307,8 @@ export function venueDocumentTitle(venue: VenueProfileInput): string {
  * drops "X is where you can play Y" and the amenity line ("Food and parking").
  */
 export function venueProfileDescription(venue: VenueProfileInput): string {
+  const override = venueSeoOverride(venue.slug);
+  if (override?.description) return clamp(override.description);
   const meta = venue.metadata;
   const editorial = metaText(meta?.description) || metaText(meta?.ogDescription);
   if (editorial) return clamp(editorial);

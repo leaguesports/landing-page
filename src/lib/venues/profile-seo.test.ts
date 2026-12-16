@@ -149,6 +149,30 @@ describe("venue profile copy", () => {
     assert.match(venueProfileFaqs(sportsBar)[0]?.answer ?? "", /Cradock Ave/);
   });
 
+  it("applies Irene Country Club SEO override over Sanity metadata", () => {
+    const irene: VenueProfileInput = {
+      name: "Irene Country Club",
+      slug: "irene-country-club",
+      address: { suburb: "Irene", city: "Pretoria" },
+      broadcasts: [],
+      sports: [
+        { name: "Golf", slug: "golf" },
+        { name: "Tennis", slug: "tennis" },
+      ],
+      metadata: {
+        title: "Irene Country Club, Pretoria — Golf, Tennis, Squash and Padel",
+        description:
+          "18-hole golf, driving range, tennis, squash and padel at Irene Country Club in Centurion. Foresters is on site; visitors book tee times online.",
+      },
+    };
+    assert.equal(
+      venueDocumentTitle(irene),
+      "Irene Country Club, Pretoria: Book Golf, Tennis, Squash & Padel | LeagueSports",
+    );
+    assert.match(venueProfileDescription(irene), /Irene, Pretoria/);
+    assert.equal(venueProfileDescription(irene).includes("Centurion"), false);
+  });
+
   it("uses Sanity metadata for the title and description when it is set", () => {
     const karting: VenueProfileInput = {
       ...court,
