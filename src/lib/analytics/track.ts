@@ -39,6 +39,8 @@ export const PAGE_TYPES = [
   "lobby",
   "team",
   "roadmap",
+  "sport",
+  "series",
   "other",
 ] as const;
 

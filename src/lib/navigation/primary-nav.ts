@@ -10,7 +10,7 @@ export type PrimaryNavItem = {
 export const PLAY_FINDER_HREF = "/play";
 
 /**
- * Sitemap (Dec 2026): the header, mobile tabs and footer point at the same
+ * Sitemap (Dec 2026): the header, mobile menu and footer point at the same
  * four sections. Cities live inside Watch and Play; search is in the header.
  */
 export const PRIMARY_NAV: readonly PrimaryNavItem[] = [
@@ -43,19 +43,11 @@ export const NAV_CITIES: readonly NavCity[] = [
   navCity("pretoria", "Pretoria"),
 ];
 
-export type MobileTab = {
-  id: "watch" | "play" | "events" | "guides";
-  label: string;
-  href: string;
-};
-
-export const MOBILE_TABS: readonly MobileTab[] = PRIMARY_NAV;
-
-/** Which tab a path belongs to, for the mobile tab bar's selected state. */
-export function activeMobileTab(
+/** Which section a path belongs to, for the mobile menu's selected state. */
+export function activePrimaryNav(
   pathname: string,
   search = "",
-): MobileTab["id"] | null {
+): PrimaryNavItem["id"] | null {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (path === "/watch" || path.startsWith("/watch/")) return "watch";
   if (path === "/play" || path.startsWith("/play/")) return "play";

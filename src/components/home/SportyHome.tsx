@@ -1,4 +1,5 @@
 import { Confetti, Dots, IconPattern } from "@/components/decor/SportPatterns";
+import { sportPagePath } from "@/lib/follow/follow-pages";
 import {
   buildWatchFixtureFace,
   formatWatchFixtureDateStamp,
@@ -82,21 +83,21 @@ const SPORTS = [
     n: "01",
     slug: "rugby",
     label: "Rugby",
-    href: "/watch/rugby",
+    href: sportPagePath("rugby"),
     kind: "Watch",
   },
   {
     n: "02",
     slug: "soccer",
     label: "Soccer",
-    href: "/watch/soccer",
+    href: sportPagePath("soccer"),
     kind: "Watch",
   },
   {
     n: "03",
     slug: "cricket",
     label: "Cricket",
-    href: "/watch/cricket",
+    href: sportPagePath("cricket"),
     kind: "Watch",
   },
   { n: "04", slug: "padel", label: "Padel", href: "/play/padel", kind: "Play" },
