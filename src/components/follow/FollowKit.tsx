@@ -180,13 +180,20 @@ export function TicketRow({
       className="group relative flex w-[21rem] overflow-hidden rounded-2xl transition-transform hover:-translate-y-1"
       style={{ background: k.panel }}
     >
+      <IconPattern
+        color={k.ink}
+        opacity={0.1}
+        size={16}
+        gap={38}
+        className="[mask-image:linear-gradient(90deg,transparent_20%,black)]"
+      />
       <span
-        className="w-3 shrink-0"
+        className="relative w-3 shrink-0"
         style={{
           background: `linear-gradient(180deg, ${t.home.colour} 50%, ${away} 50%)`,
         }}
       />
-      <span className="flex min-w-0 flex-1 flex-col gap-3 p-5">
+      <span className="relative flex min-w-0 flex-1 flex-col gap-3 p-5">
         <span className="truncate text-[11px] font-black tracking-widest uppercase opacity-60">
           {(showComp && t.competition) || "Fixture"}
         </span>
@@ -204,7 +211,7 @@ export function TicketRow({
         </span>
       </span>
       <span
-        className="relative flex w-24 shrink-0 flex-col items-center justify-center border-l-2 border-dashed"
+        className="relative flex w-24 shrink-0 flex-col items-center justify-center border-l-2 border-dashed bg-[repeating-linear-gradient(-55deg,rgba(11,15,12,0.08)_0_6px,transparent_6px_12px)]"
         style={{ borderColor: `${k.ink}25` }}
       >
         <span
@@ -233,7 +240,7 @@ export function TicketRail({
   showComp?: boolean;
 }) {
   return (
-    <ul className="-mx-4 mt-6 flex gap-5 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0">
+    <ul className="-mx-4 mt-6 flex gap-5 overflow-x-auto px-4 pt-1 pb-5 sm:mx-0 sm:px-0 sm:pr-3">
       {tickets.map((t) => (
         <li key={t.key} className="shrink-0">
           <TicketRow t={t} showComp={showComp} />

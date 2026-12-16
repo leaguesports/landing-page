@@ -1,18 +1,18 @@
 import type { Guide } from "../actions";
 import { GuideCard } from "./GuideCard";
+import { KitBackdrop } from "@/components/decor/KitBackdrop";
 
 export function GuidesIndex({ guides }: { guides: Guide[] }) {
   return (
     <div className="min-h-screen bg-white text-zinc-950">
       <section className="relative overflow-hidden border-b border-zinc-100">
-        <div className="absolute inset-0 bg-linear-to-br from-emerald-50 via-white to-white" />
-        <div className="pointer-events-none absolute right-0 top-1/4 h-80 w-80 rounded-full bg-[var(--color-brand)]/10 blur-3xl" />
+        <KitBackdrop />
 
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
+          <p className="kit-pill mb-4">
             Editorial
           </p>
-          <h1 className="font-display text-5xl tracking-wide text-zinc-950 sm:text-6xl lg:text-7xl">
+          <h1 className="font-display kit text-5xl text-zinc-950 sm:text-6xl lg:text-7xl">
             Guides
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg">

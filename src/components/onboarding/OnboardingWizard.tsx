@@ -241,7 +241,7 @@ export function OnboardingWizard({
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
       <div className="animate-rise">
-        <p className="font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl">
+        <p className="font-display kit text-4xl text-zinc-950 sm:text-5xl">
           LEAGUE
           <span className="text-emerald-700">SPORTS</span>
         </p>
@@ -286,7 +286,7 @@ export function OnboardingWizard({
       </div>
 
       <section className="mt-8 rounded-3xl border border-zinc-200 bg-white p-6 sm:p-8">
-        <h1 className="font-display text-2xl tracking-wide text-zinc-950 sm:text-3xl">
+        <h1 className="font-display kit text-3xl text-zinc-950 sm:text-4xl">
           {current.title}
         </h1>
         <p className="mt-2 max-w-xl text-sm text-zinc-600">{current.blurb}</p>

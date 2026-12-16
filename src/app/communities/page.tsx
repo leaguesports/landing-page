@@ -30,7 +30,7 @@ export default async function CommunitiesPage() {
             <Users className="h-3.5 w-3.5" aria-hidden />
             Communities
           </p>
-          <h1 className="font-display max-w-4xl text-5xl tracking-wide text-white sm:text-6xl lg:text-7xl">
+          <h1 className="font-display kit max-w-4xl text-5xl text-white sm:text-6xl lg:text-7xl">
             Find your people.{" "}
             <span className="text-emerald-400">Play more often.</span>
           </h1>

@@ -2,6 +2,7 @@ import { sitemapSections, SITEMAP_PAGE_LINK } from "@/lib/seo/sitelinks";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { KitBackdrop } from "@/components/decor/KitBackdrop";
 
 export const metadata: Metadata = {
   title: SITEMAP_PAGE_LINK.title,
@@ -14,12 +15,13 @@ export default function SiteMapPage() {
 
   return (
     <div className="min-h-screen bg-white text-zinc-950">
-      <section className="border-b border-zinc-100 bg-zinc-50 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <div className="mx-auto max-w-6xl">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-emerald-800">
+      <section className="relative overflow-hidden border-b border-zinc-100 bg-white px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <KitBackdrop />
+        <div className="relative mx-auto max-w-6xl">
+          <p className="kit-pill mb-4">
             Everything on League Sports
           </p>
-          <h1 className="font-display text-4xl sm:text-6xl">Site map</h1>
+          <h1 className="font-display kit text-5xl sm:text-7xl">Site map</h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg">
             {SITEMAP_PAGE_LINK.description}
           </p>

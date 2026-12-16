@@ -45,7 +45,7 @@ export function AthletesMarketing() {
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
             Athlete tools
           </p>
-          <h1 className="font-display max-w-4xl text-5xl tracking-wide text-white sm:text-6xl lg:text-7xl">
+          <h1 className="font-display kit max-w-4xl text-5xl text-white sm:text-6xl lg:text-7xl">
             Your profile, friends, and communities.
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">
@@ -79,7 +79,7 @@ export function AthletesMarketing() {
                   Communities
                 </span>
               </div>
-              <h2 className="font-display text-4xl tracking-wide text-white sm:text-5xl">
+              <h2 className="font-display kit text-4xl text-white sm:text-5xl">
                 Find your people. Play more often.
               </h2>
               <p className="max-w-xl text-base leading-relaxed text-zinc-400 sm:text-lg">

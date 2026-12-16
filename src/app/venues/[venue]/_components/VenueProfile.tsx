@@ -78,7 +78,7 @@ function Block({
     >
       <h2
         id={`${id}-title`}
-        className="max-w-full font-display text-3xl tracking-wide text-zinc-950"
+        className="max-w-full font-display kit text-3xl text-zinc-950 sm:text-4xl"
       >
         {title}
       </h2>
@@ -272,10 +272,10 @@ export async function VenueProfile({
 
               <VenuePhotos venue={venue} place={place} />
 
-              <p className="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-800">
+              <p className="kit-pill mt-8">
                 {venueProfileEyebrow(venue)}
               </p>
-              <h1 className="mt-2 font-display text-4xl text-zinc-950 sm:text-6xl">
+              <h1 className="mt-3 font-display kit text-5xl text-zinc-950 sm:text-7xl">
                 {headings.shortName}
               </h1>
               {place ? (

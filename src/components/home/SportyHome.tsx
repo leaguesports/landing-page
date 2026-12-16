@@ -309,7 +309,7 @@ export function SportyHome({
             All fixtures
           </Link>
         </div>
-        <ul className="mt-8 flex gap-5 overflow-x-auto pb-4">
+        <ul className="mt-8 flex gap-5 overflow-x-auto pt-1 pr-3 pb-5">
           {fixtures.slice(0, 8).map((f) => {
             const [h, a] = colours(f);
             const fc = face(f);
@@ -320,13 +320,20 @@ export function SportyHome({
                   className="group relative flex w-[21rem] overflow-hidden rounded-2xl transition-transform hover:-translate-y-1"
                   style={{ background: k.panel }}
                 >
+                  <IconPattern
+                    color={k.ink}
+                    opacity={0.1}
+                    size={16}
+                    gap={38}
+                    className="[mask-image:linear-gradient(90deg,transparent_20%,black)]"
+                  />
                   <span
-                    className="w-3 shrink-0"
+                    className="relative w-3 shrink-0"
                     style={{
                       background: `linear-gradient(180deg, ${h} 50%, ${a} 50%)`,
                     }}
                   />
-                  <span className="flex flex-1 flex-col gap-3 p-5">
+                  <span className="relative flex flex-1 flex-col gap-3 p-5">
                     <span className="text-[11px] font-black tracking-widest uppercase opacity-60">
                       {f.competition ?? "Fixture"}
                     </span>
@@ -348,7 +355,7 @@ export function SportyHome({
                     </span>
                   </span>
                   <span
-                    className="relative flex w-24 shrink-0 flex-col items-center justify-center border-l-2 border-dashed"
+                    className="relative flex w-24 shrink-0 flex-col items-center justify-center border-l-2 border-dashed bg-[repeating-linear-gradient(-55deg,rgba(11,15,12,0.08)_0_6px,transparent_6px_12px)]"
                     style={{ borderColor: `${k.ink}25` }}
                   >
                     <span

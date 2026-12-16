@@ -15,7 +15,7 @@ export function HomeAthleteCta() {
             </p>
             <h2
               id="athlete-cta-heading"
-              className="font-display text-5xl tracking-wide text-white sm:text-6xl"
+              className="font-display kit text-5xl text-white sm:text-6xl"
             >
               Become a League Sports athlete
             </h2>

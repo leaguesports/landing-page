@@ -3,6 +3,7 @@ import { formatFixtureWhen } from "@/lib/sports/events-feed";
 import type { VenueScreeningDisplay } from "@/lib/sports/events-path";
 import { isRemoteVenuePhoto, venuePhotoUrl } from "@/lib/venues/photo";
 import type { Venue } from "@/services/venues";
+import { VenuePhotoFallback } from "@/components/decor/VenuePhotoFallback";
 import { CalendarDays, MapPin, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -53,7 +54,7 @@ export function VenueDirectoryCard({
         className={`relative overflow-hidden bg-zinc-100 ${
           embedded
             ? "aspect-[4/3]"
-            : "aspect-square w-28 shrink-0 rounded-xl md:aspect-[4/3] md:w-full md:rounded-2xl"
+            : "aspect-square w-28 shrink-0 rounded-2xl md:aspect-[4/3] md:w-full md:rounded-3xl"
         }`}
       >
         {isRemoteVenuePhoto(imageSrc) ? (
@@ -65,13 +66,7 @@ export function VenueDirectoryCard({
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 112px"
           />
         ) : (
-          // Same-origin SVG placeholder — next/image does not optimize SVG.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            className="absolute inset-0 h-full w-full object-cover"
-            src={imageSrc}
-            alt=""
-          />
+          <VenuePhotoFallback name={venue.name} />
         )}
         {typeof venue.rating === "number" ? (
           <span className="absolute top-1.5 right-1.5 inline-flex md:top-3 md:right-3 items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-zinc-950 shadow-sm">
@@ -86,7 +81,7 @@ export function VenueDirectoryCard({
       <div
         className={`flex min-w-0 flex-1 flex-col ${embedded ? "px-5 pt-4" : "pt-0.5 md:pt-3"}`}
       >
-        <h2 className="text-base leading-snug font-semibold text-zinc-950 group-hover:underline sm:text-lg">
+        <h2 className="text-base leading-snug font-black text-zinc-950 group-hover:underline sm:text-lg">
           {venue.name}
         </h2>
         {place ? (
@@ -96,8 +91,19 @@ export function VenueDirectoryCard({
           </p>
         ) : null}
         {sports.length > 0 ? (
-          <p className="mt-1 truncate text-sm text-zinc-700">
-            {sports.join(" · ")}
+          <p className="mt-2 flex flex-wrap gap-1.5">
+            {sports.slice(0, 3).map((sport, index) => (
+              <span
+                key={sport}
+                className={`rounded-full px-2.5 py-0.5 text-[11px] font-black uppercase italic ${
+                  index === 0
+                    ? "bg-[var(--color-brand)] text-zinc-950"
+                    : "bg-zinc-100 text-zinc-700"
+                }`}
+              >
+                {sport}
+              </span>
+            ))}
           </p>
         ) : null}
         {intent === "watch" && nextScreening ? (

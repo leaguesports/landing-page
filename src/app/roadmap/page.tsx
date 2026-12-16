@@ -33,7 +33,7 @@ export default async function RoadmapPage() {
             <Milestone className="h-3.5 w-3.5" aria-hidden />
             Roadmap
           </p>
-          <h1 className="font-display text-5xl tracking-wide text-white sm:text-6xl">
+          <h1 className="font-display kit text-5xl text-white sm:text-6xl">
             Roadmap
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400">

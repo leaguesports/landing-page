@@ -18,7 +18,7 @@ export function PlaySportGrid({ items }: PlaySportGridProps) {
       <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
         Play
       </p>
-      <h1 className="font-display text-5xl tracking-wide text-white sm:text-6xl">
+      <h1 className="font-display kit text-5xl text-white sm:text-6xl">
         Pick a sport
       </h1>
       <p className="mt-4 max-w-xl text-base leading-relaxed text-zinc-400">

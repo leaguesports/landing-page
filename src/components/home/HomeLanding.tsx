@@ -1,3 +1,4 @@
+import { IconPattern } from "@/components/decor/SportPatterns";
 import { SportyHome } from "@/components/home/SportyHome";
 import {
   buildWatchFixtureFace,
@@ -161,37 +162,58 @@ export function ComingUpRow({ fixture }: { fixture: UpcomingFixture }) {
   const when = dateLabel(fixture.startsAt);
   const time = face.centre.kind === "kickoff" ? face.centre.label : null;
   const count = fixture.venues.length;
-  const meta = [fixture.competition, fixture.broadcastInfo]
-    .filter(Boolean)
-    .join(" · ");
+  const home = face.home
+    ? watchFixtureFill(face.home.primaryColour, "home")
+    : "#3dff8a";
+  const away = face.away
+    ? watchFixtureFill(face.away.primaryColour, "away")
+    : "#0b0f0c";
   return (
-    <li className="border-b border-zinc-100">
+    <li className="py-1.5">
       <Link
         href={fixtureWatchHref(fixture)}
-        className="grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-center gap-3 py-4 text-zinc-950 hover:bg-zinc-50"
+        className="group relative flex overflow-hidden rounded-2xl bg-zinc-100 text-zinc-950 transition-transform hover:-translate-y-0.5"
       >
-        <span className="flex flex-col">
-          <span className="text-xs text-zinc-500">{when ?? "Date TBC"}</span>
-          <span className="font-bold tabular-nums">{time ?? "TBC"}</span>
-        </span>
-        <span className="flex min-w-0 flex-col">
-          <span className="truncate font-semibold">
+        <IconPattern
+          color="#0b0f0c"
+          opacity={0.1}
+          size={16}
+          gap={38}
+          className="[mask-image:linear-gradient(90deg,transparent_25%,black)]"
+        />
+        <span
+          aria-hidden
+          className="relative w-2.5 shrink-0"
+          style={{
+            background: `linear-gradient(180deg, ${home} 50%, ${away} 50%)`,
+          }}
+        />
+        <span className="relative flex min-w-0 flex-1 flex-col gap-1 px-4 py-3">
+          <span className="truncate text-[11px] font-black tracking-widest text-zinc-500 uppercase">
+            {fixture.competition ?? "Fixture"}
+          </span>
+          <span className="truncate font-black">
             {face.home && face.away
               ? `${face.home.name} vs ${face.away.name}`
               : fixture.title}
           </span>
-          {meta ? (
-            <span className="truncate text-sm text-zinc-500">{meta}</span>
-          ) : null}
+          <span
+            className={`w-fit rounded-full px-2.5 py-0.5 text-[11px] font-black uppercase italic ${
+              count > 0
+                ? "bg-[var(--color-brand)] text-zinc-950"
+                : "bg-white text-zinc-700"
+            }`}
+          >
+            {venueCountLabel(count)}
+          </span>
         </span>
-        <span
-          className={`rounded-full px-3 py-1 text-xs font-semibold ${
-            count > 0
-              ? "bg-emerald-50 text-emerald-800"
-              : "bg-zinc-100 text-zinc-700"
-          }`}
-        >
-          {venueCountLabel(count)}
+        <span className="relative flex w-24 shrink-0 flex-col items-center justify-center border-l-2 border-dashed border-zinc-300 bg-[repeating-linear-gradient(-55deg,rgba(11,15,12,0.08)_0_6px,transparent_6px_12px)]">
+          <span className="font-display kit text-2xl tabular-nums">
+            {time ?? "TBC"}
+          </span>
+          <span className="text-[11px] font-bold text-zinc-500 uppercase">
+            {when ?? "Date TBC"}
+          </span>
         </span>
       </Link>
     </li>

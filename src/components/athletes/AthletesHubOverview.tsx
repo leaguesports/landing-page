@@ -45,7 +45,7 @@ export async function AthletesHubOverview({
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-300">
             Your athlete tools
           </p>
-          <h1 className="font-display max-w-4xl text-5xl tracking-wide text-white sm:text-6xl lg:text-7xl">
+          <h1 className="font-display kit max-w-4xl text-5xl text-white sm:text-6xl lg:text-7xl">
             Welcome back, {name}
           </h1>
           {handle ? (

@@ -76,7 +76,7 @@ export function GuideHeroBand({
         >
           {eyebrow}
         </p>
-        <h1 className="font-display max-w-4xl text-5xl tracking-wide text-white sm:text-6xl lg:text-7xl">
+        <h1 className="font-display kit max-w-4xl text-5xl text-white sm:text-6xl lg:text-7xl">
           {title}
         </h1>
         {description ? (
