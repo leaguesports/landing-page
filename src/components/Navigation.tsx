@@ -18,13 +18,18 @@ export default function Navigation() {
     <header className="sticky top-0 z-50 w-full">
       <div className="relative border-b border-white/10 bg-[#0b0f0c]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
-          <Link
-            href="/"
-            aria-label="LeagueSports home"
-            className="inline-flex shrink-0 items-center text-xl text-white sm:text-[26px]"
-          >
-            <Wordmark className="!font-black" />
-          </Link>
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <Suspense fallback={null}>
+              <MobileNavMenu />
+            </Suspense>
+            <Link
+              href="/"
+              aria-label="LeagueSports home"
+              className="inline-flex shrink-0 items-center text-xl text-white sm:text-[26px]"
+            >
+              <Wordmark className="!font-black" />
+            </Link>
+          </div>
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {PRIMARY_NAV.map((item) => (
               <Link key={item.id} href={item.href} className={NAV_LINK_CLASS}>
@@ -38,9 +43,6 @@ export default function Navigation() {
             </Suspense>
           </div>
           <div className="flex items-center gap-2 sm:contents">
-            <Suspense fallback={null}>
-              <MobileNavMenu />
-            </Suspense>
             <MobileSearchToggle />
             <HeaderSessionControls />
           </div>
