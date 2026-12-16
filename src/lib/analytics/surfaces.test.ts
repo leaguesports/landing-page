@@ -37,6 +37,7 @@ describe("TRACKING_SURFACES", () => {
     const wired = new Set(TRACKING_SURFACES.flatMap((row) => [...row.events]));
     const expectedWired = [
       "cta_click",
+      "link_click",
       "game_start",
       "game_lock",
       "share_click",

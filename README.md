@@ -45,7 +45,7 @@ Client helper: `track(event, params)` in `src/lib/analytics/track.ts`. Fires via
 | `generate_lead` | Coverage notify submit (`POST /api/intents/coverage`) or follow email |
 | `share_click` | WhatsApp or copy-link after start / lock / organise / event share |
 
-Other funnel events (not conversions): `cta_click`, `deep_link_land`, `auth_soft_wall`, `roadmap_vote`, `conversion_fallback`, `search_submit`, `search_result_click`.
+Other funnel events (not conversions): `link_click` (all anchors — usage map), `cta_click`, `deep_link_land`, `auth_soft_wall`, `roadmap_vote`, `conversion_fallback`, `search_submit`, `search_result_click`.
 
 Params include `page_type`, `cta_slot` (`hero` \| `sticky` \| `inline` \| `empty`), and sport/city/slug enums — never PII.
 

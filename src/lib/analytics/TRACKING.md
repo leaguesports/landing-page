@@ -8,7 +8,8 @@ Structured catalog: `surfaces.ts` (kept in sync by `surfaces.test.ts`).
 
 | Event | Mark as GA4 conversion? | When it fires |
 | --- | --- | --- |
-| `cta_click` | no | Primary/secondary CTAs, sticky bar, reserve, venue contacts, hub/landing picks |
+| `link_click` | no | **Every** `<a href>` click site-wide (nav, footer, cards, CTAs) — usage map |
+| `cta_click` | no | Named conversion CTAs (`TrackedCtaLink` / `ConversionKit`) |
 | `game_start` | **yes** | Padel “Record a match” opens the capture scorecard |
 | `game_lock` | **yes** | Padel capture saves a finished match |
 | `share_click` | **yes** | WhatsApp / copy-link (CTA share, post-lock share, event share) |
@@ -36,8 +37,11 @@ Structured catalog: `surfaces.ts` (kept in sync by `surfaces.test.ts`).
 
 | Surface | Events | Notes |
 | --- | --- | --- |
+| All anchors | `link_click` | `LinkClickTracker` — `from_path`, `to_path`, `link_area` (`header` \| `footer` \| `main` \| …), `link_kind` |
 | Navbar search | `search_submit`, `search_result_click` | `search_location: navbar` |
 | Auth soft wall | `auth_soft_wall` | Any page that triggers soft wall |
+
+`link_click` is the usage layer: header logo, desktop/mobile nav, footer Discover/Legal, in-page cards, WhatsApp/tel/mailto, and conversion CTAs (those also fire `cta_click` when they have `data-cta-id`). No link text is sent.
 
 ### Home `/` (`SportyHome`)
 
@@ -146,7 +150,15 @@ Common keys (sanitized in `sanitizeTrackParams`):
 - `cta_slot` — `hero` \| `sticky` \| `inline` \| `empty`
 - `cta_id` — verb id (`start_match`, `find_watch`, `pick_city`, …)
 - `sport`, `city`, `slug` — slug enums only
+- `link_click`: `from_path`, `to_path`, `link_kind`, `link_area`, `external_host`, `same_path`
 - Search: `search_location`, `result_group`, `query_length`, …
 - Share: `channel` (`whatsapp` \| `copy`)
 
 Never send PII. The helper strips email/name/token keys and email-shaped string values.
+
+## GA4 exploration tips
+
+- Path usage: `link_click` → break down by `from_path` × `to_path` or `link_area`
+- Header vs footer vs page body: `link_area`
+- Conversion moments: filter `cta_click` / `game_*` / `generate_lead` / `share_click`
+- External (WhatsApp, maps): `link_kind=external` + `external_host`

@@ -22,6 +22,12 @@ export type TrackingSurface = {
 
 export const TRACKING_SURFACES: readonly TrackingSurface[] = [
   {
+    surface: "All anchors (global LinkClickTracker)",
+    events: ["link_click"],
+    notes:
+      "header/footer/main/dialog areas; internal+external+mailto+tel; pairs with cta_click when data-cta-id set",
+  },
+  {
     surface: "Navbar search (global)",
     events: ["search_submit", "search_result_click"],
     notes: "search_location=navbar",
