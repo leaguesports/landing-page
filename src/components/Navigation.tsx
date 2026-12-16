@@ -1,16 +1,13 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Wordmark } from "@/components/Wordmark";
+import { DesktopNavMenu } from "@/components/DesktopNavMenu";
 import HeaderSessionControls from "@/components/HeaderSessionControls";
 import { MobileNavMenu } from "@/components/MobileNavMenu";
 import {
   NavbarSearch,
   NavbarSearchFallback,
 } from "@/components/search/NavbarSearch";
-import { PRIMARY_NAV } from "@/lib/navigation/primary-nav";
-
-const NAV_LINK_CLASS =
-  "inline-flex min-h-10 items-center rounded-full px-3 text-[15px] font-bold text-white transition-colors hover:bg-white/10";
 
 export default function Navigation() {
   return (
@@ -29,13 +26,9 @@ export default function Navigation() {
               <Wordmark className="!font-black" />
             </Link>
           </div>
-          <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
-            {PRIMARY_NAV.map((item) => (
-              <Link key={item.id} href={item.href} className={NAV_LINK_CLASS}>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+          <Suspense fallback={null}>
+            <DesktopNavMenu />
+          </Suspense>
           <div className="flex items-center gap-2 sm:gap-3">
             <Suspense fallback={<NavbarSearchFallback />}>
               <NavbarSearch />

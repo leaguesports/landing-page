@@ -27,6 +27,11 @@ export type NavCity = {
   playHref: string;
 };
 
+export type NavSuggestion = {
+  href: string;
+  label: string;
+};
+
 function navCity(slug: string, name: string): NavCity {
   return {
     slug,
@@ -42,6 +47,50 @@ export const NAV_CITIES: readonly NavCity[] = [
   navCity("durban", "Durban"),
   navCity("pretoria", "Pretoria"),
 ];
+
+/** Desktop Watch menu: sports to filter bars by broadcast. */
+export const NAV_WATCH_SPORTS: readonly NavSuggestion[] = [
+  { href: intentPath("watch", "soccer"), label: "Soccer" },
+  { href: intentPath("watch", "rugby"), label: "Rugby" },
+  { href: intentPath("watch", "cricket"), label: "Cricket" },
+  { href: intentPath("watch", "motorsport"), label: "Motorsport" },
+];
+
+/** Desktop Watch menu: city venue hubs. */
+export const NAV_WATCH_VENUES: readonly NavSuggestion[] = NAV_CITIES.map(
+  (city) => ({ href: city.watchHref, label: city.name }),
+);
+
+/** Desktop Play menu: sports people pick to find a place to play. */
+export const NAV_PLAY_SPORTS: readonly NavSuggestion[] = [
+  { href: intentPath("play", "padel"), label: "Padel" },
+  { href: intentPath("play", "golf"), label: "Golf" },
+  { href: intentPath("play", "tennis"), label: "Tennis" },
+  { href: intentPath("play", "squash"), label: "Squash" },
+  { href: intentPath("play", "darts"), label: "Darts" },
+  { href: intentPath("play", "pool"), label: "Pool" },
+];
+
+export type NavMenuGroup = {
+  heading: string;
+  links: readonly NavSuggestion[];
+};
+
+/** Pop-out groups for desktop header items that have suggestions. */
+export function primaryNavMenuGroups(
+  id: PrimaryNavItem["id"],
+): readonly NavMenuGroup[] {
+  if (id === "watch") {
+    return [
+      { heading: "Sports", links: NAV_WATCH_SPORTS },
+      { heading: "Venues", links: NAV_WATCH_VENUES },
+    ];
+  }
+  if (id === "play") {
+    return [{ heading: "Sports", links: NAV_PLAY_SPORTS }];
+  }
+  return [];
+}
 
 /** Which section a path belongs to, for the mobile menu's selected state. */
 export function activePrimaryNav(
