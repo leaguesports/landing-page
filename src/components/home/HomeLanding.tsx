@@ -87,7 +87,7 @@ export function FeaturedMatch({ fixture }: { fixture: UpcomingFixture }) {
   return (
     <Link
       href={fixtureWatchHref(fixture)}
-      className="group relative isolate flex min-w-0 flex-[3_1_30rem] flex-col gap-6 overflow-hidden rounded-3xl bg-[#0f1a14] p-6 text-white sm:p-8"
+      className="group relative isolate flex min-w-0 flex-[3_1_30rem] flex-col gap-6 overflow-hidden rounded-3xl bg-[#0f1a14] p-6 text-white shadow-[8px_8px_0_var(--color-brand)] sm:p-8"
     >
       <Image
         src={fixture.imageUrl ?? "/images/home-hero.jpg"}
@@ -168,10 +168,10 @@ export function ComingUpRow({ fixture }: { fixture: UpcomingFixture }) {
     ? watchFixtureFill(face.away.primaryColour, "away")
     : "#0b0f0c";
   return (
-    <li className="py-1.5">
+    <li className="py-2 pr-2">
       <Link
         href={fixtureWatchHref(fixture)}
-        className="group relative flex overflow-hidden rounded-2xl bg-zinc-100 text-zinc-950 transition-transform hover:-translate-y-0.5"
+        className="group relative flex overflow-hidden rounded-2xl border-2 border-zinc-950 bg-white text-zinc-950 shadow-[5px_5px_0_var(--color-brand)] transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-[7px_7px_0_var(--color-brand)]"
       >
         <span
           aria-hidden
@@ -193,7 +193,7 @@ export function ComingUpRow({ fixture }: { fixture: UpcomingFixture }) {
             className={`w-fit rounded-full px-2.5 py-0.5 text-[11px] font-black uppercase italic ${
               count > 0
                 ? "bg-[var(--color-brand)] text-zinc-950"
-                : "bg-white text-zinc-700"
+                : "bg-zinc-100 text-zinc-700"
             }`}
           >
             {venueCountLabel(count)}

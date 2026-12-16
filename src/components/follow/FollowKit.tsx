@@ -177,8 +177,8 @@ export function TicketRow({
   return (
     <Link
       href={t.href}
-      className="group relative flex w-[21rem] overflow-hidden rounded-2xl transition-transform hover:-translate-y-1"
-      style={{ background: k.panel }}
+      className="group relative flex w-[21rem] overflow-hidden rounded-2xl border-2 shadow-[5px_5px_0_var(--color-brand)] transition-[transform,box-shadow] hover:-translate-y-1 hover:shadow-[8px_8px_0_var(--color-brand)]"
+      style={{ background: k.bg, borderColor: k.ink }}
     >
       <span
         className="w-3 shrink-0"
@@ -208,12 +208,12 @@ export function TicketRow({
         style={{ borderColor: `${k.ink}25` }}
       >
         <span
-          className="absolute -top-3 -left-3 h-6 w-6 rounded-full"
-          style={{ background: k.bg }}
+          className="absolute -top-3.5 -left-3.5 h-6 w-6 rounded-full border-2"
+          style={{ background: k.bg, borderColor: k.ink }}
         />
         <span
-          className="absolute -bottom-3 -left-3 h-6 w-6 rounded-full"
-          style={{ background: k.bg }}
+          className="absolute -bottom-3.5 -left-3.5 h-6 w-6 rounded-full border-2"
+          style={{ background: k.bg, borderColor: k.ink }}
         />
         <span className={`${kitType} text-3xl`}>{t.time}</span>
         <span className="text-[11px] font-bold uppercase opacity-60">
@@ -233,7 +233,7 @@ export function TicketRail({
   showComp?: boolean;
 }) {
   return (
-    <ul className="-mx-4 mt-6 flex gap-5 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0">
+    <ul className="-mx-4 mt-6 flex gap-5 overflow-x-auto px-4 pt-1 pb-5 sm:mx-0 sm:px-0 sm:pr-3">
       {tickets.map((t) => (
         <li key={t.key} className="shrink-0">
           <TicketRow t={t} showComp={showComp} />
