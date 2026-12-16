@@ -258,6 +258,22 @@ describe("mapVenueRow", () => {
     assert.equal(mapVenueRow({ ...base, slug: null }), null);
   });
 
+  it("decodes HTML entities in the venue name and SEO metadata", () => {
+    const venue = mapVenueRow({
+      ...base,
+      name: "Cracker Zac&#x27;s Menlyn",
+      metadata: {
+        title: null,
+        ogTitle: "Cracker Zac&amp;#x27;s Menlyn — Bowling",
+        description: "Bowling at Zac&apos;s",
+        ogDescription: null,
+      },
+    });
+    assert.equal(venue?.name, "Cracker Zac's Menlyn");
+    assert.equal(venue?.metadata?.ogTitle, "Cracker Zac's Menlyn — Bowling");
+    assert.equal(venue?.metadata?.description, "Bowling at Zac's");
+  });
+
   it("keeps phone and WhatsApp as the fields the record has", () => {
     const venue = mapVenueRow({
       ...base,

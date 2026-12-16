@@ -27,7 +27,11 @@ import {
 } from "@/lib/specials/match";
 import type { VenueSpecial } from "@/sanity/schemaTypes/special";
 import type { WatchVenueWeek } from "@/lib/venues/watch-week";
-import { hasVenueCoordinates, type VenueDetail } from "@/services/venues";
+import {
+  hasVenueCoordinates,
+  resolveVenueImage,
+  type VenueDetail,
+} from "@/services/venues";
 import {
   ChevronRight,
   Globe,
@@ -145,7 +149,8 @@ function VenuePhoto({
 }
 
 function VenuePhotos({ venue, place }: { venue: VenueDetail; place: string }) {
-  const hero = scoreboardHeroImage(venue);
+  const hero =
+    scoreboardHeroImage(venue) ?? resolveVenueImage(venue) ?? null;
   const heroUrl = hero
     ? sanityImageUrl(hero, { width: 1600, height: 900 })
     : undefined;

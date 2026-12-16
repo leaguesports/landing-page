@@ -4,6 +4,7 @@
  */
 
 import { toSlug } from "../../data/suburbs.ts";
+import { decodeHtmlEntities } from "../seo/html-entities.ts";
 import { intentPath } from "../intent/paths.ts";
 import {
   venueAddressLine,
@@ -290,7 +291,8 @@ export function venueProfileLede(venue: VenueProfileInput): string {
 }
 
 function metaText(value: string | null | undefined): string {
-  return value?.replace(/\s+/g, " ").trim() ?? "";
+  const raw = value?.replace(/\s+/g, " ").trim() ?? "";
+  return raw ? decodeHtmlEntities(raw) : "";
 }
 
 /** `<title>`: metadata.title, then ogTitle, then the generated title. */
