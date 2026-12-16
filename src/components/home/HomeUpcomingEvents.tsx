@@ -26,7 +26,7 @@ export function HomeUpcomingEvents({
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">
               Big games
             </p>
-            <h2 className="font-display text-4xl tracking-wide text-white sm:text-5xl">
+            <h2 className="font-display kit text-4xl text-white sm:text-5xl">
               Upcoming fixtures
             </h2>
             <p className="mt-3 max-w-xl text-sm text-zinc-400 sm:text-base">

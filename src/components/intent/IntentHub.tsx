@@ -1,4 +1,5 @@
 import type { IntentKind } from "@/lib/intent/paths";
+import { KitBackdrop } from "@/components/decor/KitBackdrop";
 
 type IntentHubProps = {
   intent: IntentKind;
@@ -13,12 +14,13 @@ export function IntentHub({ intent, activityName }: IntentHubProps) {
   const name = activityName ?? "sport";
 
   return (
-    <section className="border-b border-zinc-100 bg-linear-to-br from-zinc-50 via-zinc-50 to-white px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-      <div className="mx-auto max-w-7xl">
-        <p className="mb-3 text-xs font-semibold tracking-[0.2em] text-emerald-800 uppercase">
+    <section className="relative overflow-hidden border-b border-zinc-100 bg-white px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <KitBackdrop />
+      <div className="relative mx-auto max-w-7xl">
+        <p className="kit-pill mb-4">
           {verb} · {isWatch ? "Bars & fan zones" : "Courts & clubs"}
         </p>
-        <h1 className="font-display max-w-4xl text-4xl tracking-wide text-zinc-950 sm:text-5xl lg:text-6xl">
+        <h1 className="font-display kit max-w-4xl text-5xl text-zinc-950 sm:text-6xl lg:text-7xl">
           {isWatch ? `Where to watch ${name}` : `Where to play ${name}`}
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-600">

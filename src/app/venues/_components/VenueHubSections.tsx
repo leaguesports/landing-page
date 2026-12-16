@@ -22,6 +22,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { VenueDirectoryCard } from "./VenueDirectoryCard";
 import { VenueHubTrackedLink } from "./VenueHubTrackedLink";
+import { KitBackdrop } from "@/components/decor/KitBackdrop";
 
 function SectionFrame({
   id,
@@ -46,10 +47,10 @@ function SectionFrame({
       <div className="mx-auto max-w-7xl">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-xl">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
+            <p className="kit-pill mb-3">
               {label}
             </p>
-            <h2 className="font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl">
+            <h2 className="font-display kit text-4xl text-zinc-950 sm:text-5xl">
               {title}
             </h2>
             {description ? (
@@ -292,10 +293,10 @@ export function VenueHubDirectories({
       className="border-t border-zinc-100 px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">
+        <p className="kit-pill mb-3">
           Browse
         </p>
-        <h2 className="font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl">
+        <h2 className="font-display kit text-4xl text-zinc-950 sm:text-5xl">
           Every sport and city
         </h2>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-600">
@@ -390,15 +391,16 @@ export function VenueFinderHero({
 }) {
   const copy = FINDER_COPY[intent];
   return (
-    <section className="border-b border-zinc-100 bg-zinc-50 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="inline-flex rounded-full bg-white p-1 shadow-sm ring-1 ring-zinc-200">
+    <section className="relative overflow-hidden border-b border-zinc-100 bg-white px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <KitBackdrop />
+      <div className="relative mx-auto max-w-7xl">
+        <div className="inline-flex rounded-full bg-zinc-100 p-1">
           {(["play", "watch"] as const).map((option) => (
             <Link
               key={option}
               href={FINDER_HOME[option]}
               aria-current={option === intent ? "page" : undefined}
-              className={`inline-flex min-h-10 items-center rounded-full px-5 text-sm font-semibold transition-colors ${
+              className={`inline-flex min-h-10 items-center rounded-full px-5 text-sm font-black uppercase italic transition-colors ${
                 option === intent
                   ? "bg-zinc-950 text-white"
                   : "text-zinc-600 hover:text-zinc-950"
@@ -408,28 +410,43 @@ export function VenueFinderHero({
             </Link>
           ))}
         </div>
-        <h1 className="mt-6 font-display text-4xl text-zinc-950 sm:text-6xl">
+        <h1 className="mt-6 font-display kit text-5xl text-zinc-950 sm:text-7xl">
           {copy.title}
         </h1>
         <p className="mt-3 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg">
           {copy.lede}
         </p>
 
-        <h2 className="mt-8 text-xs font-semibold tracking-[0.14em] text-zinc-500 uppercase">
-          Sports
+        <h2 className="mt-10 font-display kit text-2xl text-zinc-950">
+          Pick your sport
         </h2>
-        <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-          {sports.map((sport) => (
+        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
+          {sports.map((sport, index) => (
             <li key={sport.slug}>
               <Link
                 href={sport.href}
-                className="flex min-h-16 items-center justify-between gap-2 rounded-2xl border border-zinc-200 bg-white px-4 py-3 font-semibold text-zinc-950 transition-colors hover:border-zinc-950"
+                className="group relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-2xl bg-[#0b0f0c] p-3.5 text-white transition-transform hover:-translate-y-1"
               >
-                {sport.label}
-                <ChevronRight
-                  className="h-4 w-4 shrink-0 text-zinc-400"
+                <span
                   aria-hidden
+                  className="absolute inset-0 opacity-[0.05]"
+                  style={{
+                    backgroundImage:
+                      "repeating-linear-gradient(-55deg, #fff 0 14px, transparent 14px 28px)",
+                  }}
                 />
+                <span className="relative flex items-center justify-between">
+                  <span className="font-display kit text-3xl text-[var(--color-brand)]">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <ChevronRight
+                    className="h-4 w-4 text-white/50 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                </span>
+                <span className="relative font-display kit text-xl">
+                  {sport.label}
+                </span>
               </Link>
             </li>
           ))}
@@ -437,7 +454,7 @@ export function VenueFinderHero({
 
         {series.length > 0 ? (
           <>
-            <h2 className="mt-8 text-xs font-semibold tracking-[0.14em] text-zinc-500 uppercase">
+            <h2 className="mt-8 font-display kit text-2xl text-zinc-950">
               Series
             </h2>
             <ul className="mt-3 flex flex-wrap gap-2">
@@ -445,7 +462,7 @@ export function VenueFinderHero({
                 <li key={item.slug}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-10 items-center rounded-full border border-zinc-200 bg-white px-4 text-sm font-medium text-zinc-800 transition-colors hover:border-zinc-950"
+                    className="inline-flex min-h-10 items-center rounded-full bg-zinc-100 px-4 text-sm font-black text-zinc-950 uppercase italic transition-colors hover:bg-[var(--color-brand)]"
                   >
                     {item.label}
                   </Link>
@@ -455,7 +472,7 @@ export function VenueFinderHero({
           </>
         ) : null}
 
-        <h2 className="mt-8 text-xs font-semibold tracking-[0.14em] text-zinc-500 uppercase">
+        <h2 className="mt-8 font-display kit text-2xl text-zinc-950">
           Cities
         </h2>
         <ul className="mt-3 flex flex-wrap gap-2">
@@ -466,10 +483,10 @@ export function VenueFinderHero({
                 <Link
                   href={city.href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex min-h-10 items-center rounded-full border px-4 text-sm font-medium transition-colors ${
+                  className={`inline-flex min-h-10 items-center rounded-full px-4 text-sm font-black uppercase italic transition-colors ${
                     active
-                      ? "border-zinc-950 bg-zinc-950 text-white"
-                      : "border-zinc-200 bg-white text-zinc-800 hover:border-zinc-950"
+                      ? "bg-[var(--color-brand)] text-zinc-950"
+                      : "bg-zinc-950 text-white hover:bg-[var(--color-brand)] hover:text-zinc-950"
                   }`}
                 >
                   {city.label}

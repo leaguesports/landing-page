@@ -350,3 +350,35 @@ button {
     transform: translateX(-50%);
   }
 }
+
+/* Sporty "kit" headline: heavy italic caps, as on the home page. */
+.kit {
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+}
+
+/* Black pill eyebrow with a green dot, as on the home page. */
+.kit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: #0b0f0c;
+  color: #fff;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.kit-pill::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: var(--color-brand);
+}

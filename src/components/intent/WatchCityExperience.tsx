@@ -24,6 +24,7 @@ import {
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
+import { KitBackdrop } from "@/components/decor/KitBackdrop";
 
 const chipOn = "border-zinc-950 bg-zinc-950 font-semibold text-white";
 const chipOff =
@@ -184,12 +185,13 @@ export function WatchCityExperience({
 
   return (
     <div data-watch-hub={mode}>
-      <header className="border-b border-zinc-100 bg-linear-to-br from-zinc-50 via-zinc-50 to-white px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">
+      <header className="relative overflow-hidden border-b border-zinc-100 bg-white px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <KitBackdrop />
+        <div className="relative mx-auto max-w-7xl">
+          <p className="kit-pill mb-4">
             Watch · {cityTitle}
           </p>
-          <h1 className="font-display max-w-4xl text-4xl tracking-wide text-zinc-950 sm:text-5xl lg:text-6xl">
+          <h1 className="font-display kit max-w-4xl text-5xl text-zinc-950 sm:text-6xl lg:text-7xl">
             {heading}
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-600">
@@ -483,7 +485,7 @@ export function WatchCityExperience({
       >
         <div className="mx-auto max-w-7xl">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-            <h2 className="font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl">
+            <h2 className="font-display kit text-4xl text-zinc-950 sm:text-5xl">
               {venueHeading}
             </h2>
             <p className="text-sm text-zinc-600">

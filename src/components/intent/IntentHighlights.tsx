@@ -32,7 +32,7 @@ export function IntentHighlights({
           <Sparkles className="h-3.5 w-3.5" aria-hidden />
           At a glance
         </p>
-        <h2 className="font-display text-2xl tracking-wide text-zinc-950 sm:text-3xl">
+        <h2 className="font-display kit text-3xl text-zinc-950 sm:text-4xl">
           What these listings offer
         </h2>
         <ul className="mt-4 space-y-2 text-sm leading-relaxed text-zinc-600">

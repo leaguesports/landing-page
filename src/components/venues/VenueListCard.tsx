@@ -3,6 +3,7 @@ import type { PageType } from "@/lib/analytics/track";
 import type { CtaMatrix } from "@/lib/conversion/cta-matrix";
 import { ChevronDown, MapPin } from "lucide-react";
 import Image from "next/image";
+import { VenuePhotoFallback } from "@/components/decor/VenuePhotoFallback";
 
 /**
  * Text-first venue row shared by the Joburg guide and `/watch/{sport}/{city}`.
@@ -75,7 +76,7 @@ export function VenueListCard({
         data-suburb={suburb}
       >
         <div
-          className={`relative aspect-square w-28 shrink-0 overflow-hidden rounded-xl bg-zinc-100 md:aspect-[4/3] md:w-full md:rounded-2xl ${
+          className={`relative aspect-square w-28 shrink-0 overflow-hidden rounded-2xl bg-zinc-100 md:aspect-[4/3] md:w-full md:rounded-3xl ${
             quietSelected ? "ring-2 ring-emerald-500 ring-offset-2" : ""
           }`}
         >
@@ -87,24 +88,11 @@ export function VenueListCard({
               sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 112px"
               className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
-          ) : photo ? (
-            // Same-origin SVG placeholder; next/image does not optimise SVG.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={photo}
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover"
-            />
           ) : (
-            <span
-              aria-hidden
-              className="absolute inset-0 flex items-center justify-center font-display text-5xl text-zinc-300"
-            >
-              {initial}
-            </span>
+            <VenuePhotoFallback name={name} />
           )}
           {showing ? (
-            <span className="absolute bottom-3 left-3 hidden max-w-[calc(100%-1.5rem)] truncate rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-zinc-950 shadow-sm md:block">
+            <span className="absolute bottom-3 left-3 hidden max-w-[calc(100%-1.5rem)] truncate rounded-full bg-[var(--color-brand)] px-2.5 py-1 text-xs font-black text-zinc-950 uppercase italic shadow-sm md:block">
               {showing}
             </span>
           ) : null}
@@ -115,7 +103,7 @@ export function VenueListCard({
               {showing}
             </p>
           ) : null}
-          <h3 className="text-base leading-snug font-semibold text-zinc-950 group-hover:underline sm:text-lg">
+          <h3 className="text-base leading-snug font-black text-zinc-950 group-hover:underline sm:text-lg">
             {name}
           </h3>
           {line ? (

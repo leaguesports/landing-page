@@ -3,6 +3,7 @@ import type { CtaMatrix } from "@/lib/conversion/cta-matrix";
 import type { IntentAmenityStat } from "@/lib/intent/enrichment";
 import type { IntentActivity } from "@/lib/intent/activity";
 import type { IntentKind } from "@/lib/intent/paths";
+import { KitBackdrop } from "@/components/decor/KitBackdrop";
 
 type IntentHeroProps = {
   intent: IntentKind;
@@ -29,25 +30,17 @@ export function IntentHero({
   locationSlug,
   sourcePage,
 }: IntentHeroProps) {
-  const accent = "text-emerald-800";
-  const wash = "from-zinc-50 via-zinc-50 to-white";
-  const glow = "bg-transparent";
   const verb = intent === "watch" ? "Watch" : "Play";
 
   return (
     <section className="relative overflow-hidden border-b border-zinc-100">
-      <div className={`absolute inset-0 bg-linear-to-br ${wash}`} />
-      <div
-        className={`pointer-events-none absolute right-0 top-1/4 h-80 w-80 rounded-full ${glow} blur-3xl`}
-      />
+      <KitBackdrop />
 
       <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <p
-          className={`mb-3 text-xs font-semibold uppercase tracking-[0.2em] ${accent}`}
-        >
+        <p className="kit-pill mb-4">
           {verb} · {locationTitle}
         </p>
-        <h1 className="font-display max-w-4xl text-4xl tracking-wide text-zinc-950 sm:text-5xl lg:text-6xl">
+        <h1 className="font-display kit max-w-4xl text-5xl text-zinc-950 sm:text-6xl lg:text-7xl">
           {heading}
         </h1>
 

@@ -23,7 +23,7 @@ export async function SportComingUp({
     <section className="border-b border-zinc-100 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="flex items-end justify-between gap-3">
-          <h2 className="font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl">
+          <h2 className="font-display kit text-4xl text-zinc-950 sm:text-5xl">
             {activityName} coming up
           </h2>
           <Link
@@ -33,7 +33,7 @@ export async function SportComingUp({
             All {activityName} →
           </Link>
         </div>
-        <ul className="mt-4 max-w-3xl border-t border-zinc-200">
+        <ul className="mt-4 max-w-3xl">
           {fixtures.map((fixture) => (
             <ComingUpRow key={fixture.slug} fixture={fixture} />
           ))}

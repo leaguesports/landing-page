@@ -19,7 +19,7 @@ export function IntentFaqSection({ intent, faqs }: IntentFaqSectionProps) {
         >
           FAQ
         </p>
-        <h2 className="font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl">
+        <h2 className="font-display kit text-4xl text-zinc-950 sm:text-5xl">
           Common questions
         </h2>
         <dl className="mt-8 space-y-5">

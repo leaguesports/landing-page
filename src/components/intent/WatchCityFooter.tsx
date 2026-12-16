@@ -19,7 +19,7 @@ export function WatchCityFooter({
       <div className="mx-auto max-w-7xl space-y-10">
         {relatedGuides.length > 0 ? (
           <div data-watch-related-guides="">
-            <h2 className="font-display text-2xl tracking-wide text-zinc-950 sm:text-3xl">
+            <h2 className="font-display kit text-3xl text-zinc-950 sm:text-4xl">
               Related guides
             </h2>
             <ul className="mt-4 space-y-2">
@@ -39,7 +39,7 @@ export function WatchCityFooter({
 
         {siblings.length > 0 ? (
           <div data-watch-sibling-sports="">
-            <h2 className="font-display text-2xl tracking-wide text-zinc-950 sm:text-3xl">
+            <h2 className="font-display kit text-3xl text-zinc-950 sm:text-4xl">
               Other sports
             </h2>
             <ul className="mt-4 flex flex-wrap gap-2">

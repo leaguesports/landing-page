@@ -80,7 +80,7 @@ export function IntentVenuesSection({
           >
             Venues
           </p>
-          <h2 className="font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl">
+          <h2 className="font-display kit text-4xl text-zinc-950 sm:text-5xl">
             {intent === "watch"
               ? `${activityName} venues in ${locationTitle}`
               : `${verb} ${activityName} in ${locationTitle}`}
@@ -205,7 +205,7 @@ export function IntentVenuesSection({
 
         {intent === "watch" && relatedGuides.length > 0 ? (
           <div className="mt-10" data-watch-related-guides="">
-            <h2 className="font-display text-2xl tracking-wide text-zinc-950 sm:text-3xl">
+            <h2 className="font-display kit text-3xl text-zinc-950 sm:text-4xl">
               Related guides
             </h2>
             <ul className="mt-4 space-y-2">

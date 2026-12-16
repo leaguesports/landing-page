@@ -24,6 +24,7 @@ import { selectFeaturedFixture } from "@/lib/sports/events-feed";
 import { getUpcomingFixtures } from "@/services/events";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { KitBackdrop } from "@/components/decor/KitBackdrop";
 
 export const revalidate = 300;
 
@@ -85,12 +86,13 @@ export default async function EventsPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="border-b border-zinc-100 bg-zinc-50 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <div className="mx-auto max-w-7xl">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.12em] text-emerald-800">
+      <section className="relative overflow-hidden border-b border-zinc-100 bg-white px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <KitBackdrop />
+        <div className="relative mx-auto max-w-7xl">
+          <p className="kit-pill mb-4">
             What&apos;s on
           </p>
-          <h1 className="font-display text-4xl text-zinc-950 sm:text-6xl">
+          <h1 className="font-display kit text-5xl text-zinc-950 sm:text-6xl">
             {copy.heading}
           </h1>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
@@ -141,7 +143,7 @@ export default async function EventsPage({
                   <h2 className="font-display text-2xl text-zinc-950">
                     {group.label}
                   </h2>
-                  <ul className="mt-2 border-t border-zinc-200">
+                  <ul className="mt-2">
                     {group.fixtures.map((item) => (
                       <ComingUpRow key={item.slug} fixture={item} />
                     ))}

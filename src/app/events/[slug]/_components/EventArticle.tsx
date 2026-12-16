@@ -442,7 +442,7 @@ export function EventArticle({
             <div className="flex flex-wrap items-end justify-between gap-3">
               <h2
                 id="watch-title"
-                className="font-display text-3xl text-zinc-950 sm:text-4xl"
+                className="font-display kit text-4xl text-zinc-950 sm:text-5xl"
               >
                 Where to watch
               </h2>

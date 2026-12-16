@@ -43,7 +43,7 @@ export function IntentBrowseGrid({
           >
             {eyebrow}
           </p>
-          <h2 className="font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl">
+          <h2 className="font-display kit text-4xl text-zinc-950 sm:text-5xl">
             {title}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base">

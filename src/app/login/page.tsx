@@ -76,7 +76,7 @@ function LoginForm() {
 
   return (
     <div className="w-full max-w-[420px] rounded-3xl border border-zinc-200 bg-white p-7 shadow-[0_24px_60px_-30px_rgba(9,9,11,0.25)] sm:p-9">
-      <h1 className="font-display text-3xl text-zinc-950 sm:text-4xl">
+      <h1 className="font-display kit text-4xl text-zinc-950 sm:text-5xl">
         Log in or sign up
       </h1>
       <p className="mt-2 text-[15px] leading-relaxed text-zinc-600">
