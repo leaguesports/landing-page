@@ -1,4 +1,14 @@
 import { DeepLinkLand } from "@/components/conversion/DeepLinkLand";
+import { Confetti, Dots, IconPattern } from "@/components/decor/SportPatterns";
+import { VenuePhotoFallback } from "@/components/decor/VenuePhotoFallback";
+import {
+  Crumbs,
+  Pill,
+  Tabs,
+  k,
+  kitType,
+  wrap,
+} from "@/components/follow/FollowKit";
 import { SpecialOffer } from "@/components/specials/SpecialOffer";
 import { isVenueClaimable } from "@/lib/venues/contact-cta";
 import { scoreboardHeroImage } from "@/lib/venues/gallery";
@@ -44,14 +54,11 @@ import { VenueClaimBar } from "./VenueClaimBar";
 import { VenueFixtureRows } from "./VenueFixtureRows";
 import { VenueFollowButton } from "./VenueFollowButton";
 import { VenueMap } from "./VenueMap";
-import { VenueSectionNav } from "./VenueSectionNav";
 
 const FILLED =
-  "inline-flex min-h-11 items-center justify-center rounded-full bg-zinc-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800";
-const OUTLINE =
-  "inline-flex min-h-11 items-center justify-center rounded-full border border-zinc-300 bg-white px-5 text-sm font-medium text-zinc-900 transition-colors hover:border-zinc-950";
+  "inline-flex min-h-12 items-center justify-center rounded-full bg-[#0b0f0c] px-6 text-sm font-black text-white uppercase italic transition-transform hover:-translate-y-0.5";
 const ICON =
-  "inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-900 transition-colors hover:border-zinc-950";
+  "inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#f3f5f2] text-zinc-900 transition-colors hover:bg-[var(--color-brand)]";
 
 function ContactIcon({ kind }: { kind: VenueContactLink["kind"] }) {
   const className = "h-4 w-4";
@@ -73,12 +80,12 @@ function Block({
   return (
     <section
       id={id}
-      className="mt-8 scroll-mt-40 border-t border-zinc-200 pt-8 sm:mt-10"
+      className="mt-12 scroll-mt-24 sm:mt-14"
       aria-labelledby={`${id}-title`}
     >
       <h2
         id={`${id}-title`}
-        className="max-w-full font-display kit text-3xl text-zinc-950 sm:text-4xl"
+        className={`${kitType} max-w-full text-3xl leading-[0.9] text-zinc-950 sm:text-4xl`}
       >
         {title}
       </h2>
@@ -144,58 +151,63 @@ function VenuePhoto({
   );
 }
 
-function VenuePhotos({ venue, place }: { venue: VenueDetail; place: string }) {
+function VenueHeroPhoto({
+  venue,
+  place,
+}: {
+  venue: VenueDetail;
+  place: string;
+}) {
   const hero = scoreboardHeroImage(venue);
   const heroUrl = hero
-    ? sanityImageUrl(hero, { width: 1600, height: 900 })
+    ? sanityImageUrl(hero, { width: 1400, height: 1100 })
     : undefined;
   const thumbs = (venue.gallery ?? [])
     .map((item) => ({
       alt: item.alt?.trim() || venue.name,
-      url: sanityImageUrl(item.image, { width: 800, height: 600 }),
+      url: sanityImageUrl(item.image, { width: 600, height: 450 }),
     }))
     .filter((item): item is { alt: string; url: string } => Boolean(item.url));
   const main = heroUrl ?? thumbs[0]?.url;
-  if (!main) return null;
   const alt = `${venue.name}${place ? ` in ${place}` : ""}`;
   const usingGalleryHero = hero === venue.gallery?.[0]?.image;
-  const rest = (usingGalleryHero ? thumbs.slice(1) : thumbs).slice(0, 4);
-  const frame = "relative overflow-hidden rounded-3xl bg-zinc-100";
-
-  if (rest.length === 0) {
-    return (
-      <div className={`${frame} mt-5 aspect-[16/10] sm:aspect-[2.4/1]`}>
-        <VenuePhoto
-          src={main}
-          alt={alt}
-          priority
-          sizes="(min-width: 1280px) 1152px, 100vw"
-        />
-      </div>
-    );
-  }
-
+  const rest = (usingGalleryHero || !heroUrl ? thumbs.slice(1) : thumbs).slice(
+    0,
+    3,
+  );
   return (
-    <div className="mt-5 grid items-stretch gap-2 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
-      <div className={`${frame} aspect-[16/10] lg:aspect-auto lg:min-h-72`}>
-        <VenuePhoto
-          src={main}
-          alt={alt}
-          priority
-          sizes="(min-width: 1024px) 760px, 100vw"
-        />
+    <div className="relative">
+      <Dots color="#0b0f0c" className="-top-8 -left-8 h-32 w-40 opacity-25" />
+      <div
+        className="absolute top-5 -right-5 bottom-[-1.25rem] left-5 overflow-hidden rounded-[1.75rem]"
+        style={{ background: k.main }}
+      >
+        <IconPattern color="#0b0f0c" opacity={0.12} size={22} gap={48} />
       </div>
-      <ul className="grid grid-cols-2 gap-2">
-        {rest.map((thumb) => (
-          <li key={thumb.url} className={`${frame} aspect-[4/3]`}>
-            <VenuePhoto
-              src={thumb.url}
-              alt={thumb.alt}
-              sizes="(min-width: 1024px) 280px, 50vw"
-            />
-          </li>
-        ))}
-      </ul>
+      <div className="relative aspect-[4/3.2] overflow-hidden rounded-[1.75rem] bg-[#0b0f0c]">
+        {main ? (
+          <VenuePhoto
+            src={main}
+            alt={alt}
+            priority
+            sizes="(min-width: 1024px) 36rem, 100vw"
+          />
+        ) : (
+          <VenuePhotoFallback name={venue.name} />
+        )}
+      </div>
+      {rest.length > 0 ? (
+        <ul className="absolute -bottom-8 left-2 flex gap-2 sm:-left-10">
+          {rest.map((thumb) => (
+            <li
+              key={thumb.url}
+              className="relative h-20 w-24 overflow-hidden rounded-xl ring-4 ring-white sm:h-24 sm:w-32"
+            >
+              <VenuePhoto src={thumb.url} alt={thumb.alt} sizes="8rem" />
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   );
 }
@@ -243,146 +255,150 @@ export async function VenueProfile({
       />
       <div className="min-h-screen bg-white pb-24 text-zinc-950">
         <article>
-          <div className="mx-auto max-w-7xl px-4 pt-8 pb-8 sm:px-6 sm:pt-12 sm:pb-10 lg:px-8">
-            <header>
-              <nav aria-label="Breadcrumb" className="text-sm text-zinc-500">
-                <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                  {crumbs.map((crumb, index) => {
-                    const last = index === crumbs.length - 1;
-                    return (
-                      <li key={crumb.path} className="flex items-center gap-2">
-                        {index > 0 ? <span aria-hidden>/</span> : null}
-                        {last ? (
-                          <span className="text-zinc-800">
-                            {headings.shortName}
-                          </span>
-                        ) : (
-                          <Link
-                            href={crumb.path}
-                            className="hover:text-zinc-950"
-                          >
-                            {crumb.name}
-                          </Link>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ol>
-              </nav>
+          <header className="relative">
+            <IconPattern
+              color="#0b0f0c"
+              opacity={0.05}
+              className="[mask-image:linear-gradient(90deg,black,transparent_55%)]"
+            />
+            <Confetti
+              colors={["#3dff8a", "#ff4d2e", "#0b0f0c"]}
+              count={10}
+              seed={12}
+              className="opacity-60 [mask-image:linear-gradient(90deg,black_0%,transparent_45%)]"
+            />
+            <div
+              className={`${wrap} relative grid items-center gap-14 pt-8 pb-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-12 lg:pb-20`}
+            >
+              <div className="relative z-10 min-w-0">
+                <Crumbs
+                  items={crumbs.map((crumb, index) => [
+                    index === crumbs.length - 1
+                      ? headings.shortName
+                      : crumb.name,
+                    index === crumbs.length - 1 ? null : crumb.path,
+                  ])}
+                />
 
-              <VenuePhotos venue={venue} place={place} />
-
-              <p className="kit-pill mt-8">
-                {venueProfileEyebrow(venue)}
-              </p>
-              <h1 className="mt-3 font-display kit text-5xl text-zinc-950 sm:text-7xl">
-                {headings.shortName}
-              </h1>
-              {place ? (
-                <p className="mt-3 inline-flex items-center gap-1.5 text-base text-zinc-600">
-                  <MapPin
-                    className="h-4 w-4 shrink-0 text-zinc-400"
-                    aria-hidden
-                  />
-                  {place}
-                </p>
-              ) : null}
-              {chips.length > 0 ? (
-                <ul
-                  className="mt-4 flex flex-wrap gap-2"
-                  aria-label="At a glance"
-                >
-                  {chips.slice(0, 6).map((chip) => (
-                    <li
-                      key={chip}
-                      className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-sm font-medium text-zinc-700"
-                    >
-                      {chip}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              {specials.length > 0 ? (
-                <div className="mt-6 space-y-3">
-                  {specials.map((special) => {
-                    const message = reserveMessageForSpecial(special);
-                    const href =
-                      reserveHrefForSpecial(special, message) ??
-                      reserveHrefForVenue(venue, message);
-                    return (
-                      <SpecialOffer
-                        key={special.id}
-                        title={special.title}
-                        offer={special.offer}
-                        imageUrl={special.imageUrl}
-                        imageAlt={special.imageAlt}
-                        href={href}
-                        pageType="venue"
-                        slug={venue.slug}
-                        surface="light"
-                        venueName={venue.name}
-                      />
-                    );
-                  })}
+                <div className="mt-5">
+                  <Pill>{venueProfileEyebrow(venue)}</Pill>
                 </div>
-              ) : null}
-              <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-zinc-600">
-                {typeof venue.rating === "number" ? (
-                  <p className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 font-medium text-amber-800">
-                    <Star
-                      className="h-3.5 w-3.5 fill-amber-500 text-amber-500"
+                <h1
+                  className={`${kitType} mt-5 leading-[0.85] text-zinc-950 ${
+                    headings.shortName.length > 18
+                      ? "text-[2.8rem] sm:text-[4.5rem]"
+                      : "text-[3.4rem] sm:text-[6rem]"
+                  }`}
+                >
+                  {headings.shortName}
+                </h1>
+                {place ? (
+                  <p className="mt-4 inline-flex items-center gap-1.5 text-lg font-semibold text-zinc-700">
+                    <MapPin
+                      className="h-4 w-4 shrink-0 text-zinc-400"
                       aria-hidden
                     />
-                    <span>{venue.rating.toFixed(1)}</span>
+                    {place}
                   </p>
                 ) : null}
-                {venue.is_verified ? (
-                  <p className="rounded-full bg-emerald-50 px-2.5 py-1 font-medium text-emerald-800">
-                    Verified
-                  </p>
-                ) : null}
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                <a
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={FILLED}
-                >
-                  <MapPin className="mr-1.5 h-4 w-4" aria-hidden />
-                  Directions
-                </a>
-                {contacts.map((link) => (
-                  <a
-                    key={link.kind}
-                    href={link.href}
-                    className={ICON}
-                    aria-label={link.label}
-                    title={link.label}
-                    {...(link.kind === "phone" || link.kind === "email"
-                      ? {}
-                      : { target: "_blank", rel: "noopener noreferrer" })}
+                {chips.length > 0 ? (
+                  <ul
+                    className="mt-4 flex flex-wrap gap-2"
+                    aria-label="At a glance"
                   >
-                    <ContactIcon kind={link.kind} />
+                    {chips.slice(0, 6).map((chip) => (
+                      <li
+                        key={chip}
+                        className="rounded-full bg-[#f3f5f2] px-3.5 py-1.5 text-sm font-bold text-zinc-800 first:bg-[var(--color-brand)] first:text-[#0b0f0c]"
+                      >
+                        {chip}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {specials.length > 0 ? (
+                  <div className="mt-6 space-y-3">
+                    {specials.map((special) => {
+                      const message = reserveMessageForSpecial(special);
+                      const href =
+                        reserveHrefForSpecial(special, message) ??
+                        reserveHrefForVenue(venue, message);
+                      return (
+                        <SpecialOffer
+                          key={special.id}
+                          title={special.title}
+                          offer={special.offer}
+                          imageUrl={special.imageUrl}
+                          imageAlt={special.imageAlt}
+                          href={href}
+                          pageType="venue"
+                          slug={venue.slug}
+                          surface="light"
+                          venueName={venue.name}
+                        />
+                      );
+                    })}
+                  </div>
+                ) : null}
+                <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-zinc-600">
+                  {typeof venue.rating === "number" ? (
+                    <p className="inline-flex items-center gap-1.5 rounded-full bg-[#0b0f0c] px-3 py-1 font-black text-white italic">
+                      <Star
+                        className="h-3.5 w-3.5 fill-amber-500 text-amber-500"
+                        aria-hidden
+                      />
+                      <span>{venue.rating.toFixed(1)}</span>
+                    </p>
+                  ) : null}
+                  {venue.is_verified ? (
+                    <p className="rounded-full bg-[#0b0f0c] px-3 py-1 font-black text-[var(--color-brand)] uppercase italic">
+                      Verified
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center gap-2">
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={FILLED}
+                  >
+                    <MapPin className="mr-1.5 h-4 w-4" aria-hidden />
+                    Directions
                   </a>
-                ))}
-                <VenueFollowButton
-                  venueCmsId={venue._id}
-                  venueName={venue.name}
-                  venueSlug={venue.slug}
-                  variant="secondary"
-                />
+                  {contacts.map((link) => (
+                    <a
+                      key={link.kind}
+                      href={link.href}
+                      className={ICON}
+                      aria-label={link.label}
+                      title={link.label}
+                      {...(link.kind === "phone" || link.kind === "email"
+                        ? {}
+                        : { target: "_blank", rel: "noopener noreferrer" })}
+                    >
+                      <ContactIcon kind={link.kind} />
+                    </a>
+                  ))}
+                  <VenueFollowButton
+                    venueCmsId={venue._id}
+                    venueName={venue.name}
+                    venueSlug={venue.slug}
+                    variant="secondary"
+                  />
+                </div>
               </div>
-            </header>
-          </div>
+              <VenueHeroPhoto venue={venue} place={place} />
+            </div>
+          </header>
 
-          <VenueSectionNav tabs={sectionTabs} />
+          <Tabs items={sectionTabs.map((tab) => [tab.label, tab.id])} />
 
-          <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-12 lg:px-8">
+          <div className={`${wrap} pb-8 sm:pb-12`}>
             <div className="mt-10 grid w-full min-w-0 grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-12">
               <div className="min-w-0 overflow-x-clip">
-                <p className="text-lg leading-relaxed text-zinc-700">
+                <p className="text-xl leading-relaxed font-semibold text-zinc-800">
                   {venueProfileLede(venue)}
                 </p>
 
@@ -430,7 +446,7 @@ export async function VenueProfile({
                                   })}
                             >
                               <span className="min-w-0">
-                                <span className="block text-base font-semibold text-zinc-950">
+                                <span className="block text-base font-black text-zinc-950">
                                   {title}
                                 </span>
                                 <span className="mt-0.5 block text-sm leading-relaxed text-zinc-600">
@@ -461,9 +477,9 @@ export async function VenueProfile({
                       {faqs.map((faq) => (
                         <div
                           key={faq.question}
-                          className="rounded-2xl border border-zinc-200 px-4 py-4"
+                          className="relative rounded-2xl bg-[#f3f5f2] py-4 pr-4 pl-6 before:absolute before:top-4 before:bottom-4 before:left-0 before:w-1.5 before:rounded-r-full before:bg-[var(--color-brand)]"
                         >
-                          <dt className="text-sm font-semibold text-zinc-950">
+                          <dt className="text-base font-black text-zinc-950">
                             {faq.question}
                           </dt>
                           <dd className="mt-1 text-sm leading-relaxed text-zinc-600">
@@ -485,7 +501,7 @@ export async function VenueProfile({
                             className="flex items-center justify-between gap-4 py-4 transition-colors hover:text-emerald-800"
                           >
                             <span className="min-w-0">
-                              <span className="block text-base font-semibold text-zinc-950">
+                              <span className="block text-base font-black text-zinc-950">
                                 {link.label}
                               </span>
                               <span className="mt-0.5 block text-sm leading-relaxed text-zinc-600">
@@ -504,10 +520,17 @@ export async function VenueProfile({
                 ) : null}
               </div>
 
-              <aside className="lg:sticky lg:top-40">
-                <div className="rounded-3xl border border-zinc-200 bg-zinc-50 p-5">
+              <aside className="lg:sticky lg:top-24">
+                <div className="relative overflow-hidden rounded-3xl bg-[#0b0f0c] p-6 text-white">
+                  <IconPattern
+                    color="#3dff8a"
+                    opacity={0.07}
+                    size={20}
+                    gap={46}
+                  />
+                  <p className={`${kitType} relative mb-4 text-3xl`}>Find us</p>
                   {lines.length > 0 ? (
-                    <address className="text-sm not-italic leading-relaxed text-zinc-700">
+                    <address className="relative text-sm leading-relaxed font-semibold not-italic text-zinc-200">
                       {lines.map((line) => (
                         <span key={line} className="block">
                           {line}
@@ -517,12 +540,12 @@ export async function VenueProfile({
                   ) : null}
                   {chips.length > 0 ? (
                     <ul
-                      className={`${lines.length > 0 ? "mt-4" : ""} flex flex-wrap gap-2`}
+                      className={`${lines.length > 0 ? "mt-4" : ""} relative flex flex-wrap gap-2`}
                     >
                       {chips.map((chip) => (
                         <li
                           key={chip}
-                          className="rounded-full bg-white px-3 py-1 text-sm text-zinc-800 ring-1 ring-zinc-200"
+                          className="rounded-full bg-white/10 px-3 py-1 text-sm font-bold text-white"
                         >
                           {chip}
                         </li>
@@ -530,15 +553,15 @@ export async function VenueProfile({
                     </ul>
                   ) : null}
                   {hours ? (
-                    <p className="mt-4 text-sm leading-relaxed text-zinc-700">
-                      <span className="font-semibold text-zinc-950">
+                    <p className="relative mt-4 text-sm leading-relaxed text-zinc-300">
+                      <span className="font-black text-[var(--color-brand)] uppercase italic">
                         Hours.{" "}
                       </span>
                       {hours}
                     </p>
                   ) : null}
                   {hasVenueCoordinates(venue) ? (
-                    <div className="mt-4 overflow-hidden rounded-2xl border border-zinc-200">
+                    <div className="relative mt-4 overflow-hidden rounded-2xl">
                       <VenueMap
                         lat={venue.latitude}
                         lng={venue.longitude}
@@ -550,9 +573,9 @@ export async function VenueProfile({
                     href={mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${OUTLINE} mt-4`}
+                    className="relative mt-5 flex min-h-12 items-center justify-center rounded-full bg-[var(--color-brand)] px-5 text-sm font-black text-[#0b0f0c] uppercase italic"
                   >
-                    Get directions
+                    Get directions →
                   </a>
                 </div>
               </aside>
