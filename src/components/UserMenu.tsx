@@ -102,7 +102,7 @@ export default function UserMenu() {
       <button
         type="button"
         onClick={() => signIn(relativeAuthReturnTo())}
-        className="inline-flex min-h-9 items-center justify-center rounded-full bg-zinc-950 px-4 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
+        className="inline-flex min-h-9 items-center justify-center rounded-full bg-[var(--color-brand)] px-4 text-sm font-bold text-zinc-950 transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
       >
         Sign in
       </button>

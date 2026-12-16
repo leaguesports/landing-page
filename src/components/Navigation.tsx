@@ -10,19 +10,19 @@ import { MobileSearchToggle } from "@/components/search/MobileSearchToggle";
 import { PRIMARY_NAV } from "@/lib/navigation/primary-nav";
 
 const NAV_LINK_CLASS =
-  "inline-flex min-h-10 items-center rounded-full px-3 text-[15px] font-semibold text-white transition-colors hover:bg-black/10";
+  "inline-flex min-h-10 items-center rounded-full px-3 text-[15px] font-bold text-white transition-colors hover:bg-white/10";
 
 export default function Navigation() {
   return (
     <header className="sticky top-0 z-50 w-full">
-      <div className="relative border-b border-black/10 bg-[var(--color-brand)]">
+      <div className="relative border-b border-white/10 bg-[#0b0f0c]">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-6 lg:px-8">
           <Link
             href="/"
             aria-label="LeagueSports home"
-            className="inline-flex shrink-0 items-center text-lg text-white sm:text-[22px]"
+            className="inline-flex shrink-0 items-center text-xl text-white sm:text-[26px]"
           >
-            <Wordmark dot="black" />
+            <Wordmark className="!font-black" />
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
             {PRIMARY_NAV.map((item) => (

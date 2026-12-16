@@ -1,8 +1,16 @@
-import { HomeLanding, type HomeGuideCard } from "@/components/home/HomeLanding";
+import {
+  HomeLanding,
+  PLAY_TILE_SPORTS,
+  type HomeGuideCard,
+} from "@/components/home/HomeLanding";
 import { buildHomeJsonLd } from "@/lib/home/homeJsonLd";
 import { safeSanityImageUrl } from "@/lib/sanity-image";
 import { getUpcomingFixtures } from "@/services/events";
-import { getFeaturedHomeVenues } from "@/services/venueHub";
+import {
+  getFeaturedHomeVenues,
+  getHomeStats,
+  getSportPhotos,
+} from "@/services/venueHub";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { guideHref, isGuideSlug } from "@/lib/guides/slugs";
@@ -52,9 +60,17 @@ export const metadata: Metadata = {
 };
 
 function guideIntentLabel(guide: Guide): string | null {
-  const haystack = [guide.slug, guide.title].filter(Boolean).join(" ").toLowerCase();
-  const playHit = /\b(play|court|courts|course|courses|padel|golf|tennis|book)\b/.test(haystack);
-  const watchHit = /\b(watch|screening|fixture|broadcast|bars?)\b/.test(haystack);
+  const haystack = [guide.slug, guide.title]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  const playHit =
+    /\b(play|court|courts|course|courses|padel|golf|tennis|book)\b/.test(
+      haystack,
+    );
+  const watchHit = /\b(watch|screening|fixture|broadcast|bars?)\b/.test(
+    haystack,
+  );
   if (watchHit) return "Watch";
   if (playHit) return "Play";
   return null;
@@ -72,11 +88,14 @@ function toHomeGuideCard(guide: Guide): HomeGuideCard | null {
 }
 
 async function MarketingHome() {
-  const [topGuides, upcomingFixtures, featuredVenues] = await Promise.all([
-    getTopGuides(),
-    getUpcomingFixtures({ limit: 24 }),
-    getFeaturedHomeVenues(),
-  ]);
+  const [topGuides, upcomingFixtures, featuredVenues, sportPhotos, stats] =
+    await Promise.all([
+      getTopGuides(),
+      getUpcomingFixtures({ limit: 24 }),
+      getFeaturedHomeVenues(),
+      getSportPhotos(PLAY_TILE_SPORTS.map((sport) => sport.slug)),
+      getHomeStats(),
+    ]);
 
   const jsonLd = buildHomeJsonLd(CANONICAL_SITE_URL);
   const guides = topGuides
@@ -93,6 +112,8 @@ async function MarketingHome() {
         fixtures={upcomingFixtures}
         venues={featuredVenues}
         guides={guides}
+        sportPhotos={sportPhotos}
+        stats={stats}
       />
     </>
   );

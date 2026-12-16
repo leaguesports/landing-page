@@ -44,7 +44,7 @@ export function MobileSearchToggle() {
       {open ? (
         <div
           data-mobile-search=""
-          className="absolute inset-x-0 top-full border-b border-black/10 bg-[var(--color-brand)] px-3 pb-3 sm:hidden"
+          className="absolute inset-x-0 top-full border-b border-white/10 bg-[#0b0f0c] px-3 pb-3 sm:hidden"
         >
           <Suspense fallback={<NavbarSearchFallback />}>
             <NavbarSearch />

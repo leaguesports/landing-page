@@ -405,3 +405,77 @@ export async function getVenueCitiesBySlugs(
     return [];
   }
 }
+
+const SPORT_PHOTOS_QUERY = `*[_type == "sport" && slug.current in $slugs && defined(image.asset)]{
+  "slug": slug.current,
+  "url": image.asset->url
+}`;
+
+/** Sport slug → CMS photo URL, for sports that have one. */
+export async function getSportPhotos(
+  slugs: readonly string[],
+): Promise<Record<string, string>> {
+  if (!isSanityConfigured() || slugs.length === 0) return {};
+  try {
+    const rows = await sanityClient.fetch<
+      Array<{ slug?: unknown; url?: unknown }>
+    >(SPORT_PHOTOS_QUERY, { slugs: [...slugs] });
+    const photos: Record<string, string> = {};
+    for (const row of rows ?? []) {
+      const slug = asString(row.slug);
+      const url = asString(row.url);
+      if (slug && url) photos[slug] = url;
+    }
+    return photos;
+  } catch (error) {
+    console.error("[home] sport photos fetch failed", error);
+    return {};
+  }
+}
+
+export type HomeStats = {
+  venues: number;
+  suburbs: number;
+  sports: number;
+  cities: Record<string, number>;
+};
+
+const HOME_STAT_CITIES = [
+  "johannesburg",
+  "cape-town",
+  "durban",
+  "pretoria",
+] as const;
+
+const HOME_STATS_QUERY = `{
+  "venues": count(*[_type == "venue" && !(_id in path("drafts.**"))]),
+  "suburbs": count(*[_type == "location" && type == "suburb"]),
+  "sports": count(*[_type == "sport" && count(*[_type == "venue" && references(^._id)]) > 0]),
+  ${HOME_STAT_CITIES.map(
+    (slug) =>
+      `"${slug}": count(*[_type == "venue" && !(_id in path("drafts.**")) && (address.city->slug.current == "${slug}" || location->slug.current == "${slug}" || location->parent->slug.current == "${slug}")])`,
+  ).join(",\n  ")}
+}`;
+
+/** Live counts for the home page. Null when Sanity is unavailable. */
+export async function getHomeStats(): Promise<HomeStats | null> {
+  if (!isSanityConfigured()) return null;
+  try {
+    const row = await sanityClient.fetch<Record<string, unknown>>(
+      HOME_STATS_QUERY,
+    );
+    const num = (value: unknown) =>
+      typeof value === "number" && Number.isFinite(value) ? value : 0;
+    const cities: Record<string, number> = {};
+    for (const slug of HOME_STAT_CITIES) cities[slug] = num(row?.[slug]);
+    return {
+      venues: num(row?.venues),
+      suburbs: num(row?.suburbs),
+      sports: num(row?.sports),
+      cities,
+    };
+  } catch (error) {
+    console.error("[home] stats fetch failed", error);
+    return null;
+  }
+}
