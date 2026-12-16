@@ -169,7 +169,7 @@ describe("mode sheet", () => {
     assert.equal(reduceModeSheet(initialModeSheet("golf"), { type: "key", key: "Enter" }).open, false);
   });
 
-  it("keeps the /play shell free of the bottom tab bar and live fetches", () => {
+  it("keeps the /play shell free of hub chrome and live fetches", () => {
     const page = readFileSync(new URL("../../app/play/page.tsx", import.meta.url), "utf8");
     const app = readFileSync(
       new URL("../../components/play/PlayModeApp.tsx", import.meta.url),

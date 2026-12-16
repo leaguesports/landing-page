@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Wordmark } from "@/components/Wordmark";
 import HeaderSessionControls from "@/components/HeaderSessionControls";
+import { MobileNavMenu } from "@/components/MobileNavMenu";
 import {
   NavbarSearch,
   NavbarSearchFallback,
@@ -37,6 +38,9 @@ export default function Navigation() {
             </Suspense>
           </div>
           <div className="flex items-center gap-2 sm:contents">
+            <Suspense fallback={null}>
+              <MobileNavMenu />
+            </Suspense>
             <MobileSearchToggle />
             <HeaderSessionControls />
           </div>
