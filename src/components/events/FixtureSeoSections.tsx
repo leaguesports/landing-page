@@ -19,7 +19,7 @@ export function FixtureIntroSection({
 
   return (
     <section id={id} className="scroll-mt-40" aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`} className="font-display text-3xl tracking-wide text-zinc-950">
+      <h2 id={`${id}-title`} className="font-display kit text-3xl leading-[0.9] text-zinc-950 sm:text-4xl">
         {title}
       </h2>
       <div className="mt-4 space-y-4 text-base leading-relaxed text-zinc-700">
@@ -42,14 +42,14 @@ export function FixtureFaqSection({
   if (faqs.length === 0) return null;
 
   return (
-    <section id={id} className="mt-8 scroll-mt-40 border-t border-zinc-200 pt-8" aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`} className="font-display text-3xl tracking-wide text-zinc-950">
+    <section id={id} className="mt-8 scroll-mt-40 pt-4" aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`} className="font-display kit text-3xl leading-[0.9] text-zinc-950 sm:text-4xl">
         {title}
       </h2>
       <dl className="mt-4 space-y-3">
         {faqs.map((faq) => (
-          <div key={faq.question} className="rounded-2xl border border-zinc-200 px-4 py-4">
-            <dt className="text-sm font-semibold text-zinc-950">{faq.question}</dt>
+          <div key={faq.question} className="relative rounded-2xl bg-[#f3f5f2] py-4 pr-4 pl-6 before:absolute before:top-4 before:bottom-4 before:left-0 before:w-1.5 before:rounded-r-full before:bg-[var(--color-brand)]">
+            <dt className="text-base font-black text-zinc-950">{faq.question}</dt>
             <dd className="mt-1 text-sm leading-relaxed text-zinc-600">
               <FaqAnswerText text={faq.answer} />
             </dd>
@@ -72,10 +72,10 @@ export function FixtureInternalLinks({
   if (links.length === 0 && !allEventsHref) return null;
 
   return (
-    <section id="more" className="mt-8 scroll-mt-40 border-t border-zinc-200 pt-8" aria-labelledby="more-title">
+    <section id="more" className="mt-8 scroll-mt-40 pt-4" aria-labelledby="more-title">
       {links.length > 0 ? (
         <>
-          <h2 id="more-title" className="font-display text-3xl tracking-wide text-zinc-950">
+          <h2 id="more-title" className="font-display kit text-3xl leading-[0.9] text-zinc-950 sm:text-4xl">
             {heading}
           </h2>
           <ul className="mt-4 divide-y divide-zinc-200 border-y border-zinc-200">
@@ -86,7 +86,7 @@ export function FixtureInternalLinks({
                   className="flex items-center justify-between gap-4 py-4 transition-colors hover:text-emerald-800"
                 >
                   <span className="min-w-0">
-                    <span className="block text-base font-semibold text-zinc-950">{link.label}</span>
+                    <span className="block text-base font-black text-zinc-950">{link.label}</span>
                     {link.description ? (
                       <span className="mt-0.5 block text-sm leading-relaxed text-zinc-600">
                         {link.description}
