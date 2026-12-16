@@ -43,10 +43,18 @@ export function VenueDirectoryCard({
   return (
     <Link
       href={`/venues/${venue.slug}`}
-      className={embedded ? "group flex flex-col" : "group flex flex-col"}
+      className={
+        embedded
+          ? "group flex flex-col"
+          : "group flex flex-row items-start gap-3 md:flex-col md:gap-0"
+      }
     >
       <div
-        className={`relative aspect-[4/3] overflow-hidden bg-zinc-100 ${embedded ? "" : "rounded-2xl"}`}
+        className={`relative overflow-hidden bg-zinc-100 ${
+          embedded
+            ? "aspect-[4/3]"
+            : "aspect-square w-28 shrink-0 rounded-xl md:aspect-[4/3] md:w-full md:rounded-2xl"
+        }`}
       >
         {isRemoteVenuePhoto(imageSrc) ? (
           <Image
@@ -54,7 +62,7 @@ export function VenueDirectoryCard({
             alt=""
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 112px"
           />
         ) : (
           // Same-origin SVG placeholder — next/image does not optimize SVG.
@@ -66,7 +74,7 @@ export function VenueDirectoryCard({
           />
         )}
         {typeof venue.rating === "number" ? (
-          <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-zinc-950 shadow-sm">
+          <span className="absolute top-1.5 right-1.5 inline-flex md:top-3 md:right-3 items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-zinc-950 shadow-sm">
             <Star
               className="h-3.5 w-3.5 fill-amber-400 text-amber-400"
               aria-hidden
@@ -76,7 +84,7 @@ export function VenueDirectoryCard({
         ) : null}
       </div>
       <div
-        className={`flex flex-1 flex-col ${embedded ? "px-5 pt-4" : "pt-3"}`}
+        className={`flex min-w-0 flex-1 flex-col ${embedded ? "px-5 pt-4" : "pt-0.5 md:pt-3"}`}
       >
         <h2 className="text-base leading-snug font-semibold text-zinc-950 group-hover:underline sm:text-lg">
           {venue.name}

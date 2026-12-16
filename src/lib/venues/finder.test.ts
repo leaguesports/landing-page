@@ -19,11 +19,11 @@ describe("venue finder links", () => {
     for (const sport of sports) assert.match(sport.href, /^\/watch\//);
   });
 
-  it("keeps Play city chips on the finder", () => {
+  it("sends Play city chips to the Play city page", () => {
     const joburg = venueFinderCities("play").find(
       (city) => city.slug === "johannesburg",
     );
-    assert.equal(joburg?.href, "/venues?intent=play&location=johannesburg");
+    assert.equal(joburg?.href, "/play/johannesburg");
     assert.equal(
       venueFinderCities("watch").find((city) => city.slug === "johannesburg")
         ?.href,

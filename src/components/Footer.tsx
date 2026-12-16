@@ -37,14 +37,6 @@ export default function Footer() {
               <ul className="space-y-3">
                 <li>
                   <Link
-                    href="/venues"
-                    className="text-sm text-zinc-300 transition-colors hover:text-white"
-                  >
-                    Venues
-                  </Link>
-                </li>
-                <li>
-                  <Link
                     href="/watch"
                     className="text-sm text-zinc-300 transition-colors hover:text-white"
                   >
@@ -53,18 +45,18 @@ export default function Footer() {
                 </li>
                 <li>
                   <Link
-                    href="/events"
-                    className="text-sm text-zinc-300 transition-colors hover:text-white"
-                  >
-                    Events
-                  </Link>
-                </li>
-                <li>
-                  <Link
                     href="/play"
                     className="text-sm text-zinc-300 transition-colors hover:text-white"
                   >
                     Play
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/events"
+                    className="text-sm text-zinc-300 transition-colors hover:text-white"
+                  >
+                    Events
                   </Link>
                 </li>
                 <li>
@@ -88,7 +80,7 @@ export default function Footer() {
 
             <div>
               <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
-                Community
+                Read
               </h3>
               <ul className="space-y-3">
                 <li>

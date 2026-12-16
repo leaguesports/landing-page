@@ -165,7 +165,7 @@ describe("venueDirectoryHrefFromQuery", () => {
   it("keeps the current intent when the query has no verb", () => {
     assert.equal(
       venueDirectoryHrefFromQuery("Claremont", "play"),
-      "/venues?intent=play&location=claremont",
+      "/play/claremont",
     );
   });
 });

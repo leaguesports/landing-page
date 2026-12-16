@@ -280,7 +280,7 @@ export function NavbarSearch() {
       ) : null}
 
       {showPanel ? (
-        <div className="absolute top-[calc(100%+0.4rem)] left-0 z-[70] w-[min(28rem,calc(100vw-1.5rem))] max-sm:fixed max-sm:inset-x-3 max-sm:top-[4.35rem] max-sm:w-auto sm:w-[28rem]">
+        <div className="absolute top-[calc(100%+0.4rem)] left-0 z-[70] w-[min(28rem,calc(100vw-1.5rem))] max-sm:right-0 max-sm:w-auto sm:w-[28rem]">
           <ul
             id={listId}
             role="listbox"

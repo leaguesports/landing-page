@@ -5,6 +5,7 @@ import {
   resolveVenuesLanding,
   venuesLandingMetadata,
 } from "@/lib/search/venueSearch";
+import { intentOrDirectoryHref } from "@/lib/intent/paths";
 import { resolveRecommendedCity } from "@/lib/venues/hub";
 import { FinderLanding } from "./_components/FinderLanding";
 
@@ -61,6 +62,12 @@ export default async function VenuesPage({
   });
 
   const finderIntent = filters.intent === "watch" ? "watch" : "play";
+
+  // Sitemap (Dec 2026): /venues is no longer a section of its own. Browsing
+  // lands on the Watch or Play hub, or their city page. Name searches stay.
+  if (landing.kind === "directory") {
+    permanentRedirect(intentOrDirectoryHref({ intent: finderIntent, location: citySlug }));
+  }
 
   return (
     <div className="min-h-screen bg-white text-zinc-950">

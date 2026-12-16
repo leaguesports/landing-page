@@ -117,7 +117,7 @@ export default function AboutPage() {
 const ABOUT_LINKS = [
   { href: "/watch", title: "Watch", body: "Bars showing the game" },
   {
-    href: "/venues?intent=play",
+    href: "/play",
     title: "Play",
     body: "Courts, clubs and tracks",
   },

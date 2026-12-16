@@ -24,7 +24,7 @@ function fitsIntent(venue: VenueDetail, intent: "watch" | "play"): boolean {
 }
 
 /**
- * The one landing for both Watch (/watch) and Play (/venues?intent=play):
+ * The one landing for both Watch (/watch) and Play (/play):
  * finder hero, recommended venues for that intent, favourites, directories.
  */
 export async function FinderLanding({

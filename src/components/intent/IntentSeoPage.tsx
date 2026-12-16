@@ -1,9 +1,11 @@
 import { selectCtaMatrix, type CtaMatrix } from "@/lib/conversion/cta-matrix";
-import { IntentBrowseGrid } from "@/components/intent/IntentBrowseGrid";
 import { IntentFaqSection } from "@/components/intent/IntentFaqSection";
 import { venuePhotoUrl } from "@/lib/venues/photo";
 import { FinderLanding } from "@/app/venues/_components/FinderLanding";
 import { IntentHero } from "@/components/intent/IntentHero";
+import { IntentSportCities } from "@/components/intent/IntentSportCities";
+import { SportComingUp } from "@/components/intent/SportComingUp";
+import { PlayCityPage, playCityMetadata } from "@/components/intent/PlayCityPage";
 import { IntentHub } from "@/components/intent/IntentHub";
 import { IntentNav } from "@/components/intent/IntentNav";
 import { IntentVenuesSection } from "@/components/intent/IntentVenuesSection";
@@ -450,11 +452,12 @@ export async function generateIntentMetadata(
 
   const activity = await resolveActivityFromCms(resolved.activitySlug, intent);
   if (!activity) {
-    if (intent === "watch" && resolved.kind === "browse") {
+    if (resolved.kind === "browse") {
       const location = await getLocationBySlug(resolved.activitySlug);
-      if (location && isWatchCityHubLocation(location)) {
+      if (location && intent === "watch") {
         return watchCityMetadata(location);
       }
+      if (location && intent === "play") return playCityMetadata(location);
     }
     return { title: "Not found", robots: { index: false, follow: false } };
   }
@@ -618,9 +621,13 @@ export async function IntentSeoPage({
 
   const activity = await resolveActivityFromCms(resolved.activitySlug, intent);
   if (!activity) {
+    if (resolved.kind === "browse" && intent === "play") {
+      const location = await getLocationBySlug(resolved.activitySlug);
+      if (location) return <PlayCityPage location={location} />;
+    }
     if (intent === "watch") {
       const location = await getLocationBySlug(resolved.activitySlug);
-      if (location && isWatchCityHubLocation(location)) {
+      if (location) {
         return (
           <WatchOnlyCityPage
             location={location}
@@ -659,26 +666,17 @@ export async function IntentSeoPage({
           activityName={activity.name}
           activitySlug={activity.slug}
         />
-        <IntentBrowseGrid
+        {intent === "watch" ? (
+          <SportComingUp
+            sportSlug={activity.sportSlug}
+            activityName={activity.name}
+          />
+        ) : null}
+        <IntentSportCities
           intent={intent}
           activitySlug={activity.slug}
-          eyebrow="Areas"
-          title="Choose an area"
-          description={
-            intent === "watch"
-              ? "Pick a suburb to see venues screening this activity."
-              : "Pick a suburb to see venues hosting this sport."
-          }
-          items={locations.map((location) => ({
-            id: location.id,
-            slug: location.slug,
-            name: location.title,
-            subtitle:
-              intent === "watch"
-                ? `Watch ${activity.name}`
-                : `Play ${activity.name}`,
-          }))}
-          emptyMessage={`No suburbs with ${intent} venues for ${activity.name} yet.`}
+          activityName={activity.name}
+          locations={locations}
         />
       </div>
     );

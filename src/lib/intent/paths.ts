@@ -15,7 +15,7 @@ export function intentPath(
 
 /**
  * Prefer clean SEO landings when intent + activity are known.
- * Location-only filters stay on the venues directory.
+ * Intent + location (no sport) is the city page.
  */
 export function intentOrDirectoryHref(next: {
   intent?: string | null;
@@ -31,8 +31,9 @@ export function intentOrDirectoryHref(next: {
     return intentPath(intent, sport, location);
   }
 
-  if (intent && !sport && !location) {
-    return intentPath(intent);
+  if (intent && !sport) {
+    // `/watch/{city}` and `/play/{city}` are the city pages.
+    return intentPath(intent, location);
   }
 
   const params = new URLSearchParams();

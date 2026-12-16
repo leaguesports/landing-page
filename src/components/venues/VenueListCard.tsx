@@ -68,14 +68,14 @@ export function VenueListCard({
     const photo = photoSrc?.trim() ?? "";
     return (
       <article
-        className="group relative flex flex-col"
+        className="group relative flex flex-row items-start gap-3 md:flex-col md:gap-0"
         data-venue-list-card="watch-hub"
         data-watch-venue-card={slug ?? ""}
         data-watch-venue-selected={quietSelected ? "" : undefined}
         data-suburb={suburb}
       >
         <div
-          className={`relative aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-100 ${
+          className={`relative aspect-square w-28 shrink-0 overflow-hidden rounded-xl bg-zinc-100 md:aspect-[4/3] md:w-full md:rounded-2xl ${
             quietSelected ? "ring-2 ring-emerald-500 ring-offset-2" : ""
           }`}
         >
@@ -84,7 +84,7 @@ export function VenueListCard({
               src={photo}
               alt=""
               fill
-              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 112px"
               className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : photo ? (
@@ -104,12 +104,17 @@ export function VenueListCard({
             </span>
           )}
           {showing ? (
-            <span className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-zinc-950 shadow-sm">
+            <span className="absolute bottom-3 left-3 hidden max-w-[calc(100%-1.5rem)] truncate rounded-full bg-white/95 px-2.5 py-1 text-xs font-semibold text-zinc-950 shadow-sm md:block">
               {showing}
             </span>
           ) : null}
         </div>
-        <div className="pt-3">
+        <div className="min-w-0 flex-1 pt-0.5 md:pt-3">
+          {showing ? (
+            <p className="mb-1 truncate text-xs font-semibold text-emerald-800 md:hidden">
+              {showing}
+            </p>
+          ) : null}
           <h3 className="text-base leading-snug font-semibold text-zinc-950 group-hover:underline sm:text-lg">
             {name}
           </h3>
