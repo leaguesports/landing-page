@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ComingUpRow } from "@/components/home/HomeLanding";
 import { eventsListHref } from "@/lib/events/scope";
+import { isFollowSport, sportPagePath } from "@/lib/follow/follow-pages";
 import { getUpcomingFixtures } from "@/services/events";
 
 const COMING_UP_LIMIT = 5;
@@ -26,12 +27,22 @@ export async function SportComingUp({
           <h2 className="font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl">
             {activityName} coming up
           </h2>
-          <Link
-            href={eventsListHref({ sport: sportSlug })}
-            className="shrink-0 text-sm font-semibold text-emerald-800 hover:text-zinc-950"
-          >
-            All {activityName} →
-          </Link>
+          <span className="flex shrink-0 gap-4">
+            {isFollowSport(sportSlug) ? (
+              <Link
+                href={sportPagePath(sportSlug)}
+                className="text-sm font-semibold text-emerald-800 hover:text-zinc-950"
+              >
+                Follow {activityName} →
+              </Link>
+            ) : null}
+            <Link
+              href={eventsListHref({ sport: sportSlug })}
+              className="text-sm font-semibold text-emerald-800 hover:text-zinc-950"
+            >
+              All {activityName} →
+            </Link>
+          </span>
         </div>
         <ul className="mt-4 max-w-3xl border-t border-zinc-200">
           {fixtures.map((fixture) => (
