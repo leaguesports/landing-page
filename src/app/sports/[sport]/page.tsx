@@ -11,7 +11,7 @@ import {
   Scoreboard,
   SectionHead,
   Tabs,
-  TicketRow,
+  TicketRail,
   WatchCities,
   k,
   kitType,
@@ -218,13 +218,7 @@ export default async function SportPage({ params }: Params) {
           link={[`All ${lower} fixtures`, eventsListHref({ sport: data.slug })]}
         />
         {data.fixtures.length ? (
-          <ul className="mt-6 grid gap-3 lg:grid-cols-2">
-            {data.fixtures.map((t) => (
-              <li key={t.key}>
-                <TicketRow t={t} />
-              </li>
-            ))}
-          </ul>
+          <TicketRail tickets={data.fixtures} />
         ) : (
           <EmptyFixtures name={lower} />
         )}

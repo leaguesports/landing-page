@@ -164,7 +164,7 @@ function Dot({ c }: { c: string }) {
   );
 }
 
-/** Full-width match-ticket row: date stub · teams · kickoff stub. */
+/** Match ticket, the same card as the home page's "On this week" row. */
 export function TicketRow({
   t,
   showComp = true,
@@ -176,55 +176,35 @@ export function TicketRow({
   return (
     <Link
       href={t.href}
-      className="group relative flex overflow-hidden rounded-2xl transition-transform hover:-translate-y-0.5"
+      className="group relative flex w-[21rem] overflow-hidden rounded-2xl transition-transform hover:-translate-y-1"
       style={{ background: k.panel }}
     >
       <span
-        className="w-2.5 shrink-0"
+        className="w-3 shrink-0"
         style={{
           background: `linear-gradient(180deg, ${t.home.colour} 50%, ${away} 50%)`,
         }}
       />
-      <span
-        className="hidden w-24 shrink-0 flex-col items-center justify-center border-r-2 border-dashed sm:flex"
-        style={{ borderColor: `${k.ink}1f` }}
-      >
-        <span className="text-[11px] font-black tracking-widest uppercase opacity-60">
-          {t.day}
+      <span className="flex min-w-0 flex-1 flex-col gap-3 p-5">
+        <span className="truncate text-[11px] font-black tracking-widest uppercase opacity-60">
+          {(showComp && t.competition) || "Fixture"}
         </span>
-        <span className={`${kitType} text-2xl`}>{t.date}</span>
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-1.5 px-4 py-4 sm:px-5">
-        <span className="flex flex-wrap items-center gap-x-2 text-[11px] font-black tracking-widest uppercase opacity-60">
-          <span className="sm:hidden">
-            {t.day} {t.date}
-          </span>
-          {showComp && t.competition ? (
-            <span>
-              <span className="sm:hidden">· </span>
-              {t.competition}
-            </span>
+        <span className="flex flex-col leading-tight font-black">
+          <span className="truncate">{t.home.name}</span>
+          {t.away ? (
+            <span className="truncate opacity-60">vs {t.away.name}</span>
           ) : null}
         </span>
-        <span className="flex items-center gap-2 leading-tight font-black">
-          <Dot c={t.home.colour} />
-          <span className="truncate">{t.home.name}</span>
+        <span
+          className="mt-auto w-fit rounded-full px-2.5 py-1 text-xs font-black uppercase"
+          style={{ background: k.main, color: k.ink }}
+        >
+          {t.bars ? `${t.bars} ${t.bars === 1 ? "bar" : "bars"}` : "Find a bar"}
         </span>
-        {t.away ? (
-          <span className="flex items-center gap-2 leading-tight font-black">
-            <Dot c={t.away.colour} />
-            <span className="truncate">{t.away.name}</span>
-          </span>
-        ) : null}
-        {t.where ? (
-          <span className="truncate text-xs font-semibold opacity-60">
-            {t.where}
-          </span>
-        ) : null}
       </span>
       <span
-        className="relative flex w-28 shrink-0 flex-col items-center justify-center gap-2 border-l-2 border-dashed px-2 sm:w-36"
-        style={{ borderColor: `${k.ink}1f` }}
+        className="relative flex w-24 shrink-0 flex-col items-center justify-center border-l-2 border-dashed"
+        style={{ borderColor: `${k.ink}25` }}
       >
         <span
           className="absolute -top-3 -left-3 h-6 w-6 rounded-full"
@@ -235,18 +215,30 @@ export function TicketRow({
           style={{ background: k.bg }}
         />
         <span className={`${kitType} text-3xl`}>{t.time}</span>
-        <span
-          className="rounded-full px-2.5 py-1 text-[11px] font-black uppercase"
-          style={
-            t.bars
-              ? { background: k.main, color: k.ink }
-              : { background: k.alt, color: k.altInk }
-          }
-        >
-          {t.bars ? `${t.bars} ${t.bars === 1 ? "bar" : "bars"}` : "Notify me"}
+        <span className="text-[11px] font-bold uppercase opacity-60">
+          {t.day} {t.date}
         </span>
       </span>
     </Link>
+  );
+}
+
+/** Sideways-scrolling row of tickets, as on the home page. */
+export function TicketRail({
+  tickets,
+  showComp = true,
+}: {
+  tickets: Ticket[];
+  showComp?: boolean;
+}) {
+  return (
+    <ul className="-mx-4 mt-6 flex gap-5 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0">
+      {tickets.map((t) => (
+        <li key={t.key} className="shrink-0">
+          <TicketRow t={t} showComp={showComp} />
+        </li>
+      ))}
+    </ul>
   );
 }
 

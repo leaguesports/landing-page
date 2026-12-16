@@ -11,7 +11,7 @@ import {
   SectionHead,
   StandingsTable,
   Tabs,
-  TicketRow,
+  TicketRail,
   WatchCities,
   k,
   kitType,
@@ -231,15 +231,7 @@ export default async function SeriesPage({ params }: Params) {
           <section id="fixtures" className="scroll-mt-24">
             <SectionHead title="Fixtures" note="Kickoffs in SAST" />
             {data.fixtures.length ? (
-              <ul
-                className={`mt-6 grid gap-3 ${data.standings.length ? "" : "lg:grid-cols-2"}`}
-              >
-                {data.fixtures.map((t) => (
-                  <li key={t.key}>
-                    <TicketRow t={t} showComp={false} />
-                  </li>
-                ))}
-              </ul>
+              <TicketRail tickets={data.fixtures} />
             ) : (
               <EmptyFixtures name={`the ${short}`} />
             )}
