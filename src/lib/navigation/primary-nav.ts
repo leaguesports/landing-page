@@ -56,6 +56,18 @@ export const NAV_WATCH_SPORTS: readonly NavSuggestion[] = [
   { href: intentPath("watch", "motorsport"), label: "Motorsport" },
 ];
 
+/**
+ * Desktop Watch menu: series / competitions (CMS series + catalog aliases).
+ * Labels stay short so the pop-out stays scannable.
+ */
+export const NAV_WATCH_SERIES: readonly NavSuggestion[] = [
+  { href: intentPath("watch", "premier-league"), label: "Premier League" },
+  { href: intentPath("watch", "six-nations"), label: "Six Nations" },
+  { href: intentPath("watch", "united-rugby-championship"), label: "URC" },
+  { href: intentPath("watch", "f1"), label: "Formula 1" },
+  { href: intentPath("watch", "moto-gp"), label: "MotoGP" },
+];
+
 /** Desktop Watch menu: city venue hubs. */
 export const NAV_WATCH_VENUES: readonly NavSuggestion[] = NAV_CITIES.map(
   (city) => ({ href: city.watchHref, label: city.name }),
@@ -83,6 +95,7 @@ export function primaryNavMenuGroups(
   if (id === "watch") {
     return [
       { heading: "Sports", links: NAV_WATCH_SPORTS },
+      { heading: "Series", links: NAV_WATCH_SERIES },
       { heading: "Venues", links: NAV_WATCH_VENUES },
     ];
   }

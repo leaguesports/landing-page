@@ -114,7 +114,11 @@ function NavItemWithMenu({
         <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#121612] shadow-[0_18px_40px_rgba(0,0,0,0.45)]">
           <div
             className={`grid gap-px bg-white/5 ${
-              groups.length > 1 ? "grid-cols-2" : "grid-cols-1"
+              groups.length >= 3
+                ? "grid-cols-3"
+                : groups.length === 2
+                  ? "grid-cols-2"
+                  : "grid-cols-1"
             }`}
           >
             {groups.map((group) => (

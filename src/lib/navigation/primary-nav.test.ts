@@ -4,6 +4,7 @@ import {
   activePrimaryNav,
   NAV_CITIES,
   NAV_PLAY_SPORTS,
+  NAV_WATCH_SERIES,
   NAV_WATCH_SPORTS,
   NAV_WATCH_VENUES,
   PRIMARY_NAV,
@@ -38,10 +39,20 @@ test("active primary nav follows the path", () => {
   assert.equal(activePrimaryNav("/"), null);
 });
 
-test("Watch desktop menu lists sports and venue cities", () => {
+test("Watch desktop menu lists sports, series, and venue cities", () => {
   assert.deepEqual(
     NAV_WATCH_SPORTS.map((item) => item.href),
     ["/watch/soccer", "/watch/rugby", "/watch/cricket", "/watch/motorsport"],
+  );
+  assert.deepEqual(
+    NAV_WATCH_SERIES.map((item) => item.href),
+    [
+      "/watch/premier-league",
+      "/watch/six-nations",
+      "/watch/united-rugby-championship",
+      "/watch/f1",
+      "/watch/moto-gp",
+    ],
   );
   assert.deepEqual(
     NAV_WATCH_VENUES.map((item) => item.label),
@@ -50,7 +61,7 @@ test("Watch desktop menu lists sports and venue cities", () => {
   const groups = primaryNavMenuGroups("watch");
   assert.deepEqual(
     groups.map((group) => group.heading),
-    ["Sports", "Venues"],
+    ["Sports", "Series", "Venues"],
   );
 });
 
