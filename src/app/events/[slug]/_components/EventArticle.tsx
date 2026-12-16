@@ -105,23 +105,6 @@ function TeamBlock({
   );
 }
 
-/** Soft team-colour glows behind the hero, one from each side. */
-function heroBackground(
-  home: WatchFixtureSide | null,
-  away: WatchFixtureSide | null,
-): string {
-  const glow = (colour: string, at: string) =>
-    `radial-gradient(60% 90% at ${at}, ${colour}59 0%, transparent 70%)`;
-  const layers = [
-    home ? glow(watchFixtureFill(home.primaryColour, "home"), "0% 60%") : null,
-    away
-      ? glow(watchFixtureFill(away.primaryColour, "away"), "100% 60%")
-      : null,
-    "radial-gradient(50% 60% at 50% 0%, rgba(61,255,138,0.10) 0%, transparent 70%)",
-  ].filter(Boolean);
-  return layers.join(", ");
-}
-
 export function EventArticle({
   fixture,
   sport,
@@ -388,10 +371,7 @@ export function EventArticle({
               </div>
               <div
                 className="relative overflow-hidden rounded-[1.75rem] text-white"
-                style={{
-                  background: "#0b0f0c",
-                  backgroundImage: heroBackground(sides.home, sides.away),
-                }}
+                style={{ background: "#0b0f0c" }}
               >
                 {fixture.imageUrl ? (
                   <Image
