@@ -1,14 +1,6 @@
 import { DeepLinkLand } from "@/components/conversion/DeepLinkLand";
-import { Confetti, Dots, IconPattern } from "@/components/decor/SportPatterns";
-import { VenuePhotoFallback } from "@/components/decor/VenuePhotoFallback";
-import {
-  Crumbs,
-  Pill,
-  Tabs,
-  k,
-  kitType,
-  wrap,
-} from "@/components/follow/FollowKit";
+import { Confetti, IconPattern } from "@/components/decor/SportPatterns";
+import { Crumbs, Tabs, kitType, wrap } from "@/components/follow/FollowKit";
 import { SpecialOffer } from "@/components/specials/SpecialOffer";
 import { isVenueClaimable } from "@/lib/venues/contact-cta";
 import { scoreboardHeroImage } from "@/lib/venues/gallery";
@@ -45,7 +37,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Star,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -56,9 +47,9 @@ import { VenueFollowButton } from "./VenueFollowButton";
 import { VenueMap } from "./VenueMap";
 
 const FILLED =
-  "inline-flex min-h-12 items-center justify-center rounded-full bg-[#0b0f0c] px-6 text-sm font-black text-white uppercase italic transition-transform hover:-translate-y-0.5";
+  "inline-flex min-h-12 -skew-x-12 items-center justify-center bg-[var(--color-brand)] px-6 text-sm font-black text-[#0b0f0c] uppercase italic transition-transform hover:-translate-y-0.5";
 const ICON =
-  "inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#f3f5f2] text-zinc-900 transition-colors hover:bg-[var(--color-brand)]";
+  "inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-[var(--color-brand)] hover:text-[#0b0f0c]";
 
 function ContactIcon({ kind }: { kind: VenueContactLink["kind"] }) {
   const className = "h-4 w-4";
@@ -151,7 +142,25 @@ function VenuePhoto({
   );
 }
 
-function VenueHeroPhoto({
+function KitName({ name }: { name: string }) {
+  const words = name.split(" ");
+  if (words.length < 2) return <>{name}</>;
+  const last = words.pop();
+  return (
+    <>
+      {words.join(" ")}{" "}
+      <span className="relative ml-[0.12em] inline-block whitespace-nowrap">
+        <span
+          className="absolute inset-x-[-0.08em] top-[0.12em] bottom-[0.02em] -skew-x-12 bg-[var(--color-brand)]"
+          aria-hidden
+        />
+        <span className="relative text-[#0b0f0c]">{last}</span>
+      </span>
+    </>
+  );
+}
+
+function VenueHeroBackdrop({
   venue,
   place,
 }: {
@@ -160,7 +169,7 @@ function VenueHeroPhoto({
 }) {
   const hero = scoreboardHeroImage(venue);
   const heroUrl = hero
-    ? sanityImageUrl(hero, { width: 1400, height: 1100 })
+    ? sanityImageUrl(hero, { width: 2000, height: 1200 })
     : undefined;
   const thumbs = (venue.gallery ?? [])
     .map((item) => ({
@@ -176,39 +185,44 @@ function VenueHeroPhoto({
     3,
   );
   return (
-    <div className="relative">
-      <Dots color="#0b0f0c" className="-top-8 -left-8 h-32 w-40 opacity-25" />
-      <div
-        className="absolute top-5 -right-5 bottom-[-1.25rem] left-5 overflow-hidden rounded-[1.75rem]"
-        style={{ background: k.main }}
-      >
-        <IconPattern color="#0b0f0c" opacity={0.12} size={22} gap={48} />
-      </div>
-      <div className="relative aspect-[4/3.2] overflow-hidden rounded-[1.75rem] bg-[#0b0f0c]">
+    <>
+      <div className="absolute inset-y-0 right-0 w-full lg:w-[62%]">
         {main ? (
-          <VenuePhoto
-            src={main}
-            alt={alt}
-            priority
-            sizes="(min-width: 1024px) 36rem, 100vw"
-          />
+          <VenuePhoto src={main} alt={alt} priority sizes="100vw" />
         ) : (
-          <VenuePhotoFallback name={venue.name} />
+          <span
+            className={`${kitType} absolute inset-y-0 right-[-0.05em] flex items-center text-[16rem] leading-none text-transparent opacity-60 [-webkit-text-stroke:3px_#3dff8a] sm:text-[24rem]`}
+            aria-hidden
+          >
+            {venue.name
+              .split(/\s+/)
+              .filter((word) => /^[a-z0-9]/i.test(word))
+              .slice(0, 2)
+              .map((word) => word[0])
+              .join("")
+              .toUpperCase()}
+          </span>
         )}
+        <div
+          className="absolute inset-0 bg-[linear-gradient(90deg,#0b0f0c_0%,rgba(11,15,12,0.85)_35%,rgba(11,15,12,0.25)_100%)] max-lg:bg-[rgba(11,15,12,0.72)]"
+          aria-hidden
+        />
       </div>
       {rest.length > 0 ? (
-        <ul className="absolute -bottom-8 left-2 flex gap-2 sm:-left-10">
-          {rest.map((thumb) => (
+        <ul className="absolute right-6 bottom-28 z-10 hidden gap-3 lg:flex">
+          {rest.map((thumb, index) => (
             <li
               key={thumb.url}
-              className="relative h-20 w-24 overflow-hidden rounded-xl ring-4 ring-white sm:h-24 sm:w-32"
+              className={`relative h-24 w-32 overflow-hidden rounded-xl ring-4 ring-[#0b0f0c] ${
+                index % 2 ? "rotate-2" : "-rotate-2"
+              }`}
             >
               <VenuePhoto src={thumb.url} alt={thumb.alt} sizes="8rem" />
             </li>
           ))}
         </ul>
       ) : null}
-    </div>
+    </>
   );
 }
 
@@ -245,6 +259,29 @@ export async function VenueProfile({
     faqs.length > 0 ? { id: "questions", label: "Questions" } : null,
     sports.length > 0 ? { id: "sports", label: "Sports" } : null,
   ].filter((tab): tab is { id: string; label: string } => tab !== null);
+  const longestWord = Math.max(
+    ...headings.shortName.split(" ").map((word) => word.length),
+  );
+  const stats: [string, string][] = [
+    typeof venue.rating === "number"
+      ? ([`${venue.rating.toFixed(1)}★`, "Rating"] as [string, string])
+      : null,
+    showWatch && week && week.cards.length > 0
+      ? ([String(week.cards.length), "Games this week"] as [string, string])
+      : null,
+    sports.length > 0
+      ? ([String(sports.length), sports.length === 1 ? "Sport" : "Sports"] as [
+          string,
+          string,
+        ])
+      : null,
+    chips.length > 0
+      ? ([String(chips.length), "Features"] as [string, string])
+      : null,
+    venue.is_verified ? (["✓", "Verified"] as [string, string]) : null,
+  ]
+    .filter((stat): stat is [string, string] => stat !== null)
+    .slice(0, 4);
 
   return (
     <div data-venue-kind={kind}>
@@ -255,22 +292,25 @@ export async function VenueProfile({
       />
       <div className="min-h-screen bg-white pb-24 text-zinc-950">
         <article>
-          <header className="relative">
+          <header className="relative overflow-hidden bg-[#0b0f0c] text-white">
+            <VenueHeroBackdrop venue={venue} place={place} />
             <IconPattern
-              color="#0b0f0c"
-              opacity={0.05}
-              className="[mask-image:linear-gradient(90deg,black,transparent_55%)]"
+              color="#3dff8a"
+              opacity={0.09}
+              size={22}
+              gap={50}
+              className="[mask-image:linear-gradient(90deg,black,transparent_60%)]"
             />
             <Confetti
-              colors={["#3dff8a", "#ff4d2e", "#0b0f0c"]}
-              count={10}
+              colors={["#3dff8a", "#ff4d2e", "#ffffff"]}
+              count={12}
               seed={12}
-              className="opacity-60 [mask-image:linear-gradient(90deg,black_0%,transparent_45%)]"
+              className="opacity-70 [mask-image:linear-gradient(90deg,black_0%,transparent_50%)]"
             />
             <div
-              className={`${wrap} relative grid items-center gap-14 pt-8 pb-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:pt-12 lg:pb-20`}
+              className={`${wrap} relative pt-8 pb-28 sm:pb-32 lg:pt-12 lg:pb-36`}
             >
-              <div className="relative z-10 min-w-0">
+              <div className="relative z-10 max-w-3xl min-w-0 [&_a]:text-white/70 [&_nav]:text-white/60">
                 <Crumbs
                   items={crumbs.map((crumb, index) => [
                     index === crumbs.length - 1
@@ -279,23 +319,28 @@ export async function VenueProfile({
                     index === crumbs.length - 1 ? null : crumb.path,
                   ])}
                 />
-
-                <div className="mt-5">
-                  <Pill>{venueProfileEyebrow(venue)}</Pill>
-                </div>
+              </div>
+              <div className="relative z-10 mt-10 max-w-3xl min-w-0 sm:mt-16">
+                <p className="inline-flex -skew-x-12 bg-[var(--color-brand)] px-3 py-1 text-xs font-black tracking-widest text-[#0b0f0c] uppercase">
+                  <span className="skew-x-12">
+                    {venueProfileEyebrow(venue)}
+                  </span>
+                </p>
                 <h1
-                  className={`${kitType} mt-5 leading-[0.85] text-zinc-950 ${
-                    headings.shortName.length > 18
-                      ? "text-[2.8rem] sm:text-[4.5rem]"
-                      : "text-[3.4rem] sm:text-[6rem]"
+                  className={`${kitType} mt-5 leading-[0.82] text-white ${
+                    longestWord > 9
+                      ? "text-[2.6rem] sm:text-[5.5rem] lg:text-[6.5rem]"
+                      : headings.shortName.length > 18
+                        ? "text-[3.2rem] sm:text-[5.5rem] lg:text-[6.5rem]"
+                        : "text-[4rem] sm:text-[7rem] lg:text-[8.5rem]"
                   }`}
                 >
-                  {headings.shortName}
+                  <KitName name={headings.shortName} />
                 </h1>
                 {place ? (
-                  <p className="mt-4 inline-flex items-center gap-1.5 text-lg font-semibold text-zinc-700">
+                  <p className="mt-5 inline-flex items-center gap-1.5 text-lg font-bold text-white/85">
                     <MapPin
-                      className="h-4 w-4 shrink-0 text-zinc-400"
+                      className="h-4 w-4 shrink-0 text-[var(--color-brand)]"
                       aria-hidden
                     />
                     {place}
@@ -309,63 +354,24 @@ export async function VenueProfile({
                     {chips.slice(0, 6).map((chip) => (
                       <li
                         key={chip}
-                        className="rounded-full bg-[#f3f5f2] px-3.5 py-1.5 text-sm font-bold text-zinc-800 first:bg-[var(--color-brand)] first:text-[#0b0f0c]"
+                        className="rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-bold text-white backdrop-blur first:bg-[var(--color-brand)] first:text-[#0b0f0c]"
                       >
                         {chip}
                       </li>
                     ))}
                   </ul>
                 ) : null}
-                {specials.length > 0 ? (
-                  <div className="mt-6 space-y-3">
-                    {specials.map((special) => {
-                      const message = reserveMessageForSpecial(special);
-                      const href =
-                        reserveHrefForSpecial(special, message) ??
-                        reserveHrefForVenue(venue, message);
-                      return (
-                        <SpecialOffer
-                          key={special.id}
-                          title={special.title}
-                          offer={special.offer}
-                          imageUrl={special.imageUrl}
-                          imageAlt={special.imageAlt}
-                          href={href}
-                          pageType="venue"
-                          slug={venue.slug}
-                          surface="light"
-                          venueName={venue.name}
-                        />
-                      );
-                    })}
-                  </div>
-                ) : null}
-                <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-zinc-600">
-                  {typeof venue.rating === "number" ? (
-                    <p className="inline-flex items-center gap-1.5 rounded-full bg-[#0b0f0c] px-3 py-1 font-black text-white italic">
-                      <Star
-                        className="h-3.5 w-3.5 fill-amber-500 text-amber-500"
-                        aria-hidden
-                      />
-                      <span>{venue.rating.toFixed(1)}</span>
-                    </p>
-                  ) : null}
-                  {venue.is_verified ? (
-                    <p className="rounded-full bg-[#0b0f0c] px-3 py-1 font-black text-[var(--color-brand)] uppercase italic">
-                      Verified
-                    </p>
-                  ) : null}
-                </div>
-
-                <div className="mt-6 flex flex-wrap items-center gap-2">
+                <div className="mt-8 flex flex-wrap items-center gap-2">
                   <a
                     href={mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={FILLED}
                   >
-                    <MapPin className="mr-1.5 h-4 w-4" aria-hidden />
-                    Directions
+                    <span className="inline-flex skew-x-12 items-center">
+                      <MapPin className="mr-1.5 h-4 w-4" aria-hidden />
+                      Get directions
+                    </span>
                   </a>
                   {contacts.map((link) => (
                     <a
@@ -385,15 +391,80 @@ export async function VenueProfile({
                     venueCmsId={venue._id}
                     venueName={venue.name}
                     venueSlug={venue.slug}
-                    variant="secondary"
+                    variant="primary"
                   />
                 </div>
               </div>
-              <VenueHeroPhoto venue={venue} place={place} />
             </div>
           </header>
 
-          <Tabs items={sectionTabs.map((tab) => [tab.label, tab.id])} />
+          {stats.length > 1 ? (
+            <div className={`${wrap} relative z-10 -mt-16 sm:-mt-20`}>
+              <div className="relative">
+                <div
+                  className="absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-3xl bg-[#0b0f0c]"
+                  aria-hidden
+                />
+                <div
+                  className="relative grid overflow-hidden rounded-3xl bg-[var(--color-brand)] text-[#0b0f0c]"
+                  style={{
+                    gridTemplateColumns: `repeat(${stats.length}, minmax(0,1fr))`,
+                  }}
+                >
+                  <IconPattern
+                    color="#0b0f0c"
+                    opacity={0.08}
+                    size={22}
+                    gap={52}
+                  />
+                  {stats.map(([value, label]) => (
+                    <div
+                      key={label}
+                      className="relative flex flex-col items-center gap-1 border-r border-[#0b0f0c]/15 px-2 py-5 text-center last:border-r-0 sm:py-7"
+                    >
+                      <span
+                        className={`${kitType} text-3xl tabular-nums sm:text-6xl`}
+                      >
+                        {value}
+                      </span>
+                      <span className="text-[10px] font-black tracking-widest uppercase opacity-70 sm:text-[11px]">
+                        {label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+          {specials.length > 0 ? (
+            <div className={`${wrap} mt-10 space-y-3`}>
+              {specials.map((special) => {
+                const message = reserveMessageForSpecial(special);
+                const href =
+                  reserveHrefForSpecial(special, message) ??
+                  reserveHrefForVenue(venue, message);
+                return (
+                  <SpecialOffer
+                    key={special.id}
+                    title={special.title}
+                    offer={special.offer}
+                    imageUrl={special.imageUrl}
+                    imageAlt={special.imageAlt}
+                    href={href}
+                    pageType="venue"
+                    slug={venue.slug}
+                    surface="light"
+                    venueName={venue.name}
+                  />
+                );
+              })}
+            </div>
+          ) : null}
+
+          <div className="mt-8">
+            <Tabs items={sectionTabs.map((tab) => [tab.label, tab.id])} />
+          </div>
 
           <div className={`${wrap} pb-8 sm:pb-12`}>
             <div className="mt-10 grid w-full min-w-0 grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-x-12">
