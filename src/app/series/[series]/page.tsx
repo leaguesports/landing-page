@@ -7,7 +7,7 @@ import {
   GhostButton,
   GuideCards,
   Pill,
-  ResultRow,
+  ResultGrid,
   SectionHead,
   StandingsTable,
   Tabs,
@@ -240,15 +240,10 @@ export default async function SeriesPage({ params }: Params) {
           {data.results.length ? (
             <section id="results" className="scroll-mt-24 pt-14">
               <SectionHead title="Results" />
-              <ul
-                className={`mt-6 grid gap-2.5 ${data.standings.length ? "" : "lg:grid-cols-2"}`}
-              >
-                {data.results.map((r) => (
-                  <li key={r.key}>
-                    <ResultRow r={r} />
-                  </li>
-                ))}
-              </ul>
+              <ResultGrid
+                results={data.results}
+                wide={!data.standings.length}
+              />
             </section>
           ) : null}
         </div>

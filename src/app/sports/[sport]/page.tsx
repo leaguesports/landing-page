@@ -7,7 +7,7 @@ import {
   GhostButton,
   GuideCards,
   Pill,
-  ResultRow,
+  ResultGrid,
   Scoreboard,
   SectionHead,
   Tabs,
@@ -281,13 +281,7 @@ export default async function SportPage({ params }: Params) {
       {data.results.length ? (
         <section id="results" className={`${wrap} scroll-mt-24 pt-16`}>
           <SectionHead title="Results" />
-          <ul className="mt-6 grid gap-2.5 lg:grid-cols-2">
-            {data.results.map((r) => (
-              <li key={r.key}>
-                <ResultRow r={r} />
-              </li>
-            ))}
-          </ul>
+          <ResultGrid results={data.results} />
         </section>
       ) : null}
 

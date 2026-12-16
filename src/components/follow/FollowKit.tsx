@@ -5,6 +5,7 @@
 import { IconPattern } from "@/components/decor/SportPatterns";
 import { FollowSignup } from "@/components/follow/FollowSignup";
 import type { FollowKind } from "@/lib/follow/follow-intent";
+import { watchFixtureInk } from "@/lib/intent/watch-fixture-card";
 import {
   hasScore,
   type ResultRowModel,
@@ -242,83 +243,122 @@ export function TicketRail({
   );
 }
 
-/** Scoreboard row for a past game. Shows FT when no score is stored. */
-export function ResultRow({ r }: { r: ResultRowModel }) {
-  const scored = hasScore(r);
-  const homeWon = scored && (r.homeScore as number) > (r.awayScore as number);
-  const awayWon = scored && (r.awayScore as number) > (r.homeScore as number);
-  const name = (side: { name: string; short: string }) => (
-    <>
-      <span className="sm:hidden">{side.short}</span>
-      <span className="hidden sm:inline">{side.name}</span>
-    </>
-  );
-  if (!r.away) {
-    // One-sided events (a Grand Prix): the title is the whole row.
-    return (
-      <Link
-        href={r.href}
-        className="flex items-center gap-3 rounded-2xl px-4 py-3"
-        style={{ background: k.alt, color: k.altInk }}
+function Badge({
+  side,
+  state,
+}: {
+  side: { name: string; short: string; colour: string };
+  state: "won" | "lost" | "even";
+}) {
+  return (
+    <span className="flex min-w-0 flex-col items-center gap-2">
+      <span
+        className={`${kitType} flex h-14 w-14 items-center justify-center rounded-full text-lg sm:h-16 sm:w-16 sm:text-xl`}
+        style={{
+          background: side.colour,
+          color: watchFixtureInk(side.colour),
+          boxShadow:
+            state === "won"
+              ? `0 0 0 4px ${k.main}`
+              : "0 0 0 2px rgba(255,255,255,0.2)",
+          opacity: state === "lost" ? 0.55 : 1,
+        }}
       >
-        <span className="w-14 shrink-0 text-[11px] font-black tracking-widest uppercase opacity-60">
-          {r.day}
-          <br />
-          {r.date}
-        </span>
-        <span className="min-w-0 flex-1 truncate font-black">{r.title}</span>
-        <span className="shrink-0 text-xs font-black uppercase italic opacity-60">
-          Done
-        </span>
-      </Link>
-    );
-  }
+        {side.short}
+      </span>
+      <span
+        className={`max-w-full truncate text-sm font-black ${state === "lost" ? "opacity-55" : ""}`}
+      >
+        {side.name}
+      </span>
+    </span>
+  );
+}
+
+/** Full-time scoreboard card. Shows FT when no score is stored. */
+export function ResultCard({ r }: { r: ResultRowModel }) {
+  const scored = hasScore(r);
+  const home = r.homeScore as number;
+  const away = r.awayScore as number;
+  const state = (mine: number, theirs: number) =>
+    !scored || mine === theirs ? "even" : mine > theirs ? "won" : "lost";
   return (
     <Link
       href={r.href}
-      className="flex items-center gap-3 rounded-2xl px-4 py-3"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl p-5 transition-transform hover:-translate-y-1"
       style={{ background: k.alt, color: k.altInk }}
     >
-      <span className="w-14 shrink-0 text-[11px] font-black tracking-widest uppercase opacity-60">
-        {r.day}
-        <br />
-        {r.date}
-      </span>
-      <span className="flex min-w-0 flex-1 items-center justify-end gap-2 text-right font-black">
-        <span className={`truncate ${awayWon ? "opacity-60" : ""}`}>
-          {name(r.home)}
+      <IconPattern color={k.main} opacity={0.07} size={20} gap={48} />
+      <span className="relative flex items-center justify-between gap-3">
+        <span className="truncate text-[11px] font-black tracking-widest uppercase opacity-60">
+          {r.competition ?? "Result"}
         </span>
-        <Dot c={r.home.colour} />
+        <span
+          className="shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-black uppercase italic"
+          style={{ background: k.main, color: k.ink }}
+        >
+          Full time
+        </span>
       </span>
-      <span
-        className={`${kitType} shrink-0 rounded-lg px-3 py-1 text-2xl tabular-nums`}
-        style={{ background: "#ffffff14" }}
-      >
-        {scored ? (
-          <>
-            <span style={{ color: homeWon ? k.main : undefined }}>
-              {r.homeScore}
-            </span>
-            <span className="px-1 opacity-40">–</span>
-            <span style={{ color: awayWon ? k.main : undefined }}>
-              {r.awayScore}
-            </span>
-          </>
-        ) : (
-          <span className="text-base opacity-70">FT</span>
-        )}
-      </span>
-      <span className="flex min-w-0 flex-1 items-center gap-2 font-black">
-        {r.away ? (
-          <>
-            <Dot c={r.away.colour} />
-            <span className={`truncate ${homeWon ? "opacity-60" : ""}`}>
-              {name(r.away)}
-            </span>
-          </>
-        ) : null}
+      {r.away ? (
+        <span className="relative mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
+          <Badge side={r.home} state={state(home, away)} />
+          <span className="flex flex-col items-center">
+            {scored ? (
+              <span className={`${kitType} text-5xl leading-none tabular-nums`}>
+                <span style={{ color: home > away ? k.main : undefined }}>
+                  {home}
+                </span>
+                <span className="px-1 opacity-30">–</span>
+                <span style={{ color: away > home ? k.main : undefined }}>
+                  {away}
+                </span>
+              </span>
+            ) : (
+              <span className={`${kitType} text-4xl leading-none opacity-80`}>
+                FT
+              </span>
+            )}
+          </span>
+          <Badge side={r.away} state={state(away, home)} />
+        </span>
+      ) : (
+        <span
+          className={`${kitType} relative mt-5 block text-3xl leading-[0.9]`}
+        >
+          {r.title}
+        </span>
+      )}
+      <span className="relative mt-5 flex items-center justify-between border-t border-dashed border-white/20 pt-3 text-xs font-bold">
+        <span className="uppercase opacity-60">
+          {r.day} {r.date}
+        </span>
+        <span className="font-black uppercase italic" style={{ color: k.main }}>
+          Match page →
+        </span>
       </span>
     </Link>
+  );
+}
+
+/** Results as scoreboard cards; a swipe row on mobile. */
+export function ResultGrid({
+  results,
+  wide = true,
+}: {
+  results: ResultRowModel[];
+  wide?: boolean;
+}) {
+  return (
+    <ul
+      className={`-mx-4 mt-6 flex gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 ${wide ? "lg:grid-cols-3" : ""}`}
+    >
+      {results.map((r) => (
+        <li key={r.key} className="w-[19rem] shrink-0 sm:w-auto">
+          <ResultCard r={r} />
+        </li>
+      ))}
+    </ul>
   );
 }
 
