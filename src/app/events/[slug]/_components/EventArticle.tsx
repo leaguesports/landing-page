@@ -1,10 +1,17 @@
 import { ConversionKit } from "@/components/conversion/ConversionKit";
+import { Confetti, IconPattern } from "@/components/decor/SportPatterns";
+import {
+  SectionHead,
+  TicketRail,
+  kitType,
+} from "@/components/follow/FollowKit";
 import {
   isFollowSport,
   isSeriesSlug,
   seriesPagePath,
   seriesShortName,
   sportPagePath,
+  toTicket,
 } from "@/lib/follow/follow-pages";
 import { CoverageNotify } from "@/components/conversion/CoverageNotify";
 import { DeepLinkLand } from "@/components/conversion/DeepLinkLand";
@@ -20,7 +27,6 @@ import { RESERVE_BUTTON_DARK } from "@/components/specials/reserve-styles";
 import { SpecialOffer } from "@/components/specials/SpecialOffer";
 import { FeaturedVenueCard } from "@/components/venues/FeaturedVenueCard";
 import {
-  formatWatchFixtureDateStamp,
   watchFixtureFill,
   watchFixtureInk,
   watchFixtureSides,
@@ -80,12 +86,14 @@ function TeamBlock({
     <span className="flex min-w-0 flex-col items-center gap-3 text-center">
       <span
         aria-hidden
-        className="flex size-16 items-center justify-center rounded-full font-display text-lg font-extrabold ring-4 ring-white/10 sm:size-24 sm:text-2xl"
+        className={`${kitType} flex size-16 items-center justify-center rounded-full text-xl ring-4 ring-white/15 sm:size-28 sm:text-3xl`}
         style={{ backgroundColor: fill, color: watchFixtureInk(fill) }}
       >
         {side.shortCode}
       </span>
-      <span className="text-base leading-tight font-bold text-white sm:text-2xl">
+      <span
+        className={`${kitType} text-lg leading-[0.95] text-white sm:text-3xl`}
+      >
         {side.name}
       </span>
     </span>
@@ -107,82 +115,6 @@ function heroBackground(
     "radial-gradient(50% 60% at 50% 0%, rgba(61,255,138,0.10) 0%, transparent 70%)",
   ].filter(Boolean);
   return layers.join(", ");
-}
-
-/** Faint halfway line and centre circle, like a pitch seen from the stand. */
-function PitchLines() {
-  return (
-    <svg
-      aria-hidden
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]"
-      preserveAspectRatio="xMidYMid slice"
-      viewBox="0 0 1200 600"
-    >
-      <g fill="none" stroke="#fff" strokeWidth="2">
-        <path d="M600 0v600" />
-        <circle cx="600" cy="300" r="110" />
-        <rect x="-2" y="150" width="170" height="300" />
-        <rect x="1032" y="150" width="170" height="300" />
-      </g>
-    </svg>
-  );
-}
-
-function UpNextCard({ fixture }: { fixture: UpcomingFixture }) {
-  const sides = watchFixtureSides({
-    title: fixture.title,
-    teams: fixture.teams,
-  });
-  const stamp = fixture.startsAt
-    ? formatWatchFixtureDateStamp(fixture.startsAt)
-    : null;
-  const count = fixture.venues.length;
-  return (
-    <li className="flex min-w-0">
-      <Link
-        href={fixtureWatchHref(fixture)}
-        className="flex w-full flex-col gap-4 rounded-2xl border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-950"
-      >
-        <span className="flex items-center justify-between gap-2 text-xs text-zinc-500">
-          <span className="truncate font-semibold tracking-[0.06em] uppercase">
-            {fixture.competition ?? "Fixture"}
-          </span>
-          {stamp ? (
-            <span className="shrink-0 tabular-nums">{stamp}</span>
-          ) : null}
-        </span>
-        {sides.home && sides.away ? (
-          <span className="flex flex-col gap-2">
-            {[sides.home, sides.away].map((side, index) => (
-              <span key={side.name} className="flex items-center gap-3">
-                <span
-                  aria-hidden
-                  className="size-5 shrink-0 rounded-full border border-black/10"
-                  style={{
-                    backgroundColor: watchFixtureFill(
-                      side.primaryColour,
-                      index === 0 ? "home" : "away",
-                    ),
-                  }}
-                />
-                <span className="truncate font-semibold text-zinc-950">
-                  {side.name}
-                </span>
-              </span>
-            ))}
-          </span>
-        ) : (
-          <span className="font-semibold text-zinc-950">{fixture.title}</span>
-        )}
-        <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-emerald-800">
-          {count > 0
-            ? `${count} venue${count === 1 ? "" : "s"} showing it`
-            : "Where to watch"}
-          <ChevronRight className="h-4 w-4" aria-hidden />
-        </span>
-      </Link>
-    </li>
-  );
 }
 
 export function EventArticle({
@@ -328,8 +260,20 @@ export function EventArticle({
               className="-z-10 object-cover opacity-30"
             />
           ) : null}
-          <PitchLines />
-          <div className="relative mx-auto max-w-5xl px-4 pt-6 pb-10 sm:px-6 sm:pt-8 sm:pb-14 lg:px-8">
+          <IconPattern
+            color="#ffffff"
+            opacity={0.05}
+            size={24}
+            gap={58}
+            className="-z-0"
+          />
+          <Confetti
+            colors={["#3dff8a", "#ff4d2e", "#ffffff"]}
+            count={9}
+            seed={6}
+            className="opacity-40"
+          />
+          <div className="relative mx-auto max-w-5xl px-4 pt-6 pb-12 sm:px-6 sm:pt-8 sm:pb-16 lg:px-8">
             <nav aria-label="Breadcrumb" className="text-sm text-zinc-400">
               <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 {crumbs.map((crumb, index) => {
@@ -353,14 +297,14 @@ export function EventArticle({
             </nav>
 
             <div className="mt-8 flex flex-col items-center text-center">
-              <p className="text-xs font-semibold tracking-[0.1em] text-[var(--color-brand)] uppercase">
+              <p className="inline-flex items-center gap-2 rounded-full bg-[var(--color-brand)] px-3.5 py-1 text-xs font-black text-[#0b0f0c] uppercase italic">
                 {profile.eyebrow}
               </p>
               <h1
                 className={
                   sides.home && sides.away
                     ? "sr-only"
-                    : "mt-3 font-display text-4xl leading-tight text-white sm:text-6xl"
+                    : `${kitType} mt-4 text-5xl leading-[0.85] text-white sm:text-7xl`
                 }
               >
                 {profile.shortName}
@@ -371,11 +315,13 @@ export function EventArticle({
               <div className="mt-8 grid grid-cols-[1fr_auto_1fr] items-start gap-3 sm:gap-8">
                 <TeamBlock side={sides.home} role="home" />
                 <div className="flex flex-col items-center gap-2 pt-3 text-center sm:pt-6">
-                  <span className="font-display text-4xl font-extrabold tabular-nums sm:text-6xl">
+                  <span
+                    className={`${kitType} text-[2.6rem] text-[var(--color-brand)] tabular-nums sm:text-8xl`}
+                  >
                     {kickoffTime ?? "TBC"}
                   </span>
                   {kickoffDay ? (
-                    <span className="text-sm text-zinc-300 sm:text-base">
+                    <span className="text-xs font-black tracking-widest text-zinc-300 uppercase sm:text-sm">
                       {kickoffDay}
                     </span>
                   ) : null}
@@ -443,7 +389,7 @@ export function EventArticle({
                   href={calendarHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/25 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border-2 border-white/30 px-5 py-2.5 text-sm font-black text-white uppercase italic transition-colors hover:border-white"
                 >
                   <CalendarPlus className="h-4 w-4" aria-hidden />
                   Add to calendar
@@ -464,12 +410,14 @@ export function EventArticle({
             <div className="flex flex-wrap items-end justify-between gap-3">
               <h2
                 id="watch-title"
-                className="font-display kit text-4xl text-zinc-950 sm:text-5xl"
+                className={`${kitType} text-4xl leading-[0.85] text-zinc-950 sm:text-6xl`}
               >
-                Where to watch
+                Where to
+                <br />
+                watch
               </h2>
               {fixture.venues.length > 0 ? (
-                <span className="rounded-full bg-[var(--color-brand)] px-3 py-1 text-sm font-semibold text-[#0b0f0c]">
+                <span className="rounded-full bg-[var(--color-brand)] px-3 py-1 text-sm font-black text-[#0b0f0c] uppercase italic">
                   {fixture.venues.length} venue
                   {fixture.venues.length === 1 ? "" : "s"} showing it
                 </span>
@@ -559,17 +507,26 @@ export function EventArticle({
               </>
             ) : (
               <div className="mt-5 grid gap-4 md:grid-cols-[3fr_2fr]">
-                <div className="rounded-3xl border border-zinc-200 bg-zinc-50 p-5 sm:p-7">
-                  <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-[#0c0f0c] text-[var(--color-brand)]">
+                <div className="relative overflow-hidden rounded-3xl bg-[#f3f5f2] p-5 sm:p-7">
+                  <IconPattern
+                    color="#0b0f0c"
+                    opacity={0.05}
+                    size={20}
+                    gap={48}
+                    className="[mask-image:linear-gradient(90deg,transparent_40%,black)]"
+                  />
+                  <span className="relative inline-flex size-11 items-center justify-center rounded-2xl bg-[#0c0f0c] text-[var(--color-brand)]">
                     <BellRing className="h-5 w-5" aria-hidden />
                   </span>
-                  <h3 className="mt-4 font-display text-2xl text-zinc-950">
+                  <h3
+                    className={`${kitType} relative mt-4 text-3xl leading-[0.9] text-zinc-950`}
+                  >
                     Be first to know where it&apos;s on
                   </h3>
-                  <p className="mt-2 text-base leading-relaxed text-zinc-700">
+                  <p className="relative mt-2 text-base leading-relaxed text-zinc-700">
                     No venue has listed this screening yet. {voice.watchEmpty}
                   </p>
-                  <div className="mt-4">
+                  <div className="relative mt-4">
                     <CoverageNotify
                       sport={fixture.sportSlug}
                       sportName={sport}
@@ -583,13 +540,21 @@ export function EventArticle({
                 </div>
                 <Link
                   href="/claim"
-                  className="group flex flex-col justify-between gap-6 rounded-3xl bg-[#0c0f0c] p-5 text-white sm:p-7"
+                  className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-[#0c0f0c] p-5 text-white sm:p-7"
                 >
-                  <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-white/10 text-[var(--color-brand)]">
+                  <span className="absolute inset-y-0 -right-16 w-2/5 -skew-x-12 overflow-hidden bg-[var(--color-brand)]">
+                    <IconPattern
+                      color="#0b0f0c"
+                      opacity={0.14}
+                      size={22}
+                      gap={50}
+                    />
+                  </span>
+                  <span className="relative inline-flex size-11 items-center justify-center rounded-2xl bg-white/10 text-[var(--color-brand)]">
                     <Store className="h-5 w-5" aria-hidden />
                   </span>
-                  <span>
-                    <span className="block font-display text-2xl">
+                  <span className="relative max-w-[70%]">
+                    <span className={`${kitType} block text-3xl leading-[0.9]`}>
                       Showing this match?
                     </span>
                     <span className="mt-2 block text-base leading-relaxed text-zinc-300">
@@ -597,7 +562,7 @@ export function EventArticle({
                       {profile.shortName} will find you.
                     </span>
                   </span>
-                  <span className="inline-flex items-center gap-1 font-semibold text-[var(--color-brand)] group-hover:underline">
+                  <span className="relative inline-flex w-fit items-center gap-1 rounded-full bg-[var(--color-brand)] px-5 py-2.5 font-black text-[#0b0f0c] uppercase italic">
                     List your venue
                     <ChevronRight className="h-4 w-4" aria-hidden />
                   </span>
@@ -619,28 +584,33 @@ export function EventArticle({
           {upNext.length > 0 ? (
             <section
               id="up-next"
-              className="scroll-mt-40 border-t border-zinc-200 pt-8"
+              className="scroll-mt-40 pt-4"
               aria-labelledby="up-next-title"
             >
-              <div className="flex items-end justify-between gap-3">
-                <h2
-                  id="up-next-title"
-                  className="font-display text-3xl text-zinc-950"
-                >
-                  Up next
-                </h2>
-                <Link
-                  href={listHref}
-                  className="text-sm font-medium text-emerald-800 hover:underline"
-                >
-                  All fixtures
-                </Link>
-              </div>
-              <ul className="mt-4 grid gap-4 sm:grid-cols-3">
-                {upNext.map((item) => (
-                  <UpNextCard key={item.slug} fixture={item} />
-                ))}
-              </ul>
+              <SectionHead
+                title={
+                  <span id="up-next-title">
+                    Up
+                    <br />
+                    next
+                  </span>
+                }
+                link={["All fixtures", listHref]}
+              />
+              <TicketRail
+                tickets={upNext.map((item) =>
+                  toTicket({
+                    key: item.slug,
+                    href: fixtureWatchHref(item),
+                    title: item.title,
+                    startsAt: item.startsAt,
+                    teams: item.teams,
+                    competition: item.competition,
+                    venues: item.venues,
+                    where: item.hostVenue?.name ?? null,
+                  }),
+                )}
+              />
             </section>
           ) : null}
 
