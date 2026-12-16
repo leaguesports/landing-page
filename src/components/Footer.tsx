@@ -4,7 +4,7 @@ import { HEADER_SITELINKS, SITEMAP_PAGE_LINK } from "@/lib/seo/sitelinks";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/6 bg-[#0a0c0a]">
+    <footer data-track-area="footer" className="border-t border-white/6 bg-[#0a0c0a]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="py-14 sm:py-16">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-4">

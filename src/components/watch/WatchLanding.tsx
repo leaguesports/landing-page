@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { TrackedCtaLink } from "@/components/conversion/TrackedCtaLink";
 import { Confetti, Dots, IconPattern } from "@/components/decor/SportPatterns";
 import {
   GuideCards,
@@ -175,8 +176,12 @@ export async function WatchLanding() {
               <ul className="mt-3 flex flex-wrap gap-2">
                 {NAV_CITIES.map((c, i) => (
                   <li key={c.slug}>
-                    <Link
+                    <TrackedCtaLink
                       href={c.watchHref}
+                      ctaId="pick_city"
+                      pageType="other"
+                      slot="hero"
+                      city={c.slug}
                       className="inline-flex min-h-11 -skew-x-12 items-center rounded-md px-4 transition-transform hover:-translate-y-0.5"
                       style={{
                         background: i === 0 ? k.main : k.alt,
@@ -186,7 +191,7 @@ export async function WatchLanding() {
                       <span className="inline-block skew-x-12 font-black uppercase italic">
                         {c.name}
                       </span>
-                    </Link>
+                    </TrackedCtaLink>
                   </li>
                 ))}
               </ul>
@@ -248,8 +253,13 @@ export async function WatchLanding() {
                       <span />
                     )}
                   </div>
-                  <Link
+                  <TrackedCtaLink
                     href={leadTicket.href}
+                    ctaId="big_match"
+                    pageType="other"
+                    slot="hero"
+                    sport={lead?.sportSlug}
+                    slug={lead?.slug}
                     className="mt-6 flex min-h-12 items-center justify-between rounded-full px-5 transition-transform hover:-translate-y-0.5"
                     style={{ background: k.main, color: k.ink }}
                   >
@@ -259,7 +269,7 @@ export async function WatchLanding() {
                         : "Find a bar"}
                     </span>
                     <span className="font-black">→</span>
-                  </Link>
+                  </TrackedCtaLink>
                   {later.length ? (
                     <ul className="mt-5 divide-y divide-dashed divide-white/20 border-t border-dashed border-white/20">
                       {later.map((t) => (

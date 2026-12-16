@@ -15,6 +15,7 @@ describe("conversion event catalog", () => {
   it("lists the required GA4 events", () => {
     assert.deepEqual([...CONVERSION_EVENTS], [
       "cta_click",
+      "link_click",
       "game_start",
       "game_lock",
       "share_click",
@@ -46,6 +47,7 @@ describe("conversion event catalog", () => {
     assert.equal(isConversionEvent("cta_click"), true);
     assert.equal(isConversionEvent("search_submit"), true);
     assert.equal(isConversionEvent("search_result_click"), true);
+    assert.equal(isConversionEvent("link_click"), true);
     assert.equal(isConversionEvent("page_view"), false);
     assert.equal(isPageType("play_city_sport"), true);
     assert.equal(isPageType("lobby"), true);
@@ -98,6 +100,25 @@ describe("sanitizeTrackParams", () => {
     assert.equal(
       sanitizeTrackParams({ sport: "padel" }).sport,
       "padel",
+    );
+  });
+
+  it("keeps link_click path and area enums", () => {
+    const safe = sanitizeTrackParams({
+      link_kind: "internal",
+      link_area: "header",
+      from_path: "/",
+      to_path: "/watch/rugby/cape-town",
+      external_host: "Wa.Me",
+    });
+    assert.equal(safe.link_kind, "internal");
+    assert.equal(safe.link_area, "header");
+    assert.equal(safe.from_path, "/");
+    assert.equal(safe.to_path, "/watch/rugby/cape-town");
+    assert.equal(safe.external_host, "wa.me");
+    assert.equal(
+      sanitizeTrackParams({ link_kind: "javascript" }).link_kind,
+      undefined,
     );
   });
 });

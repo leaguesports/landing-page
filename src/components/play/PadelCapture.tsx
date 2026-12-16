@@ -2,6 +2,7 @@
 
 import { trackActivation } from "@/lib/analytics/activation";
 import { track } from "@/lib/analytics/track";
+import { PostActionShare } from "@/components/conversion/PostActionShare";
 import {
   PADEL_CAPTURE_COPY,
   canAddPadelSet,
@@ -91,6 +92,10 @@ export function PadelCapture({
   }
 
   if (savedLine) {
+    const sharePath =
+      typeof window !== "undefined"
+        ? `${window.location.origin}/play?mode=padel`
+        : "/play?mode=padel";
     return (
       <section className="padel-capture is-saved" aria-label="Match saved">
         <p className="hello">PADEL</p>
@@ -99,6 +104,16 @@ export function PadelCapture({
           {savedLine}
         </p>
         <p className="saved-hint">Locked to your recent matches.</p>
+        <div className="mt-4">
+          <PostActionShare
+            url={sharePath}
+            text={`Locked a padel match ${savedLine} on LeagueSports — {url}`}
+            pageType="scorecard"
+            sport="padel"
+            heading="Share the result"
+            compact
+          />
+        </div>
         <button type="button" className="cta" onClick={onSaved}>
           <span className="cta-copy">
             <b>{PADEL_CAPTURE_COPY.done}</b>
