@@ -1,75 +1,23 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  createFlowHref,
   ctaAnalyticsParams,
   distinctMatrixCtas,
-  isScorecardSport,
   selectCtaMatrix,
-  startMatchLabel,
   stickyActions,
 } from "./cta-matrix.ts";
 
-describe("scorecard sports", () => {
-  it("treats padel, golf, and darts as live scorecards", () => {
-    assert.equal(isScorecardSport("padel"), true);
-    assert.equal(isScorecardSport("golf"), true);
-    assert.equal(isScorecardSport("darts"), true);
-    assert.equal(isScorecardSport("rugby"), false);
-    assert.equal(isScorecardSport("soccer"), false);
-  });
-
-  it("uses verb copy for start labels", () => {
-    assert.equal(startMatchLabel("padel"), "Start a match");
-    assert.equal(startMatchLabel("golf"), "Start a round");
-    assert.equal(startMatchLabel("darts"), "Start a game");
-  });
-});
-
-describe("createFlowHref", () => {
-  it("deep-links start flows with venue, sport, and city prefills", () => {
-    assert.equal(
-      createFlowHref("start", {
-        sport: "padel",
-        venue: "the-grid",
-        city: "cape-town",
-      }),
-      "/play/padel?venue=the-grid&sport=padel&city=cape-town",
-    );
-    assert.equal(
-      createFlowHref("start", { sport: "golf", city: "johannesburg" }),
-      "/play/golf?sport=golf&city=johannesburg",
-    );
-    assert.equal(
-      createFlowHref("organise", { sport: "padel", venue: "the-grid" }),
-      "/play/padel?venue=the-grid&sport=padel",
-    );
-    assert.equal(
-      createFlowHref("organise", {
-        sport: "golf",
-        venue: "glendower",
-        city: "johannesburg",
-      }),
-      "/play/golf?venue=glendower&sport=golf&city=johannesburg",
-    );
-  });
-});
-
 describe("selectCtaMatrix", () => {
-  it("uses Start + Find venues on play city/sport when the sport has a scorecard", () => {
+  it("uses Find venues + Browse on play city/sport pages, with no scorecard Start", () => {
     const matrix = selectCtaMatrix({
       pageType: "play_city_sport",
       sport: "padel",
       city: "cape-town",
       venueCount: 4,
     });
-    assert.equal(matrix.primary.id, "start_match");
-    assert.equal(matrix.primary.label, "Start a match");
-    assert.match(matrix.primary.href, /\/play\/padel/);
-    assert.match(matrix.primary.href, /sport=padel/);
-    assert.match(matrix.primary.href, /city=cape-town/);
-    assert.equal(matrix.secondary.id, "find_venues");
-    assert.equal(matrix.secondary.label, "Find venues");
+    assert.equal(matrix.primary.id, "find_venues");
+    assert.equal(matrix.primary.href, "#venues");
+    assert.equal(matrix.secondary.id, "browse_sport");
     assert.equal(matrix.fallback, "notify_roadmap");
   });
 
@@ -108,7 +56,7 @@ describe("selectCtaMatrix", () => {
       sport: "padel",
       city: "cape-town",
     });
-    assert.equal(play.primary.id, "start_match");
+    assert.equal(play.primary.id, "find_venues");
     const watch = selectCtaMatrix({
       pageType: "guide",
       guideIntent: "watch",
@@ -142,18 +90,27 @@ describe("selectCtaMatrix", () => {
     assert.notEqual(empty.primary.href, "#live-feed");
   });
 
-  it("starts a match with venue prefill or finds fixtures on venue pages", () => {
-    const start = selectCtaMatrix({
+  it("sends play venues to WhatsApp or directions, others to fixtures", () => {
+    const padel = selectCtaMatrix({
       pageType: "venue",
       sport: "padel",
       venueSlug: "the-grid",
+      hasWhatsApp: true,
+      whatsAppHref: "https://wa.me/27",
       hasDirections: true,
       directionsHref: "https://maps.example/the-grid",
     });
-    assert.equal(start.primary.label, "Start a match");
-    assert.match(start.primary.href, /venue=the-grid/);
-    assert.equal(start.secondary.label, "Get directions");
-    assert.equal(start.fallback, "claim");
+    assert.equal(padel.primary.label, "Inquire on WhatsApp");
+    assert.equal(padel.secondary.label, "Get directions");
+    assert.equal(padel.fallback, "claim");
+
+    const golf = selectCtaMatrix({
+      pageType: "venue",
+      sport: "golf",
+      hasDirections: true,
+      directionsHref: "https://maps.example/glendower",
+    });
+    assert.equal(golf.primary.label, "Get directions");
 
     const fixtures = selectCtaMatrix({
       pageType: "venue",

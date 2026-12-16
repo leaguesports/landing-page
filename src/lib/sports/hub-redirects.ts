@@ -72,8 +72,7 @@ export const REMOVED_SPORT_REDIRECTS = [
  * Features hidden while the site focuses on finding venues to watch and play
  * (feature review, Dec 2026). Their code is still in the repo. Roadmap
  * preferences and unsubscribe links keep working for people already on that
- * list. /onboarding is left alone: the signed-in home page still sends new
- * users there, so redirecting it would loop.
+ * list. The signed-in home is gone, so nothing sends people to /onboarding.
  */
 export const HIDDEN_FEATURE_REDIRECTS = [
   { source: "/athletes", destination: "/play" },
@@ -81,6 +80,7 @@ export const HIDDEN_FEATURE_REDIRECTS = [
   { source: "/communities", destination: "/play" },
   { source: "/communities/:path*", destination: "/play" },
   { source: "/roadmap", destination: "/" },
+  { source: "/onboarding", destination: "/" },
   { source: "/components", destination: "/" },
   { source: "/events/:slug/replay", destination: "/events/:slug" },
 ] as const;

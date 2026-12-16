@@ -122,9 +122,9 @@ describe("static and CMS row mappers", () => {
     assert.ok(urls.includes(`${ORIGIN}/play`));
     assert.ok(urls.includes(`${ORIGIN}/guides`));
     assert.ok(urls.includes(`${ORIGIN}/events`));
-    assert.ok(urls.includes(`${ORIGIN}/athletes`));
+    assert.equal(urls.includes(`${ORIGIN}/athletes`), false, "hidden, redirects to /play");
     assert.equal(urls.includes(`${ORIGIN}/integrations`), false);
-    assert.ok(urls.includes(`${ORIGIN}/roadmap`));
+    assert.equal(urls.includes(`${ORIGIN}/roadmap`), false, "hidden, redirects to /");
     assert.ok(urls.includes(`${ORIGIN}/site-map`));
     assert.ok(urls.includes(`${ORIGIN}/watch/soccer`));
     assert.equal(urls.some((url) => url.includes("?")), false);
@@ -392,8 +392,8 @@ describe("modular sitemap buckets", () => {
       (row) => row.url,
     );
     assert.ok(staticUrls.includes(ORIGIN));
-    assert.ok(staticUrls.includes(`${ORIGIN}/athletes`));
-    assert.ok(staticUrls.includes(`${ORIGIN}/roadmap`));
+    assert.equal(staticUrls.includes(`${ORIGIN}/athletes`), false);
+    assert.equal(staticUrls.includes(`${ORIGIN}/roadmap`), false);
     assert.ok(staticUrls.includes(`${ORIGIN}/play`));
     assert.ok(staticUrls.includes(`${ORIGIN}/events`));
     assert.ok(staticUrls.includes(`${ORIGIN}/play`));
