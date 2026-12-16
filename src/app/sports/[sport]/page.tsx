@@ -1,175 +1,376 @@
-/** MOCKUP — /sports/rugby. Live Sanity values are copied in; rows marked sample are made up. */
 import { IconPattern } from "@/components/decor/SportPatterns";
 import {
   Crumbs,
+  EmptyFixtures,
   FollowBand,
   FollowButton,
   GhostButton,
   GuideCards,
   Pill,
+  ResultRow,
   Scoreboard,
   SectionHead,
-  T,
   Tabs,
   TicketRow,
   WatchCities,
   k,
   kitType,
   wrap,
-  type Match,
 } from "@/components/follow/FollowKit";
+import { eventsListHref } from "@/lib/events/scope";
+import {
+  breadcrumbJsonLd,
+  FOLLOW_SPORTS,
+  jerseyNumber,
+  seriesPagePath,
+  sportPagePath,
+} from "@/lib/follow/follow-pages";
+import { getSiteBaseUrl } from "@/lib/site-url";
+import { getSportPage } from "@/services/followPages";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 
-export const metadata = { title: "Rugby: fixtures, competitions and where to watch | LeagueSports" };
+export const revalidate = 300;
 
-const FIXTURES: Match[] = [
-  { home: T.stormers, away: T.sharks, competition: "URC · Round 9", day: "Sat", date: "26 Dec", time: "17:00", where: "DHL Stadium, Cape Town", bars: 14, href: "#", sample: true },
-  { home: T.bulls, away: T.lions, competition: "URC · Round 9", day: "Sat", date: "26 Dec", time: "19:30", where: "Loftus Versfeld, Pretoria", bars: 21, href: "#", sample: true },
-  { home: T.lions, away: T.stormers, competition: "URC · Round 10", day: "Sat", date: "2 Jan", time: "17:00", where: "Emirates Airline Park, Johannesburg", href: "#", sample: true },
-  { home: T.ireland, away: T.england, competition: "Six Nations", day: "Sun", date: "7 Feb", time: "17:00", where: "Aviva Stadium, Dublin", href: "/events/ireland-vs-england-six-nations-2027" },
-];
+export function generateStaticParams() {
+  return FOLLOW_SPORTS.map((sport) => ({ sport }));
+}
 
-const COMPS = [
-  { n: "01", name: "United Rugby Championship", short: "URC", href: "/series/united-rugby-championship", meta: "Round 9 of 18 · 4 SA teams" },
-  { n: "02", name: "Springbok Tests", short: "Boks", href: "#", meta: "Next: July 2027" },
-  { n: "03", name: "Six Nations", short: "6N", href: "#", meta: "Starts 6 Feb" },
-  { n: "04", name: "Champions Cup", short: "EPCR", href: "#", meta: "Pool round 3 · Jan" },
-  { n: "05", name: "Currie Cup", short: "CC", href: "#", meta: "Off-season" },
-];
+type Params = { params: Promise<{ sport: string }> };
 
-export default function SportPage() {
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const { sport } = await params;
+  const data = await getSportPage(sport);
+  if (!data) return {};
+  const title = `${data.name} fixtures, competitions and where to watch in SA`;
+  const description = `Follow ${data.name.toLowerCase()} in South Africa: upcoming fixtures with kickoff times in SAST, every competition, and the bars showing each game.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: sportPagePath(data.slug) },
+    openGraph: {
+      title,
+      description,
+      url: sportPagePath(data.slug),
+      type: "website",
+    },
+  };
+}
+
+export default async function SportPage({ params }: Params) {
+  const { sport } = await params;
+  const data = await getSportPage(sport);
+  if (!data) notFound();
+
+  const { name } = data;
+  const lower = name.toLowerCase();
+  const next = data.fixtures[0] ?? null;
+  const areas = data.cities.reduce(
+    (sum, city) => sum + Math.max(city.suburbs.length, 1),
+    0,
+  );
+  const nextSeries = next ? data.fixtureSeries[next.key] : null;
+
+  const tabs: [string, string][] = [["Fixtures", "fixtures"]];
+  if (data.series.length) tabs.push(["Competitions", "competitions"]);
+  if (data.results.length) tabs.push(["Results", "results"]);
+  if (data.cities.length) tabs.push(["Where to watch", "where-to-watch"]);
+  if (data.guides.length) tabs.push(["Guides", "guides"]);
+
+  const jsonLd = breadcrumbJsonLd(getSiteBaseUrl(), [
+    [name, sportPagePath(data.slug)],
+  ]);
+
   return (
     <div style={{ background: k.bg, color: k.ink }} className="overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       {/* HERO */}
       <section className="relative">
-        <IconPattern color={k.ink} opacity={0.045} className="[mask-image:linear-gradient(90deg,black,transparent_60%)]" />
-        <div className={`${wrap} relative grid gap-8 pt-8 pb-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:pt-12 lg:pb-14`}>
+        <IconPattern
+          color={k.ink}
+          opacity={0.045}
+          className="[mask-image:linear-gradient(90deg,black,transparent_60%)]"
+        />
+        <div
+          className={`${wrap} relative grid gap-8 pt-8 pb-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-center lg:pt-12 lg:pb-14`}
+        >
           <div>
-            <Crumbs items={[["Sports", "/sports"], ["Rugby", null]]} />
-            <div className="mt-5"><Pill>Sport</Pill></div>
-            <h1 className={`${kitType} mt-4 text-[4.5rem] leading-[0.82] sm:text-[8rem]`}>Rugby</h1>
+            <Crumbs
+              items={[
+                ["Sports", null],
+                [name, null],
+              ]}
+            />
+            <div className="mt-5">
+              <Pill>Sport</Pill>
+            </div>
+            <h1
+              className={`${kitType} mt-4 leading-[0.82] ${
+                name.length > 7
+                  ? "text-[3rem] sm:text-[5.5rem]"
+                  : "text-[4.5rem] sm:text-[8rem]"
+              }`}
+            >
+              {name}
+            </h1>
             <p className="mt-4 max-w-md text-lg font-semibold opacity-80">
-              Every fixture South Africans care about, the competitions behind them, and the bars showing them.
+              Every {lower} fixture South Africans care about, the competitions
+              behind them, and the bars showing them.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <FollowButton label="Follow rugby" />
-              <GhostButton href="/watch/rugby">Find a bar →</GhostButton>
+              <FollowButton label={`Follow ${lower}`} />
+              <GhostButton href={data.watchHref}>Find a bar →</GhostButton>
             </div>
-            <p className="mt-4 text-xs font-bold opacity-50">1,240 fans follow rugby</p>
           </div>
 
-          {/* Next up */}
-          <div className="relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6" style={{ background: k.alt, color: k.altInk }}>
+          <div
+            className="relative overflow-hidden rounded-[1.75rem] p-5 sm:p-6"
+            style={{ background: k.alt, color: k.altInk }}
+          >
             <IconPattern color={k.main} opacity={0.1} size={22} gap={50} />
-            <div className="relative">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-black tracking-widest uppercase opacity-60">Next up · URC</span>
-                <span className="rounded-full px-2.5 py-1 text-[11px] font-black uppercase" style={{ background: k.main, color: k.ink }}>
-                  Derby weekend
+            {next ? (
+              <div className="relative">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="truncate text-[11px] font-black tracking-widest uppercase opacity-60">
+                    Next up{next.competition ? ` · ${next.competition}` : ""}
+                  </span>
+                  {nextSeries ? (
+                    <Link
+                      href={seriesPagePath(nextSeries)}
+                      className="shrink-0 rounded-full px-2.5 py-1 text-[11px] font-black uppercase"
+                      style={{ background: k.main, color: k.ink }}
+                    >
+                      Follow the series
+                    </Link>
+                  ) : null}
+                </div>
+                <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center">
+                  <Side side={next.home} />
+                  <div className="flex flex-col items-center">
+                    <span className={`${kitType} text-5xl`}>{next.time}</span>
+                    <span className="text-xs font-bold uppercase opacity-60">
+                      {next.day} {next.date}
+                    </span>
+                  </div>
+                  {next.away ? <Side side={next.away} /> : <span />}
+                </div>
+                <div className="mt-5 flex items-center justify-between gap-3 border-t border-dashed border-white/20 pt-4 text-sm">
+                  <span className="font-semibold opacity-70">
+                    {next.bars
+                      ? `${next.bars} ${next.bars === 1 ? "bar" : "bars"} showing it`
+                      : "No bars listed yet"}
+                  </span>
+                  <Link
+                    href={next.href}
+                    className="font-black uppercase italic"
+                    style={{ color: k.main }}
+                  >
+                    {next.bars ? "Where to watch →" : "Match page →"}
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <div className="relative py-6">
+                <span className="text-[11px] font-black tracking-widest uppercase opacity-60">
+                  Next up
                 </span>
+                <p className={`${kitType} mt-2 text-4xl`}>To be announced</p>
+                <p className="mt-2 text-sm font-semibold opacity-70">
+                  Follow {lower} and we&apos;ll tell you when the next games are
+                  listed.
+                </p>
               </div>
-              <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-3 text-center">
-                {[FIXTURES[0].home, null, FIXTURES[0].away].map((s, i) =>
-                  s ? (
-                    <div key={s.name} className="flex flex-col items-center gap-2">
-                      <span className={`${kitType} flex h-16 w-16 items-center justify-center rounded-full text-xl ring-2 ring-white/20`} style={{ background: s.colour }}>
-                        {s.short}
-                      </span>
-                      <span className="font-black">{s.name}</span>
-                    </div>
-                  ) : (
-                    <div key={i} className="flex flex-col items-center">
-                      <span className={`${kitType} text-5xl`}>17:00</span>
-                      <span className="text-xs font-bold uppercase opacity-60">Sat 26 Dec</span>
-                    </div>
-                  ),
-                )}
-              </div>
-              <div className="mt-5 flex items-center justify-between border-t border-dashed border-white/20 pt-4 text-sm">
-                <span className="font-semibold opacity-70">14 bars showing it</span>
-                <Link href="#" className="font-black uppercase italic" style={{ color: k.main }}>Where to watch →</Link>
-              </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
 
-      <Tabs items={["Overview", "Fixtures", "Competitions", "Where to watch", "Guides"]} />
+      <Tabs items={tabs} />
 
-      {/* SCOREBOARD */}
       <section className={`${wrap} pt-10`}>
-        <Scoreboard stats={[["12", "Fixtures in 30 days"], ["5", "Competitions"], ["32", "Areas with bars"]]} />
+        <Scoreboard
+          stats={[
+            [String(data.fixtures.length), "Coming up"],
+            [
+              String(data.series.length),
+              data.series.length === 1 ? "Competition" : "Competitions",
+            ],
+            [String(areas), "Areas with bars"],
+          ]}
+        />
       </section>
 
       {/* FIXTURES */}
-      <section id="fixtures" className={`${wrap} pt-14`}>
-        <SectionHead title={<>Coming<br />up</>} link={["All rugby fixtures", "/events?sport=rugby"]} />
-        <div className="mt-6 flex flex-wrap gap-2">
-          {["All", "URC", "Springboks", "Six Nations", "Champions Cup"].map((c, i) => (
-            <span key={c} className="rounded-full px-3.5 py-1.5 text-xs font-black uppercase"
-              style={i === 0 ? { background: k.main, color: k.ink } : { background: k.panel }}>
-              {c}
-            </span>
-          ))}
-        </div>
-        <ul className="mt-5 grid gap-3 lg:grid-cols-2">
-          {FIXTURES.map((m) => (
-            <li key={m.home.name + m.date}><TicketRow m={m} /></li>
-          ))}
-        </ul>
+      <section id="fixtures" className={`${wrap} scroll-mt-24 pt-14`}>
+        <SectionHead
+          title={
+            <>
+              Coming
+              <br />
+              up
+            </>
+          }
+          link={[`All ${lower} fixtures`, eventsListHref({ sport: data.slug })]}
+        />
+        {data.fixtures.length ? (
+          <ul className="mt-6 grid gap-3 lg:grid-cols-2">
+            {data.fixtures.map((t) => (
+              <li key={t.key}>
+                <TicketRow t={t} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <EmptyFixtures name={lower} />
+        )}
       </section>
 
       {/* COMPETITIONS */}
-      <section id="competitions" className={`${wrap} pt-16`}>
-        <SectionHead title={<>Competitions</>} note="Follow a whole competition, not just one game." />
-        <ul className="-mx-4 mt-8 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-5">
-          {COMPS.map((c, i) => (
-            <li key={c.n} className="w-40 shrink-0 sm:w-auto">
-              <Link href={c.href}
-                className="group relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-2xl p-4 transition-transform hover:-translate-y-1"
-                style={{ background: i === 0 ? k.alt : k.panel, color: i === 0 ? k.altInk : k.ink }}>
-                {i === 0 ? <IconPattern color={k.main} opacity={0.09} size={20} gap={46} /> : null}
-                <span className="relative text-[11px] font-black tracking-widest uppercase opacity-60">{c.short}</span>
-                <span className={`${kitType} relative text-center text-7xl leading-none`} style={{ color: i === 0 ? k.main : undefined }}>{c.n}</span>
-                <span className="relative">
-                  <span className={`${kitType} block text-lg leading-[0.95]`}>{c.name}</span>
-                  <span className="mt-1 block text-[11px] font-bold opacity-60">{c.meta}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {data.series.length ? (
+        <section id="competitions" className={`${wrap} scroll-mt-24 pt-16`}>
+          <SectionHead
+            title="Competitions"
+            note="Follow a whole competition, not just one game."
+          />
+          <ul className="-mx-4 mt-8 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-5">
+            {data.series.map((s, i) => {
+              const lead = i === 0 && s.upcoming > 0;
+              return (
+                <li key={s.slug} className="w-40 shrink-0 sm:w-auto">
+                  <Link
+                    href={seriesPagePath(s.slug)}
+                    className="relative flex aspect-[3/4] flex-col justify-between overflow-hidden rounded-2xl p-4 transition-transform hover:-translate-y-1"
+                    style={{
+                      background: lead ? k.alt : k.panel,
+                      color: lead ? k.altInk : k.ink,
+                    }}
+                  >
+                    {lead ? (
+                      <IconPattern
+                        color={k.main}
+                        opacity={0.09}
+                        size={20}
+                        gap={46}
+                      />
+                    ) : null}
+                    <span className="relative text-[11px] font-black tracking-widest uppercase opacity-60">
+                      {s.shortName ??
+                        (s.upcoming
+                          ? `${s.upcoming} coming up`
+                          : "Competition")}
+                    </span>
+                    <span
+                      className={`${kitType} relative text-center text-7xl leading-none`}
+                      style={{ color: lead ? k.main : undefined }}
+                    >
+                      {jerseyNumber(i)}
+                    </span>
+                    <span
+                      className={`${kitType} relative block text-lg leading-[0.95]`}
+                    >
+                      {s.name}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+
+      {/* RESULTS */}
+      {data.results.length ? (
+        <section id="results" className={`${wrap} scroll-mt-24 pt-16`}>
+          <SectionHead title="Results" />
+          <ul className="mt-6 grid gap-2.5 lg:grid-cols-2">
+            {data.results.map((r) => (
+              <li key={r.key}>
+                <ResultRow r={r} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {/* WHERE TO WATCH */}
-      <section id="where-to-watch" className={`${wrap} pt-16`}>
-        <SectionHead title={<>Where to<br />watch</>} link={["Watch rugby", "/watch/rugby"]} note="Bars and fan zones that show rugby, by city." />
-        <WatchCities sport="rugby" cities={[
-          { name: "Johannesburg", href: "/watch/rugby/johannesburg", areas: 27, suburbs: ["Bryanston", "Craighall Park", "Ferndale", "Edenvale", "Blairgowrie"], live: true },
-          { name: "Cape Town", href: "/watch/rugby/cape-town", areas: 5, suburbs: ["Newlands", "Century City", "Woodstock", "Durbanville"], live: true },
-          { name: "Pretoria", href: "#", areas: 0, suburbs: [], live: false },
-          { name: "Durban", href: "#", areas: 0, suburbs: [], live: false },
-        ]} />
-      </section>
+      {data.cities.length ? (
+        <section id="where-to-watch" className={`${wrap} scroll-mt-24 pt-16`}>
+          <SectionHead
+            title={
+              <>
+                Where to
+                <br />
+                watch
+              </>
+            }
+            link={[`Watch ${lower}`, data.watchHref]}
+            note={`Bars and fan zones that show ${lower}, by city.`}
+          />
+          <WatchCities cities={data.cities} label={lower} />
+        </section>
+      ) : null}
 
       {/* GUIDES */}
-      <section id="guides" className={`${wrap} pt-16`}>
-        <SectionHead title={<>Game<br />plan</>} link={["All guides", "/guides"]} />
-        <GuideCards guides={[
-          { title: "Where to Watch Springboks & Rugby in Johannesburg", href: "/guides/where-to-watch-rugby-johannesburg", img: "https://cdn.sanity.io/images/4m59yeu0/production/fce84282058473edd9c95255b62cb4d9f6c492fe-1408x768.jpg" },
-          { title: "Best Sports Bars in Cape Town (2026) for Rugby, Soccer & Cricket", href: "/guides/best-sports-bars-cape-town", img: "https://cdn.sanity.io/images/4m59yeu0/production/17802c3e952ecdf08e418899869104e9c019023a-1408x768.jpg" },
-          { title: "URC derby weekend: where Joburg is watching", href: "#", img: null },
-        ]} />
-      </section>
+      {data.guides.length ? (
+        <section id="guides" className={`${wrap} scroll-mt-24 pt-16`}>
+          <SectionHead
+            title={
+              <>
+                Game
+                <br />
+                plan
+              </>
+            }
+            link={["All guides", "/guides"]}
+          />
+          <GuideCards guides={data.guides} />
+        </section>
+      ) : null}
 
       {/* FOLLOW */}
       <section className={`${wrap} pt-16 pb-20`}>
         <FollowBand
-          title={<>Never miss<br />a kickoff</>}
-          body="Follow rugby and get the weekend’s fixtures, kickoff times in SAST and the bars showing them, every Thursday."
-          chips={["Weekly fixtures email", "Kickoff changes", "New bars showing rugby"]}
+          kind="sport"
+          slug={data.slug}
+          name={lower}
+          title={
+            <>
+              Never miss
+              <br />
+              {data.slug === "motorsport" ? "lights out" : "a kickoff"}
+            </>
+          }
+          body={`Follow ${lower} and we'll email you the fixtures coming up, kickoff times in SAST and the bars showing them.`}
+          chips={[
+            "Upcoming fixtures",
+            "Kickoff changes",
+            `New bars showing ${lower}`,
+          ]}
         />
       </section>
+    </div>
+  );
+}
+
+function Side({
+  side,
+}: {
+  side: { name: string; short: string; colour: string };
+}) {
+  return (
+    <div className="flex min-w-0 flex-col items-center gap-2">
+      <span
+        className={`${kitType} flex h-16 w-16 items-center justify-center rounded-full text-xl text-white ring-2 ring-white/20`}
+        style={{ background: side.colour }}
+      >
+        {side.short}
+      </span>
+      <span className="max-w-full truncate font-black">{side.name}</span>
     </div>
   );
 }

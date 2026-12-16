@@ -1,4 +1,11 @@
 import { ConversionKit } from "@/components/conversion/ConversionKit";
+import {
+  isFollowSport,
+  isSeriesSlug,
+  seriesPagePath,
+  seriesShortName,
+  sportPagePath,
+} from "@/lib/follow/follow-pages";
 import { CoverageNotify } from "@/components/conversion/CoverageNotify";
 import { DeepLinkLand } from "@/components/conversion/DeepLinkLand";
 import {
@@ -243,9 +250,24 @@ export function EventArticle({
   const headerFacts = profile.facts.filter((fact) =>
     HEADER_FACTS.has(fact.label),
   );
+  const followSport =
+    sport && fixture.sportSlug && isFollowSport(fixture.sportSlug)
+      ? fixture.sportSlug
+      : null;
+  const seriesSlug = isSeriesSlug(fixture.series) ? fixture.series : null;
   const crumbs = [
     { name: "Home", path: "/" },
-    { name: sport ? `${sport} fixtures` : "Events", path: listHref },
+    followSport
+      ? { name: sport as string, path: sportPagePath(followSport) }
+      : { name: sport ? `${sport} fixtures` : "Events", path: listHref },
+    ...(seriesSlug && fixture.competition?.trim()
+      ? [
+          {
+            name: seriesShortName(fixture.competition.trim()),
+            path: seriesPagePath(seriesSlug),
+          },
+        ]
+      : []),
     { name: profile.shortName, path: `/events/${fixture.slug}` },
   ];
   const sides = watchFixtureSides({

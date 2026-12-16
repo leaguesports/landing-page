@@ -17,16 +17,26 @@ export default function Footer() {
               <ul className="flex flex-wrap gap-x-4 gap-y-2">
                 {HEADER_SITELINKS.filter((link) =>
                   link.href.startsWith("/watch/"),
-                ).map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-zinc-300 transition-colors hover:text-white"
-                    >
-                      {link.title}
-                    </Link>
-                  </li>
-                ))}
+                )
+                  // Sport names in the footer go to the follow pages.
+                  .map((link) => ({
+                    ...link,
+                    href: link.href.replace(/^\/watch\//, "/sports/"),
+                  }))
+                  .map((link) => ({
+                    ...link,
+                    href: link.href.replace(/^\/watch\//, "/sports/"),
+                  }))
+                  .map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="text-sm text-zinc-300 transition-colors hover:text-white"
+                      >
+                        {link.title}
+                      </Link>
+                    </li>
+                  ))}
               </ul>
             </div>
 
