@@ -72,6 +72,12 @@ export function ConversionCtaLink({
     }
   }
 
+  const dataProps = {
+    "data-cta-slot": slot,
+    "data-cta-id": cta.id,
+    "data-page-type": matrix.pageType,
+  } as const;
+
   if (isExternal(href)) {
     return (
       <a
@@ -80,6 +86,7 @@ export function ConversionCtaLink({
         rel="noopener noreferrer"
         onClick={onClick}
         className={classes}
+        {...dataProps}
       >
         {cta.label}
       </a>
@@ -87,7 +94,7 @@ export function ConversionCtaLink({
   }
 
   return (
-    <Link href={href} onClick={onClick} className={classes}>
+    <Link href={href} onClick={onClick} className={classes} {...dataProps}>
       {cta.label}
     </Link>
   );

@@ -1,3 +1,4 @@
+import { ConversionKit } from "@/components/conversion/ConversionKit";
 import { DeepLinkLand } from "@/components/conversion/DeepLinkLand";
 import { Confetti, Dots, IconPattern } from "@/components/decor/SportPatterns";
 import { VenuePhotoFallback } from "@/components/decor/VenuePhotoFallback";
@@ -11,7 +12,14 @@ import {
   wrap,
 } from "@/components/follow/FollowKit";
 import { SpecialOffer } from "@/components/specials/SpecialOffer";
-import { isVenueClaimable } from "@/lib/venues/contact-cta";
+import { TrackedCtaLink } from "@/components/conversion/TrackedCtaLink";
+import { selectCtaMatrix } from "@/lib/conversion/cta-matrix";
+import {
+  hasVenueWhatsAppContact,
+  isVenueClaimable,
+  resolveVenueWhatsAppCta,
+} from "@/lib/venues/contact-cta";
+import { venueChipLocationSlug } from "@/lib/venues/chips";
 import { scoreboardHeroImage } from "@/lib/venues/gallery";
 import {
   venueContactLinks,
@@ -20,6 +28,12 @@ import {
   type VenueContactLink,
 } from "@/lib/venues/page-template";
 import { isRemoteVenuePhoto, sanityImageUrl } from "@/lib/venues/photo";
+import {
+  isPlayResultsSportLabel,
+  venueShowsFindFixtures,
+  venueSupportsPlayResults,
+} from "@/lib/venues/play-chrome";
+import { venueSupportsWatch } from "@/lib/venues/watch-chrome";
 import {
   venueDirectoryLinks,
   venueFacilityChips,
@@ -56,8 +70,6 @@ import { VenueFixtureRows } from "./VenueFixtureRows";
 import { VenueFollowButton } from "./VenueFollowButton";
 import { VenueMap } from "./VenueMap";
 
-const FILLED =
-  "inline-flex min-h-12 items-center justify-center rounded-full bg-[#0b0f0c] px-6 text-sm font-black text-white uppercase italic transition-transform hover:-translate-y-0.5";
 const ICON =
   "inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#f3f5f2] text-zinc-900 transition-colors hover:bg-[var(--color-brand)]";
 
@@ -262,6 +274,28 @@ export async function VenueProfile({
   const contacts = venueContactLinks(venue);
   const showWatch = kind === "watch" || kind === "hybrid";
   const showBook = contacts.length > 0;
+  const claimable = isVenueClaimable(venue);
+  const citySlug = venueChipLocationSlug(venue.address) || null;
+  const primarySport =
+    venue.sports.find((sport) =>
+      isPlayResultsSportLabel(sport.slug ?? sport.name),
+    )?.slug ??
+    venue.sports[0]?.slug ??
+    venue.broadcasts[0]?.slug ??
+    null;
+  const whatsApp = resolveVenueWhatsAppCta(venue);
+  const matrix = selectCtaMatrix({
+    pageType: "venue",
+    sport: primarySport,
+    city: citySlug,
+    venueSlug: venue.slug,
+    hasScorecard: venueSupportsPlayResults(venue),
+    supportsFixtures: venueShowsFindFixtures(venue, venueSupportsWatch(venue)),
+    hasDirections: true,
+    directionsHref: mapsUrl,
+    hasWhatsApp: hasVenueWhatsAppContact(venue) && whatsApp.kind === "whatsapp",
+    whatsAppHref: whatsApp.kind === "whatsapp" ? whatsApp.href : null,
+  });
   const sectionTabs = [
     about.length > 0 ? { id: "about", label: "About" } : null,
     showBook ? { id: "book", label: "Book" } : null,
@@ -407,28 +441,38 @@ export async function VenueProfile({
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center gap-2">
-                  <a
-                    href={mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={FILLED}
-                  >
-                    <MapPin className="mr-1.5 h-4 w-4" aria-hidden />
-                    Directions
-                  </a>
+                  <ConversionKit
+                    surface="light"
+                    matrix={matrix}
+                    tone={showWatch && !primarySport ? "watch" : "play"}
+                    sport={primarySport}
+                    city={citySlug}
+                    slug={venue.slug}
+                    sourcePage={`/venues/${venue.slug}`}
+                    pageKey={`venue:${venue.slug}`}
+                    pageType="venue"
+                    showSticky
+                    showFallback={false}
+                    stickyOffsetClassName={claimable ? "bottom-28" : ""}
+                  />
                   {contacts.map((link) => (
-                    <a
+                    <TrackedCtaLink
                       key={link.kind}
                       href={link.href}
+                      ctaId={`contact_${link.kind}`}
+                      pageType="venue"
+                      slot="hero"
+                      slug={venue.slug}
+                      sport={primarySport}
+                      city={citySlug}
                       className={ICON}
                       aria-label={link.label}
-                      title={link.label}
                       {...(link.kind === "phone" || link.kind === "email"
                         ? {}
                         : { target: "_blank", rel: "noopener noreferrer" })}
                     >
                       <ContactIcon kind={link.kind} />
-                    </a>
+                    </TrackedCtaLink>
                   ))}
                   <VenueFollowButton
                     venueCmsId={venue._id}
@@ -626,20 +670,26 @@ export async function VenueProfile({
                       />
                     </div>
                   ) : null}
-                  <a
+                  <TrackedCtaLink
                     href={mapsUrl}
+                    ctaId="directions"
+                    pageType="venue"
+                    slot="inline"
+                    slug={venue.slug}
+                    sport={primarySport}
+                    city={citySlug}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="relative mt-5 flex min-h-12 items-center justify-center rounded-full bg-[var(--color-brand)] px-5 text-sm font-black text-[#0b0f0c] uppercase italic"
                   >
                     Get directions →
-                  </a>
+                  </TrackedCtaLink>
                 </div>
               </aside>
             </div>
           </div>
 
-          {isVenueClaimable(venue) ? (
+          {claimable ? (
             <VenueClaimBar venueName={venue.name} venueSlug={venue.slug} />
           ) : null}
         </article>

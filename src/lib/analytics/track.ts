@@ -9,6 +9,7 @@
 
 export const CONVERSION_EVENTS = [
   "cta_click",
+  "link_click",
   "game_start",
   "game_lock",
   "share_click",
@@ -64,6 +65,9 @@ const PII_KEY =
   /^(email|e-mail|name|display_name|displayName|full_name|fullName|first_name|last_name|phone|tel|mobile|token|user_email|userEmail|user_name|userName)$/i;
 
 const SAFE_SLUG = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+const SAFE_PATH = /^\/[a-z0-9/_-]{0,180}$/i;
+const LINK_KIND = /^(internal|external|hash|mailto|tel)$/;
+const LINK_AREA = /^(header|footer|main|aside|dialog|unknown)$/;
 
 const SPORT_ENUMS = new Set([
   "padel",
@@ -130,6 +134,17 @@ export function sanitizeTrackParams(params: TrackParams = {}): TrackParams {
         continue;
       }
       if (key === "cta_slot" && !isCtaSlot(raw)) continue;
+      if (key === "link_kind" && !LINK_KIND.test(raw)) continue;
+      if (key === "link_area" && !LINK_AREA.test(raw)) continue;
+      if ((key === "from_path" || key === "to_path") && !SAFE_PATH.test(raw)) {
+        continue;
+      }
+      if (key === "external_host") {
+        const host = raw.toLowerCase().replace(/[^a-z0-9.-]/g, "").slice(0, 64);
+        if (!host) continue;
+        next[key] = host;
+        continue;
+      }
       if (key === "sport" && typeof raw === "string") {
         const safe = toSafeEnum(raw);
         if (!safe || !SPORT_ENUMS.has(safe)) continue;
