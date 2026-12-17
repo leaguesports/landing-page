@@ -170,12 +170,13 @@ export async function getFixtureBySlug(
           now: new Date(dayStart),
         },
       );
-      return findFixtureBySlug(fixtures, slug);
+      const fromDay = findFixtureBySlug(fixtures, slug);
+      if (fromDay) return fromDay;
+    } else {
+      const fixtures = await getUpcomingFixtures({ limit: 48 });
+      const fromUpcoming = findFixtureBySlug(fixtures, slug);
+      if (fromUpcoming) return fromUpcoming;
     }
-
-    const fixtures = await getUpcomingFixtures({ limit: 48 });
-    const fromUpcoming = findFixtureBySlug(fixtures, slug);
-    if (fromUpcoming) return fromUpcoming;
 
     const cmsEvent = await sanityClient.fetch<EventsCmsEventRow | null>(
       EVENTS_CMS_BY_SLUG_QUERY,
