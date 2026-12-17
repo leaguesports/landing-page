@@ -19,7 +19,7 @@ export function GuideVenueCardList({
   return (
     <div
       id="venues"
-      className="my-10 grid scroll-mt-28 grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+      className="my-12 scroll-mt-28 space-y-14"
       data-guide-venue-list=""
     >
       {venues.map((venue, index) => (

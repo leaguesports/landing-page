@@ -204,44 +204,60 @@ export async function GuideDetail({ guide }: { guide: Guide }) {
       />
 
       <section id="content" className="scroll-mt-24 py-12 sm:py-16">
-        <div className={wrap}>
-          <GuideToc headings={headings} />
-          {venueCards?.status === "ready" ? (
-            <GuideWatchVenueBody
-              parsed={venueCards}
-              portableText={portableText}
-              accentClass={accentClass}
-              sport={sport}
-              matrix={matrix}
-              pageSlug={guide.slug}
-              venueMedia={venueMedia}
-            />
-          ) : (
-            <PortableText value={before} components={portableText} />
-          )}
-          {venueCards?.status !== "ready" && after.length > 0 ? (
-            <aside
-              className="relative my-12 overflow-hidden rounded-3xl bg-[#0b0f0c] px-6 py-7 text-white sm:px-8"
-              data-cta-slot={midSlot}
-            >
-              <IconPattern color="#3dff8a" opacity={0.08} size={22} gap={50} />
-              <p className={`${kitType} relative mb-4 text-2xl sm:text-3xl`}>
-                {intent === "watch" ? "Find a screening" : "Play nearby"}
-              </p>
-              <div className="relative">
-                <CtaPair
-                  matrix={matrix}
-                  slot={midSlot}
-                  tone={tone}
-                  sport={sport}
-                  slug={guide.slug}
+        <div
+          className={`${wrap} lg:grid lg:grid-cols-[15rem_minmax(0,48rem)] lg:justify-center lg:gap-16`}
+        >
+          <aside className="hidden lg:block">
+            <div className="sticky top-24">
+              <GuideToc headings={headings} variant="rail" />
+            </div>
+          </aside>
+          <div className="min-w-0 [&_[data-guide-kicker]+p]:text-lg [&_[data-guide-kicker]+p]:leading-relaxed [&_[data-guide-kicker]+p]:font-semibold [&_[data-guide-kicker]+p]:text-zinc-950 sm:[&_[data-guide-kicker]+p]:text-xl">
+            <div className="lg:hidden">
+              <GuideToc headings={headings} />
+            </div>
+            {venueCards?.status === "ready" ? (
+              <GuideWatchVenueBody
+                parsed={venueCards}
+                portableText={portableText}
+                accentClass={accentClass}
+                sport={sport}
+                matrix={matrix}
+                pageSlug={guide.slug}
+                venueMedia={venueMedia}
+              />
+            ) : (
+              <PortableText value={before} components={portableText} />
+            )}
+            {venueCards?.status !== "ready" && after.length > 0 ? (
+              <aside
+                className="relative my-12 overflow-hidden rounded-3xl bg-[#0b0f0c] px-6 py-7 text-white sm:px-8"
+                data-cta-slot={midSlot}
+              >
+                <IconPattern
+                  color="#3dff8a"
+                  opacity={0.08}
+                  size={22}
+                  gap={50}
                 />
-              </div>
-            </aside>
-          ) : null}
-          {venueCards?.status !== "ready" && after.length > 0 ? (
-            <PortableText value={after} components={portableText} />
-          ) : null}
+                <p className={`${kitType} relative mb-4 text-2xl sm:text-3xl`}>
+                  {intent === "watch" ? "Find a screening" : "Play nearby"}
+                </p>
+                <div className="relative">
+                  <CtaPair
+                    matrix={matrix}
+                    slot={midSlot}
+                    tone={tone}
+                    sport={sport}
+                    slug={guide.slug}
+                  />
+                </div>
+              </aside>
+            ) : null}
+            {venueCards?.status !== "ready" && after.length > 0 ? (
+              <PortableText value={after} components={portableText} />
+            ) : null}
+          </div>
         </div>
       </section>
 

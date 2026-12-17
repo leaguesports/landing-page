@@ -1,7 +1,7 @@
 import { ConversionCtaLink } from "@/components/conversion/CtaPair";
 import type { PageType } from "@/lib/analytics/track";
 import type { CtaMatrix } from "@/lib/conversion/cta-matrix";
-import { ChevronDown, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import Image from "next/image";
 import { VenuePhotoFallback } from "@/components/decor/VenuePhotoFallback";
 
@@ -13,8 +13,8 @@ import { VenuePhotoFallback } from "@/components/decor/VenuePhotoFallback";
  * showing chip, watch cues, one-line hook, filled Open venue.
  * No phone, address, or booking on the row.
  *
- * `guide` is a photo-led kit card: rank badge, venue photo (or the patterned
- * fallback), kit name, hook, Best for line, and a black Open venue button.
+ * `guide` is an editorial entry: rank block, kit name, suburb, venue photo
+ * when one exists, hook as a standfirst, full write-up, Best for, Open venue.
  */
 export function VenueListCard({
   variant,
@@ -151,84 +151,63 @@ export function VenueListCard({
     );
   }
 
-  const hasMore = blurb.length > 0;
   const photo = photoSrc?.trim() ?? "";
 
   return (
     <article
       id={anchorId ?? undefined}
-      className="group relative flex scroll-mt-28 flex-col overflow-hidden rounded-3xl bg-[#f3f5f2]"
+      className="scroll-mt-28 border-t-4 border-[#0b0f0c] pt-6"
       data-venue-list-card="guide"
       data-guide-venue-card={slug ?? ""}
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#0b0f0c]">
-        {photo ? (
+      <header className="flex items-start gap-4">
+        {typeof rank === "number" ? (
+          <span className="flex h-14 min-w-14 shrink-0 -skew-x-12 items-center justify-center bg-[var(--color-brand)] px-2 font-display text-3xl font-black text-[#0b0f0c] italic tabular-nums">
+            <span className="skew-x-12">{String(rank).padStart(2, "0")}</span>
+          </span>
+        ) : null}
+        <div className="min-w-0">
+          <h2 className="font-display text-3xl leading-[0.9] font-black tracking-[-0.03em] text-zinc-950 uppercase italic sm:text-4xl">
+            {name}
+          </h2>
+          {suburb ? (
+            <p className="mt-1.5 inline-flex items-center gap-1 text-sm font-black tracking-widest text-zinc-500 uppercase">
+              <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              {suburb}
+            </p>
+          ) : null}
+        </div>
+      </header>
+      {photo ? (
+        <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-3xl bg-[#0b0f0c]">
           <Image
             src={photo}
             alt=""
             fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            sizes="(min-width: 1024px) 48rem, 100vw"
+            className="object-cover"
           />
-        ) : (
-          <VenuePhotoFallback name={name} />
-        )}
-        {typeof rank === "number" ? (
-          <span className="absolute top-0 left-0 flex h-14 min-w-14 items-center justify-center rounded-br-2xl bg-[var(--color-brand)] px-3 font-display text-3xl font-black text-[#0b0f0c] italic tabular-nums">
-            {String(rank).padStart(2, "0")}
-          </span>
-        ) : null}
-        {suburb ? (
-          <span className="absolute bottom-3 left-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1 truncate rounded-full bg-[#0b0f0c] px-3 py-1 text-xs font-black text-white uppercase italic">
-            <MapPin
-              className="h-3 w-3 shrink-0 text-[var(--color-brand)]"
-              aria-hidden
-            />
-            {suburb}
-          </span>
-        ) : null}
-      </div>
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h2 className="font-display text-2xl leading-[0.95] font-black tracking-[-0.03em] text-zinc-950 uppercase italic sm:text-3xl">
-          {name}
-        </h2>
-        {hook ? (
-          <p className="mt-3 text-base font-semibold text-zinc-700">{hook}</p>
-        ) : null}
-        {bestFor ? (
-          <p className="mt-3 text-sm text-zinc-600">
-            <span className="mr-1.5 rounded-full bg-[#0b0f0c] px-2 py-0.5 text-[11px] font-black text-[var(--color-brand)] uppercase italic">
-              Best for
-            </span>
-            {bestFor}
-          </p>
-        ) : null}
-        {hasMore ? (
-          <details className="group/more mt-3">
-            <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm font-black text-zinc-950 uppercase italic marker:content-none [&::-webkit-details-marker]:hidden">
-              More
-              <ChevronDown
-                className="h-4 w-4 transition-transform group-open/more:rotate-180"
-                aria-hidden
-              />
-            </summary>
-            <div className="mt-3 space-y-3 text-sm leading-relaxed text-zinc-600">
-              {blurb.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-          </details>
-        ) : null}
+        </div>
+      ) : null}
+      {hook ? (
+        <p className="mt-5 text-xl leading-snug font-bold text-zinc-950 sm:text-2xl">
+          {hook}
+        </p>
+      ) : null}
+      {blurb.length > 0 ? (
+        <div className="mt-4 space-y-4 text-base leading-[1.75] font-medium text-zinc-700 sm:text-lg">
+          {blurb.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      ) : null}
+      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
         {slug ? (
-          <div
-            className="mt-auto pt-5"
-            data-cta-slot="inline"
-            data-page-type={pageType}
-          >
+          <div data-cta-slot="inline" data-page-type={pageType}>
             <ConversionCtaLink
               cta={{
                 id: "open_venue",
-                label: "Open venue →",
+                label: `Open ${name} →`,
                 href: `/venues/${slug}`,
               }}
               matrix={matrix}
@@ -238,9 +217,17 @@ export function VenueListCard({
               sport={sport}
               city={city}
               slug={pageSlug}
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#0b0f0c] px-5 text-sm font-black text-white uppercase italic transition-colors hover:bg-[var(--color-brand)] hover:text-[#0b0f0c]"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#0b0f0c] px-6 text-sm font-black text-white uppercase italic transition-colors hover:bg-[var(--color-brand)] hover:text-[#0b0f0c]"
             />
           </div>
+        ) : null}
+        {bestFor ? (
+          <p className="text-sm text-zinc-700">
+            <span className="mr-1.5 rounded-full bg-[#f3f5f2] px-2.5 py-1 text-[11px] font-black text-zinc-950 uppercase italic">
+              Best for
+            </span>
+            {bestFor}
+          </p>
         ) : null}
       </div>
     </article>

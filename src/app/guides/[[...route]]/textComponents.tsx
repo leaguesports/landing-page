@@ -51,7 +51,9 @@ export function createGuidePortableTextComponents(options: {
     },
     block: {
       h1: ({ children }) => (
-        <p className="mb-6 font-display text-4xl leading-[0.9] font-black tracking-[-0.03em] text-zinc-950 uppercase italic sm:text-5xl">
+        // The hero already shows the title; keep the body copy as a hidden
+        // marker so the next paragraph can be styled as the lede.
+        <p className="hidden" data-guide-kicker="">
           {children}
         </p>
       ),
