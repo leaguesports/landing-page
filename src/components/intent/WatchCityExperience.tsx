@@ -8,6 +8,7 @@ import { distanceKm, useGeolocation } from "@/hooks/useGeolocation";
 import type { CtaMatrix } from "@/lib/conversion/cta-matrix";
 import {
   groupWatchFixturesByDay,
+  isWatchFixturesView,
   watchAllFixturesHref,
   watchCarouselFixtures,
   watchFixtureSelectionDetail,
@@ -16,6 +17,7 @@ import {
 } from "@/lib/intent/watch-fixture-card";
 import {
   filterWatchHubCards,
+  resolveWatchFixtureSelection,
   sortWatchHubCards,
   watchPlaceLine,
   watchShowingLabel,
@@ -24,7 +26,8 @@ import {
 } from "@/lib/intent/watch-hub";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useMemo, useRef, useState } from "react";
 import { KitBackdrop } from "@/components/decor/KitBackdrop";
 
 const chipOn = "border-zinc-950 bg-zinc-950 font-semibold text-white";
@@ -46,12 +49,9 @@ export type WatchCityExperienceProps = {
   suburbChips: string[];
   sportChips: { slug: string; name: string; href: string }[];
   fixtureRows: WatchHubFixtureRow[];
-  /** `?view=fixtures` — date-grouped fat cards instead of the carousel. */
-  fixturesView: boolean;
   cards: WatchHubCardModel[];
   todayYmd: string | null;
   centroid: { latitude: number; longitude: number } | null;
-  initialFixtureKey: string | null;
   empty: {
     title: string;
     body: string;
@@ -67,7 +67,30 @@ export type WatchCityExperienceProps = {
   sourcePage: string;
 };
 
-export function WatchCityExperience({
+/** Suspense boundary so useSearchParams does not opt the Watch page out of ISR. */
+export function WatchCityExperience(props: WatchCityExperienceProps) {
+  return (
+    <Suspense fallback={<WatchCityExperienceView {...props} urlFixtureKey={null} fixturesView={false} />}>
+      <WatchCityExperienceFromUrl {...props} />
+    </Suspense>
+  );
+}
+
+function WatchCityExperienceFromUrl(props: WatchCityExperienceProps) {
+  const searchParams = useSearchParams();
+  return (
+    <WatchCityExperienceView
+      {...props}
+      fixturesView={isWatchFixturesView(searchParams.get("view"))}
+      urlFixtureKey={resolveWatchFixtureSelection(
+        props.fixtureRows,
+        searchParams.get("fixture"),
+      )}
+    />
+  );
+}
+
+function WatchCityExperienceView({
   mode,
   heading,
   promise,
@@ -81,11 +104,9 @@ export function WatchCityExperience({
   suburbChips,
   sportChips,
   fixtureRows,
-  fixturesView,
   cards,
   todayYmd,
   centroid,
-  initialFixtureKey,
   empty,
   usedCityFallback,
   fallbackSuburb,
@@ -93,13 +114,22 @@ export function WatchCityExperience({
   matrix,
   sportSlug,
   sourcePage,
-}: WatchCityExperienceProps) {
+  fixturesView,
+  urlFixtureKey,
+}: WatchCityExperienceProps & {
+  /** `?view=fixtures` — date-grouped fat cards instead of the carousel. */
+  fixturesView: boolean;
+  urlFixtureKey: string | null;
+}) {
   const venuesRef = useRef<HTMLElement | null>(null);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
   const [suburb, setSuburb] = useState<string | null>(null);
-  const [fixtureKey, setFixtureKey] = useState<string | null>(
-    initialFixtureKey,
-  );
+  const [fixtureKey, setFixtureKey] = useState<string | null>(urlFixtureKey);
+  const [syncedUrlFixture, setSyncedUrlFixture] = useState(urlFixtureKey);
+  if (syncedUrlFixture !== urlFixtureKey) {
+    setSyncedUrlFixture(urlFixtureKey);
+    setFixtureKey(urlFixtureKey);
+  }
   const geo = useGeolocation();
   const hasCoords = cards.some(
     (card) => card.latitude != null && card.longitude != null,
