@@ -4,6 +4,7 @@ import { Confetti, Dots, IconPattern } from "@/components/decor/SportPatterns";
 import { VenuePhotoFallback } from "@/components/decor/VenuePhotoFallback";
 import {
   Crumbs,
+  KitName,
   Pill,
   Scoreboard,
   Tabs,
@@ -161,24 +162,6 @@ function VenuePhoto({
       alt={alt}
       className="absolute inset-0 h-full w-full object-cover"
     />
-  );
-}
-
-function KitName({ name }: { name: string }) {
-  const words = name.split(" ");
-  if (words.length < 2) return <>{name}</>;
-  const last = words.pop();
-  return (
-    <>
-      {words.join(" ")}{" "}
-      <span className="relative ml-[0.12em] inline-block whitespace-nowrap">
-        <span
-          className="absolute inset-x-[-0.08em] top-[0.12em] bottom-[0.02em] -skew-x-12 bg-[var(--color-brand)]"
-          aria-hidden
-        />
-        <span className="relative text-[#0b0f0c]">{last}</span>
-      </span>
-    </>
   );
 }
 

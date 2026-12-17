@@ -89,8 +89,16 @@ type SuburbGroup = {
   used: boolean;
 };
 
+/**
+ * Venue cards run on every "best sports bars" guide. A body that does not
+ * parse cleanly falls back to plain Portable Text (status "skip").
+ */
 export function isGuideVenueCardPilot(slug: string | null | undefined): boolean {
-  return slug?.trim().toLowerCase() === GUIDE_VENUE_CARD_PILOT_SLUG;
+  const normalized = slug?.trim().toLowerCase() ?? "";
+  return (
+    normalized === GUIDE_VENUE_CARD_PILOT_SLUG ||
+    normalized.startsWith("best-sports-bars-")
+  );
 }
 
 /**

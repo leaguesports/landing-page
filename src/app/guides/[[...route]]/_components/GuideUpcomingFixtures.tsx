@@ -8,27 +8,27 @@ export function GuideUpcomingFixtures({
   intro,
   fixtures,
   seeAllHref,
-  accentClass,
 }: {
   id: string;
   title: string;
   intro: string | null;
   fixtures: GuideUpcomingFixtureLink[];
   seeAllHref: string;
-  accentClass: string;
+  /** Kept for callers; headings now use the kit style. */
+  accentClass?: string;
 }) {
   return (
     <section aria-labelledby={id} className="mt-10" data-guide-upcoming="">
       <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
         <h2
           id={id}
-          className={`scroll-mt-28 border-l-[3px] ${accentClass} pl-4 font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl`}
+          className="scroll-mt-28 font-display text-3xl leading-[0.9] font-black tracking-[-0.03em] text-zinc-950 uppercase italic sm:text-4xl"
         >
           {title}
         </h2>
         <Link
           href={seeAllHref}
-          className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-sky-800 hover:text-sky-900"
+          className="inline-flex min-h-10 items-center gap-1.5 text-sm font-black text-zinc-950 uppercase italic hover:underline"
         >
           See all events
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
@@ -45,13 +45,13 @@ export function GuideUpcomingFixtures({
             <li key={fixture.href}>
               <Link
                 href={fixture.href}
-                className="group flex min-h-11 items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white px-3.5 py-2 transition-colors hover:border-zinc-400"
+                className="group relative flex min-h-14 items-center justify-between gap-3 overflow-hidden rounded-2xl bg-[#f3f5f2] py-2 pr-4 pl-5 transition-transform hover:-translate-y-0.5"
               >
-                <span className="font-display text-base leading-tight tracking-wide text-zinc-950 group-hover:text-sky-700 sm:text-lg">
+                <span className="font-display text-base leading-tight font-black text-zinc-950 uppercase italic sm:text-lg">
                   {fixture.title}
                 </span>
                 <ArrowUpRight
-                  className="h-3.5 w-3.5 shrink-0 text-sky-400/80"
+                  className="h-8 w-8 shrink-0 rounded-full bg-[#0b0f0c] p-2 text-[var(--color-brand)]"
                   aria-hidden
                 />
               </Link>

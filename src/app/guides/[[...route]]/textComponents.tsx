@@ -4,10 +4,7 @@ import {
   unknownPortableTextMark,
   unknownPortableTextType,
 } from "@/lib/guides/portableText";
-import {
-  headingAccentClass,
-  type GuideIntent,
-} from "@/lib/guides/presentation";
+import { type GuideIntent } from "@/lib/guides/presentation";
 import {
   safeSanityImageUrl,
   sanityHotspotObjectPosition,
@@ -25,7 +22,6 @@ export function createGuidePortableTextComponents(options: {
   skipImageAssetId?: string | null;
 }): PortableTextComponents {
   const headingIds = options.headingIds ?? new Map<string, string>();
-  const accent = headingAccentClass(options.intent);
   const skipId = options.skipImageAssetId ?? null;
 
   return {
@@ -55,7 +51,7 @@ export function createGuidePortableTextComponents(options: {
     },
     block: {
       h1: ({ children }) => (
-        <p className="mb-6 font-display text-4xl tracking-wide text-zinc-950 sm:text-5xl">
+        <p className="mb-6 font-display text-4xl leading-[0.9] font-black tracking-[-0.03em] text-zinc-950 uppercase italic sm:text-5xl">
           {children}
         </p>
       ),
@@ -73,7 +69,7 @@ export function createGuidePortableTextComponents(options: {
         return (
           <h2
             id={id}
-            className={`mb-5 mt-14 scroll-mt-28 border-l-[3px] ${accent} pl-4 font-display text-3xl tracking-wide text-zinc-950 first:mt-0 sm:mt-16 sm:text-4xl`}
+            className="mt-14 mb-5 scroll-mt-28 font-display text-3xl leading-[0.9] font-black tracking-[-0.03em] text-zinc-950 uppercase italic first:mt-0 sm:mt-16 sm:text-5xl"
           >
             {children}
           </h2>
@@ -88,7 +84,7 @@ export function createGuidePortableTextComponents(options: {
         return (
           <h3
             id={id}
-            className={`mb-4 mt-12 scroll-mt-28 border-l-[3px] ${accent} pl-4 font-display text-2xl tracking-wide text-zinc-950 first:mt-0 sm:text-3xl`}
+            className="mt-12 mb-4 scroll-mt-28 font-display text-2xl leading-[0.95] font-black tracking-[-0.03em] text-zinc-950 uppercase italic first:mt-0 sm:text-3xl"
           >
             {children}
           </h3>

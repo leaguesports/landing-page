@@ -12,12 +12,14 @@ export function GuideVenueCard({
   sport,
   matrix,
   pageSlug,
+  rank,
 }: {
   venue: GuideVenueCardEntry;
   media: GuideVenueMedia | null;
   sport: string | null;
   matrix: CtaMatrix;
   pageSlug: string;
+  rank?: number;
 }) {
   const suburb = venue.suburb || media?.suburb || "";
   const visual = guideVenueCardVisual({
@@ -47,6 +49,7 @@ export function GuideVenueCard({
       city={suburb || null}
       pageSlug={pageSlug}
       pageType="guide"
+      rank={rank}
     />
   );
 }

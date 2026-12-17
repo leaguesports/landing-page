@@ -13,15 +13,14 @@ import { VenuePhotoFallback } from "@/components/decor/VenuePhotoFallback";
  * showing chip, watch cues, one-line hook, filled Open venue.
  * No phone, address, or booking on the row.
  *
- * Thumb stays 56px. A legal hero_image fills that slot; otherwise the quiet
- * initial mark. It does not become a hero panel or a map tile.
+ * `guide` is a photo-led kit card: rank badge, venue photo (or the patterned
+ * fallback), kit name, hook, Best for line, and a black Open venue button.
  */
 export function VenueListCard({
   variant,
   name,
   suburb,
   slug,
-  initial,
   photoSrc,
   hook,
   blurb = [],
@@ -37,6 +36,7 @@ export function VenueListCard({
   pageSlug,
   pageType,
   quietSelected = false,
+  rank,
 }: {
   variant: "guide" | "watch-hub";
   name: string;
@@ -62,6 +62,8 @@ export function VenueListCard({
   pageType: Extract<PageType, "guide" | "watch_city_sport">;
   /** Quiet edge when this row is inside a selected fixture filter. */
   quietSelected?: boolean;
+  /** 1-based position in a guide list. Guide only. */
+  rank?: number;
 }) {
   if (variant === "watch-hub") {
     const line = placeLine?.trim() || suburb.trim();
@@ -149,104 +151,98 @@ export function VenueListCard({
     );
   }
 
-  const hasMore = blurb.length > 0 || Boolean(bestFor);
+  const hasMore = blurb.length > 0;
+  const photo = photoSrc?.trim() ?? "";
 
   return (
     <article
       id={anchorId ?? undefined}
-      className="scroll-mt-28 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5"
+      className="group relative flex scroll-mt-28 flex-col overflow-hidden rounded-3xl bg-[#f3f5f2]"
       data-venue-list-card="guide"
       data-guide-venue-card={slug ?? ""}
     >
-      <div className="flex items-start gap-3">
-        <VenueListMark initial={initial} src={photoSrc} />
-        <div className="min-w-0 flex-1">
-          {suburb ? (
-            <p className="mb-1.5 max-w-full">
-              <span className="inline-block max-w-full truncate rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-700">
-                {suburb}
-              </span>
-            </p>
-          ) : null}
-          <h2 className="font-display text-xl leading-none tracking-wide text-zinc-950 sm:text-2xl">
-            {name}
-          </h2>
-        </div>
-      </div>
-      {hook ? (
-        <p className="mt-3 text-sm leading-relaxed text-zinc-700 sm:text-base">
-          {hook}
-        </p>
-      ) : null}
-      {slug ? (
-        <div className="mt-4" data-cta-slot="inline" data-page-type={pageType}>
-          <ConversionCtaLink
-            cta={{
-              id: "open_venue",
-              label: "Open venue →",
-              href: `/venues/${slug}`,
-            }}
-            matrix={matrix}
-            slot="inline"
-            tone="watch"
-            variant="primary"
-            sport={sport}
-            city={city}
-            slug={pageSlug}
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-zinc-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-sky-400 hover:text-zinc-950"
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#0b0f0c]">
+        {photo ? (
+          <Image
+            src={photo}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
-        </div>
-      ) : null}
-      {hasMore ? (
-        <details className="group mt-3 border-t border-zinc-200 pt-2">
-          <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-zinc-700 marker:content-none [&::-webkit-details-marker]:hidden">
-            More
-            <ChevronDown
-              className="h-4 w-4 transition-transform group-open:rotate-180"
+        ) : (
+          <VenuePhotoFallback name={name} />
+        )}
+        {typeof rank === "number" ? (
+          <span className="absolute top-0 left-0 flex h-14 min-w-14 items-center justify-center rounded-br-2xl bg-[var(--color-brand)] px-3 font-display text-3xl font-black text-[#0b0f0c] italic tabular-nums">
+            {String(rank).padStart(2, "0")}
+          </span>
+        ) : null}
+        {suburb ? (
+          <span className="absolute bottom-3 left-3 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1 truncate rounded-full bg-[#0b0f0c] px-3 py-1 text-xs font-black text-white uppercase italic">
+            <MapPin
+              className="h-3 w-3 shrink-0 text-[var(--color-brand)]"
               aria-hidden
             />
-          </summary>
-          <div className="mt-3 space-y-3 text-sm leading-relaxed text-zinc-600">
-            {blurb.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            {bestFor ? (
-              <p>
-                <span className="font-semibold text-zinc-950">Best for: </span>
-                {bestFor}
-              </p>
-            ) : null}
-          </div>
-        </details>
-      ) : null}
-    </article>
-  );
-}
-
-function VenueListMark({
-  initial,
-  src,
-}: {
-  initial: string;
-  src?: string | null;
-}) {
-  const photo = src?.trim() ?? "";
-  if (photo) {
-    return (
-      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-zinc-200">
-        <Image src={photo} alt="" fill sizes="56px" className="object-cover" />
+            {suburb}
+          </span>
+        ) : null}
       </div>
-    );
-  }
-
-  return (
-    <div
-      className="guide-venue-mark flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-zinc-200"
-      aria-hidden
-    >
-      <span className="font-display text-lg leading-none tracking-wide text-zinc-700">
-        {initial}
-      </span>
-    </div>
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h2 className="font-display text-2xl leading-[0.95] font-black tracking-[-0.03em] text-zinc-950 uppercase italic sm:text-3xl">
+          {name}
+        </h2>
+        {hook ? (
+          <p className="mt-3 text-base font-semibold text-zinc-700">{hook}</p>
+        ) : null}
+        {bestFor ? (
+          <p className="mt-3 text-sm text-zinc-600">
+            <span className="mr-1.5 rounded-full bg-[#0b0f0c] px-2 py-0.5 text-[11px] font-black text-[var(--color-brand)] uppercase italic">
+              Best for
+            </span>
+            {bestFor}
+          </p>
+        ) : null}
+        {hasMore ? (
+          <details className="group/more mt-3">
+            <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm font-black text-zinc-950 uppercase italic marker:content-none [&::-webkit-details-marker]:hidden">
+              More
+              <ChevronDown
+                className="h-4 w-4 transition-transform group-open/more:rotate-180"
+                aria-hidden
+              />
+            </summary>
+            <div className="mt-3 space-y-3 text-sm leading-relaxed text-zinc-600">
+              {blurb.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </details>
+        ) : null}
+        {slug ? (
+          <div
+            className="mt-auto pt-5"
+            data-cta-slot="inline"
+            data-page-type={pageType}
+          >
+            <ConversionCtaLink
+              cta={{
+                id: "open_venue",
+                label: "Open venue →",
+                href: `/venues/${slug}`,
+              }}
+              matrix={matrix}
+              slot="inline"
+              tone="watch"
+              variant="primary"
+              sport={sport}
+              city={city}
+              slug={pageSlug}
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#0b0f0c] px-5 text-sm font-black text-white uppercase italic transition-colors hover:bg-[var(--color-brand)] hover:text-[#0b0f0c]"
+            />
+          </div>
+        ) : null}
+      </div>
+    </article>
   );
 }
