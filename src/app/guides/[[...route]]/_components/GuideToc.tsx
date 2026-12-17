@@ -1,16 +1,47 @@
 import type { GuideHeading } from "@/lib/guides/presentation";
 import { shouldShowGuideToc } from "@/lib/guides/presentation";
 
-export function GuideToc({ headings }: { headings: GuideHeading[] }) {
+/**
+ * `chips` sits above the article on small screens. `rail` is the sticky
+ * numbered contents list beside the article on large screens.
+ */
+export function GuideToc({
+  headings,
+  variant = "chips",
+}: {
+  headings: GuideHeading[];
+  variant?: "chips" | "rail";
+}) {
   if (!shouldShowGuideToc(headings)) return null;
 
+  if (variant === "rail") {
+    return (
+      <nav aria-label="In this guide" data-guide-toc="rail">
+        <p className="mb-4 text-xs font-black tracking-widest text-zinc-500 uppercase">
+          In this guide
+        </p>
+        <ol className="space-y-1 border-l-2 border-[#e3e7e2]">
+          {headings.map((heading, index) => (
+            <li key={heading.id}>
+              <a
+                href={`#${heading.id}`}
+                className="-ml-0.5 flex gap-3 border-l-2 border-transparent py-1.5 pl-4 text-sm font-bold text-zinc-600 transition-colors hover:border-[var(--color-brand)] hover:text-zinc-950"
+              >
+                <span className="font-display font-black text-zinc-400 italic tabular-nums">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>{heading.text}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    );
+  }
+
   return (
-    <nav
-      aria-label="On this page"
-      className="mb-10 rounded-2xl border border-zinc-200 bg-white px-4 py-3.5 sm:px-5"
-      data-guide-toc=""
-    >
-      <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
+    <nav aria-label="On this page" className="mb-10" data-guide-toc="">
+      <p className="mb-3 text-xs font-black tracking-widest text-zinc-500 uppercase">
         On this page
       </p>
       <ul className="flex flex-wrap gap-2">
@@ -18,7 +49,7 @@ export function GuideToc({ headings }: { headings: GuideHeading[] }) {
           <li key={heading.id}>
             <a
               href={`#${heading.id}`}
-              className="inline-flex rounded-full border border-zinc-200 px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-400 hover:bg-zinc-100 hover:text-zinc-950"
+              className="inline-flex rounded-full bg-[#f3f5f2] px-3.5 py-1.5 text-sm font-bold text-zinc-800 transition-colors hover:bg-[var(--color-brand)] hover:text-[#0b0f0c]"
             >
               {heading.text}
             </a>

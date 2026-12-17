@@ -62,12 +62,12 @@ export function GuideBestForChips({
   id,
   title,
   items,
-  accentClass,
 }: {
   id: string;
   title: string;
   items: TypedObject[];
-  accentClass: string;
+  /** Kept for callers; headings now use the kit style. */
+  accentClass?: string;
 }) {
   if (items.length === 0) return null;
 
@@ -75,7 +75,7 @@ export function GuideBestForChips({
     <section aria-labelledby={id} className="mt-10" data-guide-best-for="">
       <h2
         id={id}
-        className={`mb-5 scroll-mt-28 border-l-[3px] ${accentClass} pl-4 font-display text-3xl tracking-wide text-zinc-950 sm:text-4xl`}
+        className="mb-5 scroll-mt-28 font-display text-3xl leading-[0.9] font-black tracking-[-0.03em] text-zinc-950 uppercase italic sm:text-4xl"
       >
         {title}
       </h2>
@@ -83,7 +83,7 @@ export function GuideBestForChips({
         {items.map((item) => (
           <li
             key={typeof item._key === "string" ? item._key : title}
-            className="max-w-full rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium leading-relaxed text-zinc-700"
+            className="max-w-full rounded-full bg-[#f3f5f2] px-3.5 py-1.5 text-sm font-semibold leading-relaxed text-zinc-700"
           >
             <PortableText
               value={[asInlineBlock(item)]}

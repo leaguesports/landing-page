@@ -1,7 +1,7 @@
 import { ConversionCtaLink } from "@/components/conversion/CtaPair";
 import type { PageType } from "@/lib/analytics/track";
 import type { CtaMatrix } from "@/lib/conversion/cta-matrix";
-import { ChevronDown, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import Image from "next/image";
 import { VenuePhotoFallback } from "@/components/decor/VenuePhotoFallback";
 
@@ -13,15 +13,14 @@ import { VenuePhotoFallback } from "@/components/decor/VenuePhotoFallback";
  * showing chip, watch cues, one-line hook, filled Open venue.
  * No phone, address, or booking on the row.
  *
- * Thumb stays 56px. A legal hero_image fills that slot; otherwise the quiet
- * initial mark. It does not become a hero panel or a map tile.
+ * `guide` is an editorial entry: rank block, kit name, suburb, venue photo
+ * when one exists, hook as a standfirst, full write-up, Best for, Open venue.
  */
 export function VenueListCard({
   variant,
   name,
   suburb,
   slug,
-  initial,
   photoSrc,
   hook,
   blurb = [],
@@ -37,6 +36,7 @@ export function VenueListCard({
   pageSlug,
   pageType,
   quietSelected = false,
+  rank,
 }: {
   variant: "guide" | "watch-hub";
   name: string;
@@ -62,6 +62,8 @@ export function VenueListCard({
   pageType: Extract<PageType, "guide" | "watch_city_sport">;
   /** Quiet edge when this row is inside a selected fixture filter. */
   quietSelected?: boolean;
+  /** 1-based position in a guide list. Guide only. */
+  rank?: number;
 }) {
   if (variant === "watch-hub") {
     const line = placeLine?.trim() || suburb.trim();
@@ -149,104 +151,85 @@ export function VenueListCard({
     );
   }
 
-  const hasMore = blurb.length > 0 || Boolean(bestFor);
+  const photo = photoSrc?.trim() ?? "";
 
   return (
     <article
       id={anchorId ?? undefined}
-      className="scroll-mt-28 rounded-2xl border border-zinc-200 bg-white p-4 sm:p-5"
+      className="scroll-mt-28 border-t-4 border-[#0b0f0c] pt-6"
       data-venue-list-card="guide"
       data-guide-venue-card={slug ?? ""}
     >
-      <div className="flex items-start gap-3">
-        <VenueListMark initial={initial} src={photoSrc} />
-        <div className="min-w-0 flex-1">
-          {suburb ? (
-            <p className="mb-1.5 max-w-full">
-              <span className="inline-block max-w-full truncate rounded-full border border-zinc-200 bg-zinc-50 px-2 py-0.5 text-[11px] font-medium text-zinc-700">
-                {suburb}
-              </span>
-            </p>
-          ) : null}
-          <h2 className="font-display text-xl leading-none tracking-wide text-zinc-950 sm:text-2xl">
+      <header className="flex items-start gap-4">
+        {typeof rank === "number" ? (
+          <span className="flex h-14 min-w-14 shrink-0 -skew-x-12 items-center justify-center bg-[var(--color-brand)] px-2 font-display text-3xl font-black text-[#0b0f0c] italic tabular-nums">
+            <span className="skew-x-12">{String(rank).padStart(2, "0")}</span>
+          </span>
+        ) : null}
+        <div className="min-w-0">
+          <h2 className="font-display text-3xl leading-[0.9] font-black tracking-[-0.03em] text-zinc-950 uppercase italic sm:text-4xl">
             {name}
           </h2>
+          {suburb ? (
+            <p className="mt-1.5 inline-flex items-center gap-1 text-sm font-black tracking-widest text-zinc-500 uppercase">
+              <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              {suburb}
+            </p>
+          ) : null}
         </div>
-      </div>
-      {hook ? (
-        <p className="mt-3 text-sm leading-relaxed text-zinc-700 sm:text-base">
-          {hook}
-        </p>
-      ) : null}
-      {slug ? (
-        <div className="mt-4" data-cta-slot="inline" data-page-type={pageType}>
-          <ConversionCtaLink
-            cta={{
-              id: "open_venue",
-              label: "Open venue →",
-              href: `/venues/${slug}`,
-            }}
-            matrix={matrix}
-            slot="inline"
-            tone="watch"
-            variant="primary"
-            sport={sport}
-            city={city}
-            slug={pageSlug}
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-zinc-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-sky-400 hover:text-zinc-950"
+      </header>
+      {photo ? (
+        <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-3xl bg-[#0b0f0c]">
+          <Image
+            src={photo}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 48rem, 100vw"
+            className="object-cover"
           />
         </div>
       ) : null}
-      {hasMore ? (
-        <details className="group mt-3 border-t border-zinc-200 pt-2">
-          <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-zinc-700 marker:content-none [&::-webkit-details-marker]:hidden">
-            More
-            <ChevronDown
-              className="h-4 w-4 transition-transform group-open:rotate-180"
-              aria-hidden
-            />
-          </summary>
-          <div className="mt-3 space-y-3 text-sm leading-relaxed text-zinc-600">
-            {blurb.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            {bestFor ? (
-              <p>
-                <span className="font-semibold text-zinc-950">Best for: </span>
-                {bestFor}
-              </p>
-            ) : null}
-          </div>
-        </details>
+      {hook ? (
+        <p className="mt-5 text-xl leading-snug font-bold text-zinc-950 sm:text-2xl">
+          {hook}
+        </p>
       ) : null}
-    </article>
-  );
-}
-
-function VenueListMark({
-  initial,
-  src,
-}: {
-  initial: string;
-  src?: string | null;
-}) {
-  const photo = src?.trim() ?? "";
-  if (photo) {
-    return (
-      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-zinc-200">
-        <Image src={photo} alt="" fill sizes="56px" className="object-cover" />
+      {blurb.length > 0 ? (
+        <div className="mt-4 space-y-4 text-base leading-[1.75] font-medium text-zinc-700 sm:text-lg">
+          {blurb.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      ) : null}
+      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+        {slug ? (
+          <div data-cta-slot="inline" data-page-type={pageType}>
+            <ConversionCtaLink
+              cta={{
+                id: "open_venue",
+                label: `Open ${name} →`,
+                href: `/venues/${slug}`,
+              }}
+              matrix={matrix}
+              slot="inline"
+              tone="watch"
+              variant="primary"
+              sport={sport}
+              city={city}
+              slug={pageSlug}
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#0b0f0c] px-6 text-sm font-black text-white uppercase italic transition-colors hover:bg-[var(--color-brand)] hover:text-[#0b0f0c]"
+            />
+          </div>
+        ) : null}
+        {bestFor ? (
+          <p className="text-sm text-zinc-700">
+            <span className="mr-1.5 rounded-full bg-[#f3f5f2] px-2.5 py-1 text-[11px] font-black text-zinc-950 uppercase italic">
+              Best for
+            </span>
+            {bestFor}
+          </p>
+        ) : null}
       </div>
-    );
-  }
-
-  return (
-    <div
-      className="guide-venue-mark flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-zinc-200"
-      aria-hidden
-    >
-      <span className="font-display text-lg leading-none tracking-wide text-zinc-700">
-        {initial}
-      </span>
-    </div>
+    </article>
   );
 }

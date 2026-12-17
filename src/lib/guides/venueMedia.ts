@@ -11,6 +11,7 @@ export type GuideVenueMedia = {
 export type GuideVenueMediaRow = {
   slug?: unknown;
   hero_image?: SanityImageSource | null;
+  gallery?: Array<SanityImageSource | null> | null;
   sports?: Array<{ image?: SanityImageSource | null }> | null;
   latitude?: unknown;
   longitude?: unknown;
@@ -51,6 +52,10 @@ export function guideVenueCardVisual(input: {
 export function guideVenuePhotoSource(
   row: GuideVenueMediaRow,
 ): SanityImageSource | undefined {
+  if (!row.hero_image) {
+    const galleryPhoto = (row.gallery ?? []).find(Boolean);
+    if (galleryPhoto) return galleryPhoto;
+  }
   return resolveVenueImage({
     hero_image: row.hero_image,
     sports: (row.sports ?? []).flatMap((sport) => {

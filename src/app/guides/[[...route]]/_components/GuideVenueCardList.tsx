@@ -18,10 +18,11 @@ export function GuideVenueCardList({
 }) {
   return (
     <div
-      className="my-8 grid grid-cols-1 gap-3 sm:grid-cols-2"
+      id="venues"
+      className="my-12 scroll-mt-28 space-y-14"
       data-guide-venue-list=""
     >
-      {venues.map((venue) => (
+      {venues.map((venue, index) => (
         <GuideVenueCard
           key={venue.key}
           venue={venue}
@@ -29,6 +30,7 @@ export function GuideVenueCardList({
           sport={sport}
           matrix={matrix}
           pageSlug={pageSlug}
+          rank={index + 1}
         />
       ))}
     </div>

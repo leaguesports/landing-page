@@ -28,6 +28,8 @@ import type { CtaMatrix } from "@/lib/conversion/cta-matrix";
 import { PortableText } from "next-sanity";
 import type { Guide } from "../actions";
 import { createGuidePortableTextComponents } from "../textComponents";
+import { Confetti, IconPattern } from "@/components/decor/SportPatterns";
+import { kitType, wrap } from "@/components/follow/FollowKit";
 import { GuideBestForChips } from "./GuideBestForChips";
 import { getGuideJsonLd } from "./guideJsonLd";
 import { guideDisplayTitle } from "@/lib/seo/document-title";
@@ -43,22 +45,25 @@ function GuideFaqSection({ faqs }: { faqs: GuideFaq[] }) {
     <section
       id="faq"
       aria-labelledby="guide-faq-heading"
-      className="scroll-mt-24 border-t border-zinc-100 py-12 sm:py-20"
+      className="scroll-mt-24 py-12 sm:py-16"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className={wrap}>
         <h2
           id="guide-faq-heading"
-          className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700"
+          className={`${kitType} text-4xl leading-[0.9] text-zinc-950 sm:text-5xl`}
         >
-          Frequently asked questions
+          Questions
         </h2>
-        <div>
+        <div className="mt-8 grid gap-4 lg:grid-cols-2">
           {faqs.map((faq) => (
-            <article key={faq.question} className="mt-10 first:mt-6">
-              <h3 className="mb-3 font-display text-2xl tracking-wide text-zinc-950 sm:text-3xl">
+            <article
+              key={faq.question}
+              className="rounded-3xl border-l-4 border-[var(--color-brand)] bg-[#f3f5f2] p-6 sm:p-7"
+            >
+              <h3 className="text-lg font-black text-zinc-950 sm:text-xl">
                 {faq.question}
               </h3>
-              <p className="text-balance text-base font-medium leading-[1.75] text-zinc-700 sm:text-lg">
+              <p className="mt-2 text-base leading-relaxed text-zinc-700">
                 <FaqAnswerText text={faq.answer} />
               </p>
             </article>
@@ -193,81 +198,104 @@ export async function GuideDetail({ guide }: { guide: Guide }) {
         slug={guide.slug}
         matrix={matrix}
         mainImage={guide.mainImage}
+        venueCount={
+          venueCards?.status === "ready" ? venueCards.venues.length : 0
+        }
       />
 
-      <section
-        id="content"
-        className="scroll-mt-24 border-t border-zinc-100 py-12 sm:py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <GuideToc headings={headings} />
-          {venueCards?.status === "ready" ? (
-            <GuideWatchVenueBody
-              parsed={venueCards}
-              portableText={portableText}
-              accentClass={accentClass}
-              sport={sport}
-              matrix={matrix}
-              pageSlug={guide.slug}
-              venueMedia={venueMedia}
-            />
-          ) : (
-            <PortableText value={before} components={portableText} />
-          )}
-          {venueCards?.status !== "ready" && after.length > 0 ? (
-            <aside
-              className="my-12 rounded-3xl border border-zinc-200 bg-white px-5 py-6 sm:px-7 sm:py-7"
-              data-cta-slot={midSlot}
-            >
-              <p
-                className={`mb-4 text-xs font-semibold uppercase tracking-[0.2em] ${
-                  intent === "watch" ? "text-sky-700" : "text-emerald-700"
-                }`}
-              >
-                {intent === "watch" ? "Find a screening" : "Play nearby"}
-              </p>
-              <CtaPair
-                matrix={matrix}
-                slot={midSlot}
-                tone={tone}
+      <section id="content" className="scroll-mt-24 py-12 sm:py-16">
+        <div
+          className={`${wrap} lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16`}
+        >
+          <aside className="hidden lg:block">
+            <div className="sticky top-24">
+              <GuideToc headings={headings} variant="rail" />
+            </div>
+          </aside>
+          <div className="min-w-0 [&_[data-guide-kicker]+p]:text-lg [&_[data-guide-kicker]+p]:leading-relaxed [&_[data-guide-kicker]+p]:font-semibold [&_[data-guide-kicker]+p]:text-zinc-950 sm:[&_[data-guide-kicker]+p]:text-xl">
+            <div className="lg:hidden">
+              <GuideToc headings={headings} />
+            </div>
+            {venueCards?.status === "ready" ? (
+              <GuideWatchVenueBody
+                parsed={venueCards}
+                portableText={portableText}
+                accentClass={accentClass}
                 sport={sport}
-                slug={guide.slug}
+                matrix={matrix}
+                pageSlug={guide.slug}
+                venueMedia={venueMedia}
               />
-            </aside>
-          ) : null}
-          {venueCards?.status !== "ready" && after.length > 0 ? (
-            <PortableText value={after} components={portableText} />
-          ) : null}
+            ) : (
+              <PortableText value={before} components={portableText} />
+            )}
+            {venueCards?.status !== "ready" && after.length > 0 ? (
+              <aside
+                className="relative my-12 overflow-hidden rounded-3xl bg-[#0b0f0c] px-6 py-7 text-white sm:px-8"
+                data-cta-slot={midSlot}
+              >
+                <IconPattern
+                  color="#3dff8a"
+                  opacity={0.08}
+                  size={22}
+                  gap={50}
+                />
+                <p className={`${kitType} relative mb-4 text-2xl sm:text-3xl`}>
+                  {intent === "watch" ? "Find a screening" : "Play nearby"}
+                </p>
+                <div className="relative">
+                  <CtaPair
+                    matrix={matrix}
+                    slot={midSlot}
+                    tone={tone}
+                    sport={sport}
+                    slug={guide.slug}
+                  />
+                </div>
+              </aside>
+            ) : null}
+            {venueCards?.status !== "ready" && after.length > 0 ? (
+              <PortableText value={after} components={portableText} />
+            ) : null}
+          </div>
         </div>
       </section>
 
       <GuideFaqSection faqs={faqs} />
 
-      <section className="relative overflow-hidden border-t border-zinc-100 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div
-          className={`pointer-events-none absolute inset-0 bg-linear-to-br ${
-            intent === "watch"
-              ? "from-sky-950/30 via-white to-white"
-              : "from-emerald-950/30 via-white to-white"
-          }`}
-        />
-        <div
-          className={`pointer-events-none absolute bottom-0 left-0 h-64 w-64 rounded-full blur-3xl ${
-            intent === "watch" ? "bg-sky-50" : "bg-[var(--color-brand)]/8"
-          }`}
-        />
-
-        <div className="relative mx-auto max-w-7xl">
-          <div className="rounded-3xl border border-zinc-200 bg-white p-8 sm:p-10">
-            <p
-              className={`mb-5 text-xs font-semibold uppercase tracking-[0.2em] ${
-                intent === "watch" ? "text-sky-700" : "text-emerald-700"
-              }`}
-            >
-              Next step
+      <section className={`${wrap} pt-4 pb-12 sm:pb-16`}>
+        <div className="relative overflow-hidden rounded-[2rem] bg-[#0b0f0c] px-8 py-12 text-white sm:px-14">
+          <span className="absolute inset-y-0 right-0 w-1/2 translate-x-16 -skew-x-12 overflow-hidden bg-[var(--color-brand)] opacity-90">
+            <IconPattern color="#0b0f0c" opacity={0.14} size={26} gap={60} />
+          </span>
+          <Confetti
+            colors={["#3dff8a", "#ff4d2e"]}
+            count={8}
+            seed={11}
+            className="opacity-70 [mask-image:linear-gradient(90deg,black,transparent_50%)]"
+          />
+          <div className="relative max-w-lg">
+            <h2 className={`${kitType} text-5xl leading-[0.85] sm:text-6xl`}>
+              {intent === "watch" ? (
+                <>
+                  Pick your
+                  <br />
+                  spot.
+                </>
+              ) : (
+                <>
+                  Get out
+                  <br />
+                  and play.
+                </>
+              )}
+            </h2>
+            <p className="mt-3 mb-6 font-semibold opacity-80">
+              {intent === "watch"
+                ? "See which venues are showing the next big game near you."
+                : "Find courts, clubs and venues near you."}
             </p>
             <ConversionKit
-              surface="light"
               matrix={matrix}
               tone={tone}
               sport={sport}

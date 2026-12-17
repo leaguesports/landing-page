@@ -11,6 +11,7 @@ import {
 const GUIDE_VENUE_MEDIA_QUERY = `*[_type == "venue" && slug.current in $slugs]{
   "slug": slug.current,
   hero_image,
+  "gallery": gallery[].image,
   latitude,
   longitude,
   "suburb": address.suburb->title,

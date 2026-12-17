@@ -32,6 +32,31 @@ export const kitType =
 export const h2 = `${kitType} text-4xl leading-[0.85] sm:text-6xl`;
 export const wrap = "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8";
 
+/** Kit headline with the last word on a skewed green block. */
+export function KitName({ name }: { name: string }) {
+  const words = name.trim().split(/\s+/);
+  // Keep a trailing "(2026)" or similar outside the green block.
+  const tail =
+    words.length > 2 && /^\(.*\)$/.test(words.at(-1) ?? "")
+      ? words.pop()
+      : null;
+  if (words.length < 2) return <>{name}</>;
+  const last = words.pop();
+  return (
+    <>
+      {words.join(" ")}{" "}
+      <span className="relative ml-[0.12em] inline-block whitespace-nowrap">
+        <span
+          className="absolute inset-x-[-0.08em] top-[0.12em] bottom-[0.02em] -skew-x-12 bg-[var(--color-brand)]"
+          aria-hidden
+        />
+        <span className="relative text-[#0b0f0c]">{last}</span>
+      </span>
+      {tail ? <> {tail}</> : null}
+    </>
+  );
+}
+
 export function Crumbs({ items }: { items: [string, string | null][] }) {
   return (
     <nav
