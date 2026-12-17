@@ -13,6 +13,7 @@ import { IntentVenuesSection } from "@/components/intent/IntentVenuesSection";
 import { WatchCityExperience } from "@/components/intent/WatchCityExperience";
 import { ThisWeekendStrip } from "@/components/specials/ThisWeekendStrip";
 import { WatchCityFooter } from "@/components/intent/WatchCityFooter";
+import { Suspense } from "react";
 import {
   intentBrowseDescription,
   intentBrowseTitle,
@@ -44,7 +45,6 @@ import {
 import { loadWatchCityFixtures } from "@/lib/intent/watch-fixtures";
 import {
   buildWatchHubModel,
-  resolveWatchFixtureSelection,
   watchCityCentroid,
   watchCityEmptyBody,
   watchCityEventsHref,
@@ -200,8 +200,6 @@ function FanzoWatchHub({
   sports,
   matrix,
   sourcePage,
-  initialFixture,
-  fixturesView,
   usedCityFallback,
   fallbackSuburb,
   fallbackCity,
@@ -221,8 +219,6 @@ function FanzoWatchHub({
   sports: { slug: string; name: string }[];
   matrix: CtaMatrix;
   sourcePage: string;
-  initialFixture: string | null;
-  fixturesView: boolean;
   usedCityFallback: boolean;
   fallbackSuburb: string | null;
   fallbackCity: string | null;
@@ -271,14 +267,9 @@ function FanzoWatchHub({
             : []
         }
         fixtureRows={model.fixtureRows}
-        fixturesView={fixturesView}
         cards={model.cards}
         todayYmd={model.todayYmd}
         centroid={watchCityCentroid(guideCitySlug)}
-        initialFixtureKey={resolveWatchFixtureSelection(
-          model.fixtureRows,
-          initialFixture,
-        )}
         empty={{
           title: sportName
             ? watchScreeningEmptyCopy(sportName)
@@ -341,13 +332,9 @@ async function watchCityMetadata(location: IntentLocation): Promise<Metadata> {
 
 async function WatchOnlyCityPage({
   location,
-  initialFixture,
-  fixturesView,
   siteUrl,
 }: {
   location: IntentLocation;
-  initialFixture: string | null;
-  fixturesView: boolean;
   siteUrl: string;
 }) {
   const [venueRows, fixtures, specials] = await Promise.all([
@@ -409,8 +396,6 @@ async function WatchOnlyCityPage({
           venueCount: venues.length,
         })}
         sourcePage={sourcePage}
-        initialFixture={initialFixture}
-        fixturesView={fixturesView}
         usedCityFallback={false}
         fallbackSuburb={null}
         fallbackCity={null}
@@ -586,13 +571,9 @@ export async function generateIntentMetadata(
 export async function IntentSeoPage({
   intent,
   route,
-  initialFixture = null,
-  fixturesView = false,
 }: {
   intent: IntentKind;
   route: string[] | undefined;
-  initialFixture?: string | null;
-  fixturesView?: boolean;
 }) {
   const resolved = resolveIntentRoute(route);
   const siteUrl = getSiteBaseUrl();
@@ -629,14 +610,7 @@ export async function IntentSeoPage({
     if (intent === "watch") {
       const location = await getLocationBySlug(resolved.activitySlug);
       if (location) {
-        return (
-          <WatchOnlyCityPage
-            location={location}
-            initialFixture={initialFixture}
-            fixturesView={fixturesView}
-            siteUrl={siteUrl}
-          />
-        );
+        return <WatchOnlyCityPage location={location} siteUrl={siteUrl} />;
       }
     }
     notFound();
@@ -668,10 +642,12 @@ export async function IntentSeoPage({
           activitySlug={activity.slug}
         />
         {intent === "watch" ? (
-          <SportComingUp
-            sportSlug={activity.sportSlug}
-            activityName={activity.name}
-          />
+          <Suspense fallback={null}>
+            <SportComingUp
+              sportSlug={activity.sportSlug}
+              activityName={activity.name}
+            />
+          </Suspense>
         ) : null}
         <IntentSportCities
           intent={intent}
@@ -816,8 +792,6 @@ export async function IntentSeoPage({
           sports={citySports}
           matrix={matrix}
           sourcePage={intentPath(intent, activity.slug, location.slug)}
-          initialFixture={initialFixture}
-          fixturesView={fixturesView}
           usedCityFallback={results.usedCityFallback}
           fallbackSuburb={results.suburbTitle}
           fallbackCity={results.cityTitle}

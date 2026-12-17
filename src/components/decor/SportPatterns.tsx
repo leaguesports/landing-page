@@ -47,8 +47,10 @@ export function IconPattern({
   gap?: number;
   className?: string;
 }) {
-  const cols = 18;
-  const rows = 12;
+  // Dense enough for the sporty wash; keep the grid modest so Watch/Play
+  // RSC payloads stay lean on soft navigation.
+  const cols = 10;
+  const rows = 6;
   return (
     <div
       aria-hidden

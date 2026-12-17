@@ -286,6 +286,13 @@ export async function listPlaySports(): Promise<IntentChoice[]> {
   return (sports ?? []).filter((item) => item.slug);
 }
 
+/**
+ * Suburbs that have at least one matching venue for this activity.
+ *
+ * Starts from venues (indexed filter) and collects location refs, instead of
+ * a nested `count(*[_type == "venue" …])` per suburb — that pattern was the
+ * multi-second cold path on Watch/Play sport landings.
+ */
 export async function listLocationsForActivity(
   intent: IntentKind,
   activity: IntentActivity,
@@ -298,18 +305,27 @@ export async function listLocationsForActivity(
       ? `count((broadcasts[]->slug.current)[@ in $sportSlugs]) > 0`
       : `count((sports[]->slug.current)[@ in $sportSlugs]) > 0`;
 
+  const locationIds = await sanityClient.fetch<(string | null)[]>(
+    `array::unique(
+      *[_type == "venue" && ${refFilter}]{
+        "ids": [
+          location._ref,
+          location->parent._ref,
+          address.suburb._ref,
+          address.city._ref
+        ]
+      }.ids[]
+    )`,
+    { sportSlugs },
+  );
+
+  const ids = (locationIds ?? []).filter(
+    (id): id is string => typeof id === "string" && id.length > 0,
+  );
+  if (ids.length === 0) return [];
+
   return sanityClient.fetch<IntentLocation[]>(
-    `*[_type == "location" && type == "suburb" && (
-      count(*[_type == "venue" &&
-        ${refFilter} &&
-        (
-          location->_id == ^._id ||
-          location->parent->_id == ^._id ||
-          address.suburb._ref == ^._id ||
-          address.city._ref == ^._id
-        )
-      ]) > 0
-    )] | order(title asc) {
+    `*[_type == "location" && type == "suburb" && _id in $ids] | order(title asc) {
       "id": _id,
       "slug": slug.current,
       "title": title,
@@ -317,7 +333,7 @@ export async function listLocationsForActivity(
       "parentSlug": parent->slug.current,
       "parentTitle": parent->title,
     }`,
-    { sportSlugs },
+    { ids },
   );
 }
 

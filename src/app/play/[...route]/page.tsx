@@ -4,6 +4,9 @@ import {
 } from "@/components/intent/IntentSeoPage";
 import type { Metadata } from "next";
 
+/** Sanity venue edits go live without a redeploy. */
+export const revalidate = 300;
+
 type PlayRouteParams = { route: string[] };
 
 export async function generateMetadata({
