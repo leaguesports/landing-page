@@ -16,8 +16,20 @@ Set these on the Vercel project (Production):
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | optional | Google Analytics id |
 | `ABLY_API_KEY` | if padel realtime is used | Ably API key |
 | `SANITY_API_TOKEN` | if venue claim writes | Sanity write token |
+| `GITHUB_WEBHOOK_SECRET` | if GitHub PR webhooks | Shared secret for `POST /api/webhooks/github` (HMAC `X-Hub-Signature-256`) |
+| `GITHUB_WEBHOOK_FORWARD_URL` | optional | When set, parsed webhook payloads are POSTed here as JSON (for downstream automation) |
 
 Do **not** set `NEXT_PUBLIC_API_URL` to `https://leaguesports.co.za` — that loops the `/api` proxy.
+
+## GitHub pull request webhooks (Hookdeck)
+
+`POST /api/webhooks/github` verifies GitHub’s signature on the raw body, handles **Pull requests** and **Pull request reviews**, logs a structured line (with `X-GitHub-Delivery` for idempotency), and optionally forwards JSON to `GITHUB_WEBHOOK_FORWARD_URL`. Unsigned or mis-signed requests are rejected; if `GITHUB_WEBHOOK_SECRET` is unset, the route returns 503 and does not process events.
+
+Setup is done by the site owner (not automated by this repo):
+
+1. **Hookdeck** — Create a connection with a GitHub source and destination = this app’s webhook URL: production `https://leaguesports.co.za/api/webhooks/github`. For local dev, run the [Hookdeck CLI](https://hookdeck.com/docs/cli): `hookdeck listen 3000 github` and use the CLI source URL as the GitHub webhook URL.
+2. **GitHub** — In the repo **Settings → Webhooks**, add the Hookdeck source URL, content type `application/json`, the same secret as `GITHUB_WEBHOOK_SECRET`, and subscribe to **Pull requests** and **Pull request reviews**.
+3. **Hosting** — Set `GITHUB_WEBHOOK_SECRET` in Vercel (or your host) to that same secret.
 
 The hardcoded production Railway origin is a fallback **only** when `VERCEL_ENV=production`. Vercel Preview and local `next dev` without `API_ORIGIN` / `RAILWAY_API_URL` / `NEXT_PUBLIC_API_URL` do not proxy or server-fetch production.
 
