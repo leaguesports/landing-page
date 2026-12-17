@@ -274,7 +274,11 @@ function resolveSides(input: {
   away: WatchFixtureSide | null;
   sidesSource: WatchFixtureFace["sidesSource"];
 } {
-  const teams = (input.teams ?? []).filter((team) => team.name.trim());
+  // CMS can return null team refs (deleted or unpublished teams).
+  const teams = (input.teams ?? []).filter(
+    (team): team is WatchFixtureTeamHint =>
+      Boolean(team && typeof team.name === "string" && team.name.trim()),
+  );
   if (teams.length >= 2) {
     return {
       home: sideFrom(teams[0]!.name.trim(), teams[0]),
