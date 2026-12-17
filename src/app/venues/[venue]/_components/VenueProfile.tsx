@@ -216,11 +216,16 @@ function VenueHeroPhoto({
         )}
       </div>
       {rest.length > 0 ? (
-        <ul className="absolute -bottom-8 left-2 flex gap-2 sm:-left-10">
+        <ul
+          className="absolute right-4 -bottom-8 left-4 grid gap-2 rounded-2xl bg-white p-2 sm:right-auto sm:-left-10"
+          style={{
+            gridTemplateColumns: `repeat(${rest.length}, minmax(0, 1fr))`,
+          }}
+        >
           {rest.map((thumb) => (
             <li
               key={thumb.url}
-              className="relative h-20 w-24 overflow-hidden rounded-xl ring-4 ring-white sm:h-24 sm:w-32"
+              className="relative aspect-[4/3] overflow-hidden rounded-xl sm:w-32"
             >
               <VenuePhoto src={thumb.url} alt={thumb.alt} sizes="8rem" />
             </li>
