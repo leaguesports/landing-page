@@ -205,14 +205,54 @@ export async function GuideDetail({ guide }: { guide: Guide }) {
 
       <section id="content" className="scroll-mt-24 py-12 sm:py-16">
         <div
-          className={`${wrap} lg:grid lg:grid-cols-[15rem_minmax(0,48rem)] lg:justify-center lg:gap-16`}
+          className={`${wrap} lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16`}
         >
-          <aside className="hidden lg:block">
-            <div className="sticky top-24">
+          <aside className="hidden lg:order-2 lg:block">
+            <div className="sticky top-24 space-y-8">
               <GuideToc headings={headings} variant="rail" />
+              <div
+                className="relative overflow-hidden rounded-3xl bg-[#0b0f0c] p-6 text-white"
+                data-cta-slot={midSlot}
+              >
+                <IconPattern
+                  color="#3dff8a"
+                  opacity={0.08}
+                  size={22}
+                  gap={50}
+                />
+                <p className={`${kitType} relative text-3xl leading-[0.9]`}>
+                  {intent === "watch" ? (
+                    <>
+                      Where&apos;s it
+                      <br />
+                      showing?
+                    </>
+                  ) : (
+                    <>
+                      Find a
+                      <br />
+                      game.
+                    </>
+                  )}
+                </p>
+                <p className="relative mt-2 mb-5 text-sm font-semibold text-white/70">
+                  {intent === "watch"
+                    ? "Check which venues are screening the next big game."
+                    : "Courts, clubs and venues near you."}
+                </p>
+                <div className="relative">
+                  <CtaPair
+                    matrix={matrix}
+                    slot={midSlot}
+                    tone={tone}
+                    sport={sport}
+                    slug={guide.slug}
+                  />
+                </div>
+              </div>
             </div>
           </aside>
-          <div className="min-w-0 [&_[data-guide-kicker]+p]:text-lg [&_[data-guide-kicker]+p]:leading-relaxed [&_[data-guide-kicker]+p]:font-semibold [&_[data-guide-kicker]+p]:text-zinc-950 sm:[&_[data-guide-kicker]+p]:text-xl">
+          <div className="min-w-0 lg:order-1 [&_[data-guide-kicker]+p]:text-lg [&_[data-guide-kicker]+p]:leading-relaxed [&_[data-guide-kicker]+p]:font-semibold [&_[data-guide-kicker]+p]:text-zinc-950 sm:[&_[data-guide-kicker]+p]:text-xl">
             <div className="lg:hidden">
               <GuideToc headings={headings} />
             </div>
