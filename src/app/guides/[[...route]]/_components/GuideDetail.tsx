@@ -205,7 +205,7 @@ export async function GuideDetail({ guide }: { guide: Guide }) {
 
       <section id="content" className="scroll-mt-24 py-12 sm:py-16">
         <div
-          className={`${wrap} lg:grid lg:grid-cols-[15rem_minmax(0,48rem)] lg:justify-center lg:gap-16`}
+          className={`${wrap} lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-16`}
         >
           <aside className="hidden lg:block">
             <div className="sticky top-24">
