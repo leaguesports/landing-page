@@ -398,7 +398,17 @@ export async function buildSitemapBucket(
     }
     case "events": {
       const fixtures = await loadSourceRows(source.getFixtures, []);
-      return dedupeSitemapEntries(fixtureSitemapRoutes(origin, fixtures, now));
+      const { listCatalogEvents } = await import(
+        "../../lib/attend-events/catalog.ts"
+      );
+      const catalog = listCatalogEvents({ now }).map((event) => ({
+        slug: event.slug,
+        startsAt: event.startsAt,
+        updatedAt: `${event.lastChecked}T00:00:00.000Z`,
+      }));
+      return dedupeSitemapEntries(
+        fixtureSitemapRoutes(origin, [...fixtures, ...catalog], now),
+      );
     }
     case "guides": {
       const guides = await loadSourceRows(source.getGuides, []);

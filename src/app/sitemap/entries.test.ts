@@ -419,17 +419,23 @@ describe("modular sitemap buckets", () => {
     );
 
     const events = await buildSitemapBucket("events", options);
-    assert.deepEqual(
-      events.map((row) => ({
-        url: row.url,
-        lastModified: row.lastModified.toISOString(),
-      })),
-      [
-        {
-          url: `${ORIGIN}/events/springboks-vs-all-blacks-2026-09-06`,
-          lastModified: "2026-09-01T12:00:00.000Z",
-        },
-      ],
+    const eventRows = events.map((row) => ({
+      url: row.url,
+      lastModified: row.lastModified.toISOString(),
+    }));
+    assert.deepEqual(eventRows[0], {
+      url: `${ORIGIN}/events/springboks-vs-all-blacks-2026-09-06`,
+      lastModified: "2026-09-01T12:00:00.000Z",
+    });
+    assert.ok(
+      eventRows.some(
+        (row) => row.url === `${ORIGIN}/events/2027-michelin-24h-kyalami`,
+      ),
+    );
+    assert.ok(
+      eventRows.some(
+        (row) => row.url === `${ORIGIN}/events/2027-cape-town-cycle-tour`,
+      ),
     );
 
     const guides = await buildSitemapBucket("guides", options);
