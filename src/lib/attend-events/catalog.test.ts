@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   CATALOG_EVENTS,
+  catalogDateStub,
   catalogSportsForLane,
   findCatalogEvent,
   formatCatalogDates,
@@ -84,5 +85,15 @@ describe("catalog events", () => {
     const kyalami = findCatalogEvent("2027-michelin-24h-kyalami");
     assert.ok(kyalami);
     assert.equal(formatCatalogDates(kyalami), "8–10 Jan 2027");
+    assert.deepEqual(catalogDateStub(kyalami), { lead: "8–10", sub: "JAN" });
+  });
+
+  it("keeps a cross-month stub short enough for the ticket", () => {
+    const oceans = findCatalogEvent("2027-two-oceans-marathon");
+    assert.ok(oceans);
+    assert.deepEqual(catalogDateStub(oceans), {
+      lead: "31–4",
+      sub: "MAR–APR",
+    });
   });
 });

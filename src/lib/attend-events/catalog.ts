@@ -86,6 +86,34 @@ export function catalogSportName(
   return events.find((event) => event.sportSlug === slug)?.sportName ?? null;
 }
 
+/** Compact date for the ticket stub: "8–10" over "JAN". */
+export function catalogDateStub(
+  event: Pick<CatalogEvent, "startsOn" | "endsOn">,
+): { lead: string; sub: string } {
+  const startDay = String(Number(event.startsOn.slice(8, 10)));
+  const endDay = String(Number(event.endsOn.slice(8, 10)));
+  const startMonth = monthShort(event.startsOn);
+  const endMonth = monthShort(event.endsOn);
+  if (event.startsOn === event.endsOn) {
+    return { lead: startDay, sub: startMonth };
+  }
+  if (event.startsOn.slice(0, 7) === event.endsOn.slice(0, 7)) {
+    return { lead: `${startDay}–${endDay}`, sub: startMonth };
+  }
+  return { lead: `${startDay}–${endDay}`, sub: `${startMonth}–${endMonth}` };
+}
+
+function monthShort(day: string): string {
+  const parsed = new Date(`${day}T12:00:00+02:00`);
+  if (Number.isNaN(parsed.getTime())) return day;
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Africa/Johannesburg",
+    month: "short",
+  })
+    .format(parsed)
+    .toUpperCase();
+}
+
 export function formatCatalogDates(
   event: Pick<CatalogEvent, "startsOn" | "endsOn">,
 ): string {

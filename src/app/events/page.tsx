@@ -1,4 +1,7 @@
-import { CatalogEventList } from "@/components/events/CatalogEventList";
+import {
+  CatalogEventList,
+  FeaturedCatalogEvent,
+} from "@/components/events/CatalogEventList";
 import { EventsCityFilter } from "@/components/events/EventsCityFilter";
 import { EventsLaneFilter } from "@/components/events/EventsLaneFilter";
 import { EventsSportFilter } from "@/components/events/EventsSportFilter";
@@ -134,7 +137,12 @@ export default async function EventsPage({
                 </Link>
               </div>
             ) : (
-              <CatalogEventList events={events} />
+              <div className="space-y-6">
+                <FeaturedCatalogEvent event={events[0]!} />
+                {events.length > 1 ? (
+                  <CatalogEventList events={events.slice(1)} />
+                ) : null}
+              </div>
             )}
           </div>
         </section>
@@ -265,16 +273,18 @@ export default async function EventsPage({
                   broadcast list.
                 </p>
               </div>
-              <div className="flex gap-4 text-sm font-medium">
+              <div className="flex gap-4 text-sm font-black uppercase italic">
                 <Link
                   href={eventsListHref({ kind: "attend" })}
-                  className="text-sky-800 hover:text-zinc-950"
+                  className="underline decoration-4 underline-offset-4"
+                  style={{ textDecorationColor: "var(--color-brand)" }}
                 >
                   Attend
                 </Link>
                 <Link
                   href={eventsListHref({ kind: "enter" })}
-                  className="text-sky-800 hover:text-zinc-950"
+                  className="underline decoration-4 underline-offset-4"
+                  style={{ textDecorationColor: "var(--color-brand)" }}
                 >
                   Enter
                 </Link>
