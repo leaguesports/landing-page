@@ -2,7 +2,7 @@ import {
   EVENTS_CITY_FILTERS,
   type EventsCityCode,
 } from "@/lib/sports/events-city";
-import { eventsListHref } from "@/lib/events/scope";
+import { eventsListHref, type EventsListKind } from "@/lib/events/scope";
 import Link from "next/link";
 
 function chipClass(active: boolean): string {
@@ -16,17 +16,19 @@ function chipClass(active: boolean): string {
 export function EventsCityFilter({
   city,
   sport,
+  kind,
 }: {
   city: EventsCityCode | null;
   sport?: string | null;
+  kind?: EventsListKind | null;
 }) {
   return (
     <nav
-      aria-label="Filter fixtures by city"
+      aria-label="Filter events by city"
       className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       <Link
-        href={eventsListHref({ sport })}
+        href={eventsListHref({ sport, kind })}
         className={chipClass(city === null)}
       >
         All cities
@@ -34,7 +36,7 @@ export function EventsCityFilter({
       {EVENTS_CITY_FILTERS.map((item) => (
         <Link
           key={item.code}
-          href={eventsListHref({ sport, city: item.code })}
+          href={eventsListHref({ sport, city: item.code, kind })}
           className={chipClass(city === item.code)}
         >
           {item.label}

@@ -161,8 +161,8 @@ export function SectionHead({
   note?: string | null;
 }) {
   return (
-    <div className="flex items-end justify-between gap-4">
-      <div>
+    <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+      <div className="min-w-0">
         <h2 className={h2}>{title}</h2>
         {note ? (
           <p className="mt-2 text-sm font-semibold opacity-60">{note}</p>
@@ -171,7 +171,7 @@ export function SectionHead({
       {link ? (
         <Link
           href={link[1]}
-          className="shrink-0 text-sm font-black uppercase italic underline decoration-4 underline-offset-4"
+          className="text-sm font-black uppercase italic underline decoration-4 underline-offset-4 sm:shrink-0"
           style={{ textDecorationColor: k.main }}
         >
           {link[0]}

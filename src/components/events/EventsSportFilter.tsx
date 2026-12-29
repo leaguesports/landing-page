@@ -12,7 +12,7 @@ function chipClass(active: boolean): string {
 export function EventsSportFilter({ chips }: { chips: EventsSportChip[] }) {
   return (
     <nav
-      aria-label="Filter fixtures by sport"
+      aria-label="Filter events by sport"
       className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
       {chips.map((chip) => (

@@ -17,6 +17,8 @@ import {
   kitType,
   wrap,
 } from "@/components/follow/FollowKit";
+import { CatalogEventList } from "@/components/events/CatalogEventList";
+import { listCatalogEvents } from "@/lib/attend-events/catalog";
 import { eventsListHref } from "@/lib/events/scope";
 import {
   breadcrumbJsonLd,
@@ -72,7 +74,11 @@ export default async function SportPage({ params }: Params) {
   );
   const nextSeries = next ? data.fixtureSeries[next.key] : null;
 
+  const attendEvents = listCatalogEvents({ lane: "attend", sport: data.slug });
+  const enterEvents = listCatalogEvents({ lane: "enter", sport: data.slug });
   const tabs: [string, string][] = [["Fixtures", "fixtures"]];
+  if (attendEvents.length) tabs.push(["Attend", "attend"]);
+  if (enterEvents.length) tabs.push(["Enter", "enter"]);
   if (data.series.length) tabs.push(["Competitions", "competitions"]);
   if (data.results.length) tabs.push(["Results", "results"]);
   if (data.cities.length) tabs.push(["Where to watch", "where-to-watch"]);
@@ -223,6 +229,32 @@ export default async function SportPage({ params }: Params) {
           <EmptyFixtures name={lower} />
         )}
       </section>
+
+      {attendEvents.length ? (
+        <section id="attend" className={`${wrap} scroll-mt-24 pt-16`}>
+          <SectionHead
+            title="Attend"
+            note={`Spectator ${lower} events, with dates, venues, and how to get there.`}
+            link={[`All ${lower} events to attend`, eventsListHref({ kind: "attend", sport: data.slug })]}
+          />
+          <div className="mt-6">
+            <CatalogEventList events={attendEvents} />
+          </div>
+        </section>
+      ) : null}
+
+      {enterEvents.length ? (
+        <section id="enter" className={`${wrap} scroll-mt-24 pt-16`}>
+          <SectionHead
+            title="Enter"
+            note={`Races and tours in ${lower} that you can enter.`}
+            link={[`All ${lower} events to enter`, eventsListHref({ kind: "enter", sport: data.slug })]}
+          />
+          <div className="mt-6">
+            <CatalogEventList events={enterEvents} />
+          </div>
+        </section>
+      ) : null}
 
       {/* COMPETITIONS */}
       {data.series.length ? (

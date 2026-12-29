@@ -1,4 +1,6 @@
 import { DeepLinkRecovery } from "@/components/conversion/DeepLinkRecovery";
+import { findCatalogEvent, listCatalogEvents } from "@/lib/attend-events/catalog";
+import { CatalogEventArticle } from "./_components/CatalogEventArticle";
 import { EventArticle } from "./_components/EventArticle";
 import { resolveFixturePageFaqs } from "@/lib/events/fixtureFaqs";
 import { isFixtureIndexable } from "@/lib/events/index-bar";
@@ -58,6 +60,27 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const catalogEvent = findCatalogEvent(slug);
+  if (catalogEvent) {
+    const canonical = `/events/${catalogEvent.slug}`;
+    return {
+      title: metadataTitle(catalogEvent.seoTitle),
+      description: catalogEvent.seoDescription,
+      alternates: { canonical },
+      openGraph: {
+        title: catalogEvent.seoTitle,
+        description: catalogEvent.seoDescription,
+        url: `${getSiteBaseUrl()}${canonical}`,
+        type: "website",
+        locale: "en_ZA",
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: catalogEvent.seoTitle,
+        description: catalogEvent.seoDescription,
+      },
+    };
+  }
   const weekendPrefetch = isOpenF1EventSlug(slug)
     ? getOpenF1WeekendByEventSlug(slug)
     : Promise.resolve(null);
@@ -144,11 +167,17 @@ export async function generateStaticParams() {
       slugs.add(slug);
     }
   }
+  for (const event of listCatalogEvents({ includePast: true })) {
+    slugs.add(event.slug);
+  }
   return [...slugs].map((slug) => ({ slug }));
 }
 
 export default async function EventFixturePage({ params }: PageProps) {
   const { slug } = await params;
+  const catalogEvent = findCatalogEvent(slug);
+  if (catalogEvent) return <CatalogEventArticle event={catalogEvent} />;
+
   const weekendPrefetch = isOpenF1EventSlug(slug)
     ? getOpenF1WeekendByEventSlug(slug)
     : Promise.resolve(null);

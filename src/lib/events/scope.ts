@@ -27,9 +27,13 @@ export const EVENTS_DATE_GROUP_LABELS: Record<EventsDateGroupId, string> = {
   later: "Later",
 };
 
+export type EventsListKind = "broadcasts" | "attend" | "enter";
+
 export type EventsListParams = {
   sport?: string | null;
   city?: EventsCityCode | null;
+  /** Omitted or `broadcasts` keeps the current `/events` fixture URLs. */
+  kind?: EventsListKind | null;
 };
 
 export type EventsDateGroup<T> = {
@@ -93,6 +97,8 @@ export function eventsSportChipSports(
 
 export function eventsListHref(input: EventsListParams = {}): string {
   const params = new URLSearchParams();
+  const kind = input.kind?.trim();
+  if (kind && kind !== "broadcasts") params.set("kind", kind);
   const sport = input.sport?.trim();
   if (sport && sport !== ALL_SPORTS_SLUG) params.set("sport", sport);
   if (input.city) params.set("city", input.city);

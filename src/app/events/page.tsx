@@ -1,10 +1,23 @@
+import {
+  CatalogEventList,
+  FeaturedCatalogEvent,
+} from "@/components/events/CatalogEventList";
 import { EventsCityFilter } from "@/components/events/EventsCityFilter";
+import { EventsLaneFilter } from "@/components/events/EventsLaneFilter";
 import { EventsSportFilter } from "@/components/events/EventsSportFilter";
 import { ComingUpRow, FeaturedMatch } from "@/components/home/HomeLanding";
+import { listCatalogEvents } from "@/lib/attend-events/catalog";
 import {
   buildEventsItemListJsonLd,
   eventsHubKeywords,
 } from "@/lib/events/hub-seo";
+import {
+  eventLaneCopy,
+  isCatalogLane,
+  laneSportChips,
+  parseEventsListSport,
+  resolveEventLane,
+} from "@/lib/events/lanes";
 import {
   eventsListCopy,
   eventsListHref,
@@ -12,7 +25,6 @@ import {
   eventsSportName,
   filterFixturesBySport,
   groupFixturesByDate,
-  parseEventsSportParam,
 } from "@/lib/events/scope";
 import { getSiteBaseUrl } from "@/lib/site-url";
 import {
@@ -31,7 +43,15 @@ export const revalidate = 300;
 type EventsSearchParams = {
   city?: string | string[];
   sport?: string | string[];
+  kind?: string | string[];
 };
+
+function readListParams(params: EventsSearchParams) {
+  const sport = parseEventsListSport(params.sport);
+  const city = parseEventsCityParam(params.city);
+  const lane = resolveEventLane({ kind: params.kind });
+  return { sport, city, lane };
+}
 
 export async function generateMetadata({
   searchParams,
@@ -39,8 +59,15 @@ export async function generateMetadata({
   searchParams: Promise<EventsSearchParams>;
 }): Promise<Metadata> {
   const params = await searchParams;
-  const sport = parseEventsSportParam(params.sport);
-  const city = parseEventsCityParam(params.city);
+  const { sport, city, lane } = readListParams(params);
+  if (isCatalogLane(lane)) {
+    const copy = eventLaneCopy({
+      lane,
+      sport,
+      cityLabel: eventsCityLabel(city),
+    });
+    return { title: copy.title, description: copy.description };
+  }
   const copy = eventsListCopy({ sport, city });
   return {
     title: copy.title,
@@ -58,9 +85,71 @@ export default async function EventsPage({
   searchParams: Promise<EventsSearchParams>;
 }) {
   const params = await searchParams;
-  const sport = parseEventsSportParam(params.sport);
-  const city = parseEventsCityParam(params.city);
+  const { sport, city, lane } = readListParams(params);
   const cityName = eventsCityLabel(city);
+  const catalogLane = isCatalogLane(lane);
+
+  if (catalogLane) {
+    const copy = eventLaneCopy({ lane, sport, cityLabel: cityName });
+    const events = listCatalogEvents({ lane, sport, city });
+    const chips = laneSportChips({
+      lane,
+      sport,
+      city,
+      hrefFor: (nextSport) =>
+        eventsListHref({ kind: lane, sport: nextSport, city }),
+    });
+
+    return (
+      <div className="min-h-screen bg-white text-zinc-950">
+        <section className="relative overflow-hidden border-b border-zinc-100 bg-white px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+          <KitBackdrop />
+          <div className="relative mx-auto max-w-7xl">
+            <p className="kit-pill mb-4">What&apos;s on</p>
+            <h1 className="font-display kit text-5xl text-zinc-950 sm:text-6xl">
+              {copy.heading}
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
+              {copy.sub}
+            </p>
+            <div className="mt-6 space-y-3">
+              <EventsLaneFilter lane={lane} sport={sport} city={city} />
+              <EventsSportFilter chips={chips} />
+              <EventsCityFilter city={city} sport={sport} kind={lane} />
+            </div>
+          </div>
+        </section>
+
+        <section className="px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            {events.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-zinc-200 bg-white px-5 py-10 text-center">
+                <p className="text-sm leading-relaxed text-zinc-600">
+                  {lane === "enter"
+                    ? "No upcoming events to enter match this filter yet."
+                    : "No upcoming events to attend match this filter yet."}
+                </p>
+                <Link
+                  href={eventsListHref({ kind: lane })}
+                  className="mt-5 inline-flex min-h-10 items-center justify-center text-sm font-medium text-sky-800 hover:text-zinc-950"
+                >
+                  {lane === "enter" ? "All events to enter" : "All events to attend"}
+                </Link>
+              </div>
+            ) : (
+              <div className="space-y-6">
+                <FeaturedCatalogEvent event={events[0]!} />
+                {events.length > 1 ? (
+                  <CatalogEventList events={events.slice(1)} />
+                ) : null}
+              </div>
+            )}
+          </div>
+        </section>
+      </div>
+    );
+  }
+
   const copy = eventsListCopy({ sport, city });
   const chips = eventsSportChips({ sport, city });
   const allFixtures = await getUpcomingFixtures({ limit: 24 });
@@ -79,6 +168,7 @@ export default async function EventsPage({
     siteUrl: getSiteBaseUrl(),
     fixtures,
   });
+  const nearby = listCatalogEvents({ now }).slice(0, 3);
 
   return (
     <div className="min-h-screen bg-white text-zinc-950">
@@ -89,9 +179,7 @@ export default async function EventsPage({
       <section className="relative overflow-hidden border-b border-zinc-100 bg-white px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <KitBackdrop />
         <div className="relative mx-auto max-w-7xl">
-          <p className="kit-pill mb-4">
-            What&apos;s on
-          </p>
+          <p className="kit-pill mb-4">What&apos;s on</p>
           <h1 className="font-display kit text-5xl text-zinc-950 sm:text-6xl">
             {copy.heading}
           </h1>
@@ -100,8 +188,9 @@ export default async function EventsPage({
           </p>
 
           <div className="mt-6 space-y-3">
+            <EventsLaneFilter lane="broadcasts" sport={sport} city={city} />
             <EventsSportFilter chips={chips} />
-            <EventsCityFilter city={city} sport={sport} />
+            <EventsCityFilter city={city} sport={sport} kind="broadcasts" />
           </div>
         </div>
       </section>
@@ -135,6 +224,24 @@ export default async function EventsPage({
                   {city && sport ? "All cities" : "All events"}
                 </Link>
               ) : null}
+              {sport &&
+              listCatalogEvents({ lane: "attend", sport, city }).length > 0 ? (
+                <Link
+                  href={eventsListHref({ kind: "attend", sport, city })}
+                  className="mt-3 inline-flex min-h-10 items-center justify-center text-sm font-medium text-sky-800 hover:text-zinc-950"
+                >
+                  See {eventsSportName(sport)?.toLowerCase() ?? sport} events to attend
+                </Link>
+              ) : null}
+              {sport &&
+              listCatalogEvents({ lane: "enter", sport, city }).length > 0 ? (
+                <Link
+                  href={eventsListHref({ kind: "enter", sport, city })}
+                  className="mt-3 inline-flex min-h-10 items-center justify-center text-sm font-medium text-sky-800 hover:text-zinc-950"
+                >
+                  See events to enter
+                </Link>
+              ) : null}
             </div>
           ) : list.length === 0 ? null : (
             <div className="space-y-8">
@@ -153,6 +260,41 @@ export default async function EventsPage({
             </div>
           )}
         </div>
+
+        {nearby.length > 0 && !sport && !city ? (
+          <div className="mx-auto mt-12 max-w-7xl border-t border-zinc-100 pt-8">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="font-display text-2xl text-zinc-950">
+                  Go or enter
+                </h2>
+                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-zinc-600">
+                  Spectator days and races you can enter, separate from the
+                  broadcast list.
+                </p>
+              </div>
+              <div className="flex gap-4 text-sm font-black uppercase italic">
+                <Link
+                  href={eventsListHref({ kind: "attend" })}
+                  className="underline decoration-4 underline-offset-4"
+                  style={{ textDecorationColor: "var(--color-brand)" }}
+                >
+                  Attend
+                </Link>
+                <Link
+                  href={eventsListHref({ kind: "enter" })}
+                  className="underline decoration-4 underline-offset-4"
+                  style={{ textDecorationColor: "var(--color-brand)" }}
+                >
+                  Enter
+                </Link>
+              </div>
+            </div>
+            <div className="mt-2">
+              <CatalogEventList events={nearby} />
+            </div>
+          </div>
+        ) : null}
       </section>
     </div>
   );
