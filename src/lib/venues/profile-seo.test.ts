@@ -105,7 +105,7 @@ describe("venue profile copy", () => {
     assert.match(venueProfileLede(court), /play padel/);
     assert.match(venueProfileLede(court), /2 outdoor courts/);
     const about = venueProfileAbout(court.description);
-    assert.equal(about[0]?.includes("0821234567"), false);
+    assert.equal(about[0]?.text.includes("0821234567"), false);
     assert.match(venueProfileFaqs(court)[1]?.answer ?? "", /2 outdoor courts/);
   });
 
@@ -143,10 +143,37 @@ describe("venue profile copy", () => {
     ]);
     assert.equal(venueDirectoryLinks(court)[0]?.label, "Padel");
     assert.equal(
-      venueProfileAbout(sportsBar.description).some((line) => /playtomic/i.test(line)),
+      venueProfileAbout(sportsBar.description).some((block) => /playtomic/i.test(block.text)),
       false,
     );
     assert.match(venueProfileFaqs(sportsBar)[0]?.answer ?? "", /Cradock Ave/);
+  });
+
+  it("shows the whole description: prices, limits, and hours past the fourth sentence", () => {
+    const block = (text: string, extra = {}, marks: string[] = []) => ({
+      _type: "block",
+      style: "normal",
+      children: [{ _type: "span", text, marks }],
+      ...extra,
+    });
+    const about = venueProfileAbout([
+      block("Looking for karting? It is at the mall. Races from R150. Book first."),
+      block("Pricing & laps", {}, ["strong"]),
+      block("5-minute race: R150", { listItem: "bullet" }),
+      block("Book via WhatsApp on +27 72 999 0290. Drivers must be 10 years or older."),
+      block("Open Monday 10:00–20:00."),
+      block("Phone +27 64 978 0862 | a@example.com | https://example.com/"),
+      block("Empty heading", {}, ["strong"]),
+    ]);
+    assert.deepEqual(about.map((item) => item.kind), [
+      "paragraph",
+      "heading",
+      "item",
+      "paragraph",
+      "paragraph",
+    ]);
+    assert.equal(about[3]?.text, "Book via WhatsApp. Drivers must be 10 years or older.");
+    assert.equal(about[4]?.text, "Open Monday 10:00–20:00.");
   });
 
   it("uses Sanity metadata for the title and description when it is set", () => {

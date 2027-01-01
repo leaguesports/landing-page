@@ -180,6 +180,7 @@ export const VENUE_PROJECTION = `
   "has_parking": coalesce(amenities.has_parking, has_parking),
   "is_verified": select(defined(is_verified) => is_verified, isVerified),
   claim_status,
+  openingHours,
   rating,
   latitude,
   longitude,

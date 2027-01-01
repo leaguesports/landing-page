@@ -75,8 +75,15 @@ export type VenuePlaySport = {
   name: string;
 };
 
-type PortableSpan = { text?: string | null };
-type PortableBlock = { children?: PortableSpan[] | null };
+type PortableSpan = { text?: string | null; marks?: string[] | null };
+type PortableBlock = {
+  children?: PortableSpan[] | null;
+  listItem?: string | null;
+  style?: string | null;
+};
+
+/** "Phone +27 … | email | website". The contact links already carry these. */
+const CONTACT_LINE = /^(phone|tel|call|whatsapp|email)\b[^|]*\|/i;
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -244,11 +251,13 @@ function stripPhoneNumbers(sentence: string): string {
     const digits = match.replace(/\D/g, "");
     return digits.length >= 9 ? " " : match;
   });
-  return stripped
+  const clean = stripped
     .replace(/\(\s*\)/g, "")
     .replace(/\s{2,}/g, " ")
     .replace(/\s+([,.;:!?])/g, "$1")
     .trim();
+  // "via WhatsApp on +27 …." must not end up as "via WhatsApp on."
+  return stripped === sentence ? clean : clean.replace(/\s+(?:on|at)(?=[.,;!?]|$)/gi, "");
 }
 
 /**
@@ -260,6 +269,56 @@ export function venueCustomerSentences(description: unknown): string[] {
     .filter((sentence) => !isPublishNote(sentence))
     .map((sentence) => stripPhoneNumbers(sentence).replace(/\s+/g, " ").trim())
     .filter(Boolean);
+}
+
+export type VenueAboutBlock = {
+  kind: "heading" | "paragraph" | "item";
+  text: string;
+};
+
+/** Short label such as "Pricing & laps": one bold-only line with no end punctuation. */
+function isLabelBlock(block: PortableBlock, text: string): boolean {
+  if (/^h[1-6]$/.test(block.style ?? "")) return true;
+  const spans = (block.children ?? []).filter((span) => span?.text?.trim());
+  return (
+    text.length <= 60 &&
+    !/[.!?:]$/.test(text) &&
+    spans.length > 0 &&
+    spans.every((span) => span.marks?.includes("strong"))
+  );
+}
+
+/**
+ * The whole customer description, block by block, so prices, hours, and
+ * rules are not cut. Publish notes and phone numbers are still removed.
+ */
+export function venueCustomerBlocks(description: unknown): VenueAboutBlock[] {
+  const source: unknown[] = Array.isArray(description)
+    ? description
+    : typeof description === "string"
+      ? description
+          .split(/\n+/)
+          .map((text) => ({ children: [{ text }] }))
+      : [];
+  const blocks: VenueAboutBlock[] = [];
+  for (const raw of source) {
+    if (!raw || typeof raw !== "object") continue;
+    const block = raw as PortableBlock;
+    const text = venueCustomerSentences([block]).join(" ");
+    if (!text || CONTACT_LINE.test(text)) continue;
+    const kind = block.listItem
+      ? "item"
+      : isLabelBlock(block, text)
+        ? "heading"
+        : "paragraph";
+    blocks.push({ kind, text });
+  }
+  // A heading with nothing under it says nothing.
+  return blocks.filter(
+    (block, index) =>
+      block.kind !== "heading" ||
+      (blocks[index + 1] !== undefined && blocks[index + 1]!.kind !== "heading"),
+  );
 }
 
 /** First customer sentence. */
@@ -570,11 +629,18 @@ export function venueStartMatchLabel(sportName: string): string {
   return sport ? `Start ${sport}` : "Start";
 }
 
-/** Hours only when the venue record already has a text value. Never guessed. */
+/** Hours only when the venue record already has them, as text or one line per day. Never guessed. */
 export function venueHoursLine(venue: object): string | null {
   const record = venue as { hours?: unknown; openingHours?: unknown };
   for (const value of [record.hours, record.openingHours]) {
     if (typeof value === "string" && value.trim()) return value.trim();
+    if (Array.isArray(value)) {
+      const lines = value
+        .filter((line): line is string => typeof line === "string")
+        .map((line) => line.trim())
+        .filter(Boolean);
+      if (lines.length > 0) return lines.join("\n");
+    }
   }
   return null;
 }

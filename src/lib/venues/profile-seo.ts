@@ -8,12 +8,13 @@ import { intentPath } from "../intent/paths.ts";
 import {
   venueAddressLine,
   venueCourtFacility,
-  venueCustomerSentences,
+  venueCustomerBlocks,
   venueDistinctPlaySports,
   venueGolfHoles,
   venueGoodForLabels,
   venuePlayPlace,
   venueShortDisplayName,
+  type VenueAboutBlock,
   type VenueTemplateInput,
 } from "./page-template.ts";
 import { venueSupportsWatch } from "./watch-chrome.ts";
@@ -322,8 +323,8 @@ export function venueProfileDescription(venue: VenueProfileInput): string {
   );
 }
 
-export function venueProfileAbout(description: unknown): string[] {
-  return venueCustomerSentences(description).slice(0, 4);
+export function venueProfileAbout(description: unknown): VenueAboutBlock[] {
+  return venueCustomerBlocks(description);
 }
 
 export function venueProfileKeywords(venue: VenueProfileInput): string[] {

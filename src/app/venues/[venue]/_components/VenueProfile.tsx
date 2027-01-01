@@ -489,9 +489,28 @@ export async function VenueProfile({
                 {about.length > 0 ? (
                   <Block id="about" title={headings.about}>
                     <div className="space-y-4 text-base leading-relaxed text-zinc-700">
-                      {about.map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
-                      ))}
+                      {about.map((block, index) => {
+                        const key = `${index}-${block.text}`;
+                        if (block.kind === "heading") {
+                          return (
+                            <h3
+                              key={key}
+                              className="pt-2 text-lg font-bold text-zinc-950"
+                            >
+                              {block.text}
+                            </h3>
+                          );
+                        }
+                        if (block.kind === "item") {
+                          return (
+                            <p key={key} className="flex gap-3">
+                              <span aria-hidden>•</span>
+                              <span>{block.text}</span>
+                            </p>
+                          );
+                        }
+                        return <p key={key}>{block.text}</p>;
+                      })}
                     </div>
                   </Block>
                 ) : null}
@@ -637,7 +656,7 @@ export async function VenueProfile({
                     </ul>
                   ) : null}
                   {hours ? (
-                    <p className="relative mt-4 text-sm leading-relaxed text-zinc-300">
+                    <p className="relative mt-4 text-sm leading-relaxed whitespace-pre-line text-zinc-300">
                       <span className="font-black text-[var(--color-brand)] uppercase italic">
                         Hours.{" "}
                       </span>
