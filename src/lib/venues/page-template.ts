@@ -629,18 +629,11 @@ export function venueStartMatchLabel(sportName: string): string {
   return sport ? `Start ${sport}` : "Start";
 }
 
-/** Hours only when the venue record already has them, as text or one line per day. Never guessed. */
+/** Hours only when the venue record already has a text value. Never guessed. */
 export function venueHoursLine(venue: object): string | null {
   const record = venue as { hours?: unknown; openingHours?: unknown };
   for (const value of [record.hours, record.openingHours]) {
     if (typeof value === "string" && value.trim()) return value.trim();
-    if (Array.isArray(value)) {
-      const lines = value
-        .filter((line): line is string => typeof line === "string")
-        .map((line) => line.trim())
-        .filter(Boolean);
-      if (lines.length > 0) return lines.join("\n");
-    }
   }
   return null;
 }

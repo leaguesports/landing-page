@@ -656,7 +656,7 @@ export async function VenueProfile({
                     </ul>
                   ) : null}
                   {hours ? (
-                    <p className="relative mt-4 text-sm leading-relaxed whitespace-pre-line text-zinc-300">
+                    <p className="relative mt-4 text-sm leading-relaxed text-zinc-300">
                       <span className="font-black text-[var(--color-brand)] uppercase italic">
                         Hours.{" "}
                       </span>
